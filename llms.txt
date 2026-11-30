@@ -1,0 +1,17 @@
+# Sahra (سهرة)
+
+> Sahra is a free IPTV player app for Samsung Smart TVs (Tizen), Android TV / Google TV / Fire TV and Android phones. It plays the user's own IPTV subscription (Xtream Codes or M3U playlist). It is a player only and provides no channels or content. Interface in Arabic and English.
+
+## Key facts
+- Website: https://sahratv.app (Arabic), https://sahratv.app/en/ (English)
+- Price: free, no ads, no account required
+- Platforms: Samsung Tizen TV, Android TV, Android phones and tablets; iOS planned
+- Subscription types: Xtream Codes API, M3U/M3U8 playlists
+- Features: fast native live TV playback, movies and series (VOD), EPG TV guide with catch-up, multi-view (up to 4 streams), continue watching with next episode, instant search, audio and subtitle tracks, kids mode with PIN, parental controls, Chromecast, picture-in-picture (Android), Netflix-style interface
+- Privacy: no data collection; credentials and history stay on the device; direct connection to the user's provider
+- Contact: support@sahratv.app
+
+## Pages
+- [Privacy policy](https://sahratv.app/privacy/)
+- [Terms of use](https://sahratv.app/terms/)
+- [Data deletion](https://sahratv.app/delete-data/)
