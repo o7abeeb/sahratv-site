@@ -1,17 +1,28 @@
 # Sahra (سهرة)
 
-> Sahra is a free IPTV player app for Samsung Smart TVs (Tizen), Android TV / Google TV / Fire TV and Android phones. It plays the user's own IPTV subscription (Xtream Codes or M3U playlist). It is a player only and provides no channels or content. Interface in Arabic and English.
+> Sahra is a free, ad-free IPTV player app for Samsung Smart TVs (Tizen), Android TV, Google TV, Fire TV and Android phones and tablets. It plays the user's own IPTV subscription (Xtream Codes or M3U/M3U8 playlist). It is a player only and provides no channels or content. Full Arabic and English interface.
 
 ## Key facts
-- Website: https://sahratv.app (Arabic), https://sahratv.app/en/ (English)
+- Website: https://sahratv.app/ (Arabic), https://sahratv.app/en/ (English)
 - Price: free, no ads, no account required
-- Platforms: Samsung Tizen TV, Android TV, Android phones and tablets; iOS planned
-- Subscription types: Xtream Codes API, M3U/M3U8 playlists
-- Features: fast native live TV playback, movies and series (VOD), EPG TV guide with catch-up, multi-view (up to 4 streams), continue watching with next episode, instant search, audio and subtitle tracks, kids mode with PIN, parental controls, Chromecast, picture-in-picture (Android), Netflix-style interface
-- Privacy: no data collection; credentials and history stay on the device; direct connection to the user's provider
+- Platforms: Samsung Tizen TV (2017+), Android TV / Google TV / Fire TV, Android 7+ phones and tablets; iOS planned
+- Subscription types: Xtream Codes API (server URL, username, password), M3U and M3U8 playlist links
+- Features: native-player live TV, movies and series (VOD), EPG TV guide with catch-up, multi-view (up to 4 streams on TV), continue watching with next episode, instant search, audio and subtitle tracks, kids mode with PIN, parental controls, Chromecast, picture-in-picture (Android)
+- Privacy: subscription credentials and watch history stay on the device; the app connects directly to the user's provider; anonymous usage statistics (Firebase) can be turned off in Settings
 - Contact: support@sahratv.app
 
 ## Pages
-- [Privacy policy](https://sahratv.app/privacy/)
-- [Terms of use](https://sahratv.app/terms/)
-- [Data deletion](https://sahratv.app/delete-data/)
+- [The best IPTV experience on Samsung TV](https://sahratv.app/en/samsung-tv-iptv/): Sahra is a free IPTV app for Samsung Smart TVs running Tizen: Xtream Codes and M3U playlists, EPG TV guide, multi-view and a remote-first interface in English and Arabic.
+- [أفضل تجربة IPTV على شاشة سامسونج](https://sahratv.app/samsung-tv-iptv/) (Arabic)
+- [IPTV for Android TV and phones](https://sahratv.app/en/android-tv-iptv/): Sahra is a free IPTV player for Android TV, Google TV, Fire TV and phones: Xtream Codes and M3U, TV guide, Chromecast, picture-in-picture and an Arabic interface.
+- [تطبيق IPTV لـ أندرويد تي في والجوال](https://sahratv.app/android-tv-iptv/) (Arabic)
+- [A beautiful Xtream Codes player](https://sahratv.app/en/xtream-codes-player/): Play your Xtream Codes subscription on Samsung TV, Android TV and phones with Sahra: live TV, movies, series and EPG from just the server URL, username and password.
+- [مشغل Xtream Codes بواجهة عربية](https://sahratv.app/xtream-codes-player/) (Arabic)
+- [A fast, tidy M3U & M3U8 player](https://sahratv.app/en/m3u-player/): Play M3U and M3U8 playlists on Samsung TV, Android TV and phones with Sahra: paste your playlist link and get organised channels with logos and a TV guide.
+- [مشغل M3U و M3U8 سريع ومرتّب](https://sahratv.app/m3u-player/) (Arabic)
+- [Set up IPTV step by step](https://sahratv.app/en/guides/setup/): Step-by-step guide: add an Xtream Codes subscription or M3U link in the Sahra app on Samsung TV, Android TV or your phone and start watching in a minute.
+- [طريقة تشغيل IPTV خطوة بخطوة](https://sahratv.app/guides/setup/) (Arabic)
+- [A modern alternative to IPTV Smarters](https://sahratv.app/en/iptv-smarters-alternative/): Looking for an IPTV Smarters alternative? Compare Sahra: streaming-app design, multi-view, kids mode, full Arabic and English, Xtream Codes and M3U support, free with no ads.
+- [بديل عربي لتطبيقات IPTV Smarters](https://sahratv.app/iptv-smarters-alternative/) (Arabic)
+- [Privacy policy](https://sahratv.app/en/privacy/)
+- [Terms of use](https://sahratv.app/en/terms/)
