@@ -38,14 +38,17 @@ p { margin: 0; }
 .nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
 .nav a:not(.btn) { color: #cfcfdb; transition: color .2s; }
 .nav a:not(.btn):hover { color: #fff; }
-.lang { font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 20px; }
+.lang { font-size: 14px; padding: 6px 14px; border-radius: 20px; background: rgba(255,255,255,.08); transition: background .2s; }
+.lang:hover { background: rgba(255,255,255,.14); }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 50px; padding: 0 24px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 50px; padding: 0 24px; border: 0; border-radius: 12px; box-shadow: none; font: inherit; font-weight: 700; font-size: 16px; color: inherit; cursor: pointer; transition: transform .2s, background .2s, filter .2s; white-space: nowrap; -webkit-appearance: none; appearance: none; }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 30px rgba(240,41,79,.35); }
-.btn-primary:hover { box-shadow: 0 14px 38px rgba(240,41,79,.5); }
-.btn-ghost { background: rgba(255,255,255,.07); border: 1px solid var(--line); }
+/* flat buttons: no borders, no glow */
+.btn-primary { background: var(--grad); color: #fff; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost { background: rgba(255,255,255,.08); }
+.btn-ghost:hover { background: rgba(255,255,255,.13); }
 .btn-sm { height: 40px; padding: 0 16px; font-size: 14px; border-radius: 10px; }
 .btn svg { width: 20px; height: 20px; }
 
@@ -177,7 +180,7 @@ footer a:hover { color: #fff; }
 #consent-bar p { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.82); }
 #consent-bar a { text-decoration: underline; }
 #consent-bar div { display: flex; gap: 8px; flex-shrink: 0; }
-#consent-bar .btn:not(.btn-primary) { background: rgba(255,255,255,.08); color: #fff; }
+#consent-bar .btn:not(.btn-primary) { background: rgba(255,255,255,.1); color: #fff; }
 @media (max-width: 600px) { #consent-bar { flex-direction: column; align-items: stretch; } #consent-bar div .btn { flex: 1; } }
 
 /* landing / guide pages */
