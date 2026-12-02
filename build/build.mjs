@@ -1,7 +1,7 @@
 // node build/build.mjs → writes every page, sitemap.xml and llms.txt from build/content.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ui, pages, legal, UPDATED } from './content.mjs';
+import { ui, pages, legal, test, TEST, UPDATED } from './content.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..');
 const SITE = 'https://sahratv.app';
@@ -296,11 +296,34 @@ ${c.sections.map(([h2, ps, ul]) => `  <h2>${h2}</h2>\n${(ps || []).map((x) => ` 
   write(`${lang === 'en' ? 'en/' : ''}${slug}/index.html`, html);
 }
 
+/* ---------- closed test page ---------- */
+function renderTest(lang) {
+  const c = test[lang], t = ui[lang], slug = 'test';
+  const fill = (x) => x.replace(/\{(\w+)\}/g, (_, k) => TEST[k]);
+  const html = head(lang, { title: c.title, description: c.description, slug, ld: [org] }).replace('index, follow, max-image-preview:large, max-snippet:-1', 'noindex') + header(lang, slug, true) + `
+<main id="main" class="doc">
+<section class="doc-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="${href(lang)}">${t.home}</a> <span>/</span> ${strip(c.h1)}</nav>
+  <h1 class="rv">${c.h1}</h1>
+  <p class="lead rv d1">${c.lead}</p>
+  <div class="cta rv d2"><a class="btn btn-primary" href="${TEST.group}">${c.cta}</a></div>
+</div></section>
+<div class="wrap doc-body">
+<ol class="howto">${c.steps.map(([n, x]) => `<li class="card rv"><h3>${n}</h3><p>${fill(x)}</p></li>`).join('')}</ol>
+${c.sections.map(([h2, ps, ul]) => `<section class="doc-sec rv"><h2>${h2}</h2>${ps.map((x) => `<p>${x}</p>`).join('')}${ul ? `<ul class="ticks">${ul.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}
+</div>
+${faqHtml(lang, c.faq)}
+</main>
+` + footer(lang);
+  write(`${lang === 'en' ? 'en/' : ''}${slug}/index.html`, html);
+}
+
 /* ---------- run ---------- */
 for (const lang of ['ar', 'en']) {
   renderHome(lang);
   for (const p of pages) renderPage(p, lang);
   for (const s of Object.keys(legal)) renderLegal(s, lang);
+  renderTest(lang);
 }
 
 // sitemap with hreflang pairs
