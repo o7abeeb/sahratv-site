@@ -32,6 +32,10 @@ const I = {
   apple: '<path d="M15.5 3c.2 1.4-.4 2.7-1.3 3.6-.9.9-2.2 1.4-3.3 1.2-.2-1.3.4-2.6 1.3-3.5.9-.9 2.2-1.4 3.3-1.3zM19 16.6c-.6 1.3-.9 1.9-1.7 3-1.1 1.6-2.6 3.5-4.5 3.5-1.7 0-2.1-1.1-4.4-1.1s-2.8 1.1-4.4 1.1"/>',
   dl: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
   mail: '<path d="M3 6h18v12H3zm0 0 9 7 9-7"/>', up: '<path d="M12 19V5m-6 6 6-6 6 6"/>',
+  link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+  globe: '<path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM3.5 9h17M3.5 15h17M12 3c-2.6 2.6-3.6 5.6-3.6 9s1 6.4 3.6 9c2.6-2.6 3.6-5.6 3.6-9S14.6 5.6 12 3z"/>',
+  l2: '<path d="M3 6h8v12H3zm10 0h8v12h-8z"/>', l3: '<path d="M3 5h11v14H3zm13 0h5v6.5h-5zm0 8.5h5V19h-5z"/>',
+  l4: '<path d="M3 4h8v7H3zm10 0h8v7h-8zM3 13h8v7H3zm10 0h8v7h-8z"/>', star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/>',
 };
 const svg = (k, w = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round">${I[k]}</svg>`;
 
@@ -46,12 +50,25 @@ const home = {
     lead: 'سهرة مشغّل IPTV سريع وأنيق لتلفزيون سامسونج وأندرويد تي في والجوال. أضف اشتراك Xtream Codes أو رابط M3U، واستمتع بالقنوات المباشرة والأفلام والمسلسلات بواجهة عربية احترافية.',
     cta1: 'حمّل مجاناً', cta2: 'اكتشف المميزات', trust: ['مجاني', 'بدون إعلانات', 'بيانات اشتراكك على جهازك فقط'],
     featH: 'كل ما تحتاجه <span class="grad-text">في مشغّل واحد</span>', featP: 'مصمم من الصفر للتلفزيون والريموت والجوال، مع اهتمام بكل تفصيلة.',
+    chips: ['4 قنوات معاً', 'وضع الأطفال', 'مباشر'],
+    spot: {
+      kicker: 'حصرياً بهذا المستوى', h: 'ميزتان <span class="grad-text">لن تجدهما</span> في أغلب التطبيقات', p: 'للمشجع الذي لا يفوّت مباراة، وللعائلة التي تريد شاشة آمنة لأطفالها.',
+      mv: { tag: 'مشاهدة متعددة', h: 'تابع <span class="grad-text">4 قنوات</span> على شاشة واحدة', p: 'مباراتان في الوقت نفسه؟ أو الأخبار بجانب الفيلم؟ قسّم الشاشة إلى 2 أو 3 أو 4، واختر بنفسك أي شاشة تسمع صوتها.',
+        layouts: ['شاشتان', '3 شاشات', '4 شاشات'], hint: 'جرّبها: اختر التخطيط، ثم اضغط على أي شاشة لينتقل الصوت إليها',
+        ul: ['تخطيط 2 أو 3 أو 4 شاشات بضغطة واحدة', 'الصوت يتبع الشاشة التي تختارها', 'قناة مختلفة في كل شاشة', 'على التلفزيون بالريموت وعلى الجوال'] },
+      kids: { tag: 'وضع الأطفال والرقابة الأبوية', h: 'شاشة <span class="grad-text">آمنة</span> لأطفالك بضغطة واحدة', p: 'فعّل وضع الأطفال فيعرض التطبيق كله محتوى الأطفال فقط، وتختفي الأقسام غير المناسبة. ولا يمكن الخروج منه إلا برقمك السري.',
+        steps: [['فعّل وضع الأطفال', 'من الإعدادات، مرة واحدة فقط.'], ['يبقى محتوى الأطفال فقط', 'في المباشر والأفلام والمسلسلات.'], ['الخروج برقم سري', 'لن يغادره طفلك دون إذنك.']],
+        ul: ['إخفاء أقسام البالغين تلقائياً', 'قفل الأقسام برقم سري من 4 أرقام'],
+        ui: { home: 'الرئيسية', badge: 'أطفال', toggle: 'وضع الأطفال', hint: 'محتوى الأطفال فقط', pin: 'أدخل الرقم السري', hidden: 'مخفي', ok: 'تم', banner: 'رمال الذهب' },
+        kidsT: ['مغامرات الأصدقاء', 'عالم الحيوان', 'حكايات قبل النوم', 'نادي العلوم', 'Toon Land', 'ألعاب ومرح'], otherT: ['الغريب', 'سفر الليل', 'ظلال الماضي'] },
+      ch: ['Sport One', 'News 24', 'Cinema Gold', 'Kids Fun'], news: 'عاجل', ticker: 'نشرة الأخبار · افتتاح المعرض الدولي للكتاب · طقس معتدل في نهاية الأسبوع · ',
+    },
     features: [
       ['live', 'قنوات مباشرة بسرعة البرق', 'تشغيل فوري بمشغّل التلفزيون الأصلي، وتنقّل بين القنوات بالأرقام وأزرار القنوات.'],
-      ['grid', 'مشاهدة متعددة', 'تابع حتى 4 مباريات أو قنوات على الشاشة نفسها، والصوت يتبع الشاشة التي تختارها.'],
+      ['link', 'Xtream Codes و M3U', 'أضف اشتراكك ببيانات الدخول أو بالرابط، وتنقّل بين أكثر من حساب بسهولة.'],
       ['list', 'دليل البرامج EPG', 'جدول برامج كامل لكل القنوات، وإعادة مشاهدة البرامج للقنوات التي تدعم الأرشيف.'],
       ['clock', 'متابعة المشاهدة', 'أكمل الفيلم من حيث توقفت، وتنتقل المسلسلات إلى الحلقة التالية تلقائياً.'],
-      ['lock', 'وضع الأطفال والرقابة الأبوية', 'محتوى الأطفال فقط، وإخفاء أقسام البالغين، والخروج برقم سري.'],
+      ['globe', 'عربي وإنجليزي بالكامل', 'واجهة من اليمين إلى اليسار بخط عربي واضح، وتتبع لغة جهازك تلقائياً.'],
       ['cast', 'Chromecast وصورة داخل صورة', 'أرسل الفيديو من جوالك إلى التلفزيون، أو تابع المشاهدة في نافذة صغيرة أثناء استخدام تطبيقات أخرى.'],
       ['search', 'بحث فوري ذكي', 'ابحث بين آلاف القنوات والأفلام والمسلسلات بالعربية والإنجليزية في لحظة.'],
       ['sound', 'الصوت والترجمة', 'اختيار مسار الصوت والترجمة، وحجم الترجمة وخلفيتها، ومؤقت للنوم.'],
@@ -83,12 +100,25 @@ const home = {
     lead: 'Sahra is a fast, beautiful IPTV player for Samsung TV, Android TV and phones. Add your Xtream Codes or M3U subscription and enjoy live TV, movies and series in a polished interface.',
     cta1: 'Download free', cta2: 'See features', trust: ['Free', 'No ads', 'Your subscription stays on your device'],
     featH: 'Everything you need <span class="grad-text">in one player</span>', featP: 'Built from scratch for the TV, the remote and the phone, with care in every detail.',
+    chips: ['4 channels at once', 'Kids mode', 'Live'],
+    spot: {
+      kicker: 'Rare in IPTV players', h: 'Two features <span class="grad-text">most apps don’t have</span>', p: 'For the fan who never misses a match, and the family that wants a safe screen for the kids.',
+      mv: { tag: 'Multi-view', h: 'Watch <span class="grad-text">4 channels</span> on one screen', p: 'Two matches at the same time? The news next to a movie? Split the screen into 2, 3 or 4 and pick which one you hear.',
+        layouts: ['2 screens', '3 screens', '4 screens'], hint: 'Try it: pick a layout, then tap any screen to move the sound to it',
+        ul: ['2, 3 or 4 screens in one press', 'Sound follows the screen you pick', 'A different channel in every screen', 'On the TV with the remote, and on phones'] },
+      kids: { tag: 'Kids mode & parental controls', h: 'A <span class="grad-text">safe screen</span> for your kids in one tap', p: 'Turn on kids mode and the whole app shows children’s content only, while unsuitable sections disappear. Leaving it takes your PIN.',
+        steps: [['Turn on kids mode', 'From Settings, just once.'], ['Only kids content stays', 'Across live TV, movies and series.'], ['PIN to leave', 'Your child can’t leave without you.']],
+        ul: ['Adult categories hidden automatically', 'Lock categories with a 4-digit PIN'],
+        ui: { home: 'Home', badge: 'Kids', toggle: 'Kids mode', hint: 'Kids content only', pin: 'Enter PIN', hidden: 'Hidden', ok: 'Done', banner: 'Golden Hour' },
+        kidsT: ['Little Explorers', 'Animal World', 'Bedtime Stories', 'Science Club', 'Toon Land', 'Fun & Games'], otherT: ['Quiet Storm', 'Night Shift', 'The Lantern'] },
+      ch: ['Sport One', 'News 24', 'Cinema Gold', 'Kids Fun'], news: 'BREAKING', ticker: 'World News · International book fair opens today · Mild weather expected this weekend · ',
+    },
     features: [
       ['live', 'Lightning-fast live TV', 'Instant playback with the TV’s native player; switch channels with number keys and CH buttons.'],
-      ['grid', 'Multi-view', 'Watch up to 4 matches or channels on one screen; audio follows the tile you pick.'],
+      ['link', 'Xtream Codes & M3U', 'Add your subscription with login details or a link, and switch between several accounts.'],
       ['list', 'EPG TV guide', 'A full schedule for every channel, with catch-up on channels that support it.'],
       ['clock', 'Continue watching', 'Pick up movies where you left off; series move to the next episode automatically.'],
-      ['lock', 'Kids mode & parental controls', 'Kids content only, adult sections hidden, PIN to exit.'],
+      ['globe', 'Full English & Arabic', 'A complete right-to-left Arabic interface too, following your device language automatically.'],
       ['cast', 'Chromecast & picture-in-picture', 'Cast from your phone to the TV, or keep watching in a small window.'],
       ['search', 'Instant smart search', 'Search thousands of channels, movies and series in Arabic and English.'],
       ['sound', 'Audio & subtitles', 'Choose audio and subtitle tracks, subtitle size and background, and a sleep timer.'],
@@ -216,12 +246,76 @@ const ctaHtml = (lang) => {
 </div></div></section>`;
 };
 
+/* ---------- home: hero devices + spotlight ---------- */
+// Every picture is the store screenshots' own artwork (assets/shots, build/art.mjs) or drawn here.
+const pitch = () => `<svg class="pitch" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#2c8a4b"/>${[0, 2, 4, 6, 8].map((i) => `<rect x="${i * 16 + 8}" width="16" height="90" fill="#33974f"/>`).join('')}<g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"><rect x="6" y="6" width="148" height="78"/><path d="M80 6v78"/><circle cx="80" cy="45" r="11"/><path d="M6 27h18v36H6zm148 0h-18v36h18z"/></g>
+<g class="team a">${[[30, 30], [32, 60], [55, 22], [58, 48], [60, 70], [74, 40]].map(([x, y], i) => `<circle class="pl p${i}" cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>
+<g class="team b">${[[128, 32], [126, 58], [104, 24], [100, 46], [102, 68], [88, 52]].map(([x, y], i) => `<circle class="pl p${i}" cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g><circle class="ball" cx="80" cy="45" r="1.5" fill="#fff"/></svg>`;
+function mvTiles(lang, mini) {
+  const s = home[lang].spot, eq = '<span class="eq"><i></i><i></i><i></i></span>';
+  const art = [pitch(), '<img src="/assets/art/w3001.svg" alt="" loading="lazy">', '<img src="/assets/art/w3015.svg" alt="" loading="lazy">', '<img src="/assets/art/w3039.svg" alt="" loading="lazy">'];
+  const extra = [`<span class="bug"><b>SO</b> 2<i>-</i>1 <b>ST</b><em>67'</em></span>`, `<span class="lower"><b>${s.news}</b><span><span>${s.ticker.repeat(3)}</span></span></span>`, '<span class="bars"></span>', ''];
+  return s.ch.map((c, i) => `<div class="tile t${i}${i ? '' : ' on'}" data-i="${i}"><div class="tile-in"><div class="tile-art a${i}">${art[i]}</div>${extra[i]}<span class="tname"><i class="lg lg${i}">${c.split(' ').map((w) => w[0]).join('')}</i>${mini ? '' : c}</span>${eq}</div></div>`).join('');
+}
+function heroStage(lang) {
+  const h = home[lang], sh = (n) => `/assets/shots/${lang}-${n}.webp`;
+  return `<div class="stage" aria-hidden="true"><div class="stage-in">
+  <div class="halo"></div><div class="floor"></div>
+  <div class="tvset"><div class="bezel"><div class="screen" data-cycle="4200">
+    <img class="slide on" src="${sh('tv-home')}" width="1280" height="720" alt="" fetchpriority="high">
+    <img class="slide" data-src="${sh('tv-movies')}" width="1280" height="720" alt="">
+    <div class="slide mv mini" data-l="4">${mvTiles(lang, true)}</div>
+    <img class="slide" data-src="${sh('tv-series')}" width="1280" height="720" alt="">
+    <i class="glare"></i></div></div><div class="stand"><i></i></div></div>
+  <div class="handset"><div class="hs"><div class="screen" data-cycle="3600">
+    <img class="slide on" src="${sh('ph-home')}" width="540" height="960" alt="">
+    <img class="slide" data-src="${sh('ph-movies')}" width="540" height="960" alt="">
+    <img class="slide" data-src="${sh('ph-series')}" width="540" height="960" alt="">
+    <i class="glare"></i></div><i class="island"></i></div></div>
+  <div class="fchip f1"><span class="fi">${svg('l4', 2)}</span>${h.chips[0]}</div>
+  <div class="fchip f2"><span class="fi">${svg('lock', 2)}</span>${h.chips[1]}</div>
+  <div class="fchip f3"><i class="live-dot"></i>${h.chips[2]}</div>
+</div></div>`;
+}
+function spotlight(lang) {
+  const s = home[lang].spot, m = s.mv, k = s.kids;
+  const kp = (cls, art, t, i) => `<div class="kp ${cls}" data-k="${i}"><img src="/assets/art/t${art}.svg" alt="" loading="lazy"><b>${t}</b>${cls === 'adult' ? `<span class="age">+16</span><span class="kl">${svg('lock', 2.2)}${k.ui.hidden}</span>` : ''}</div>`;
+  const kids = [1022, 1034, 1039, 1012, 1002, 1029].map((a, i) => kp('kid', a, k.kidsT[i], i)).join('') + [1021, 1006, 1036].map((a, i) => kp('adult', a, k.otherT[i], i)).join('');
+  const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map((x) => (x === '' ? '<i class="e"></i>' : `<i>${x}</i>`)).join('');
+  return `<div class="spot-head rv"><span class="kicker">${svg('star', 2)}${s.kicker}</span><h2>${s.h}</h2><p>${s.p}</p></div>
+  <div class="spot spot-mv rv">
+    <div class="spot-copy"><span class="tag">${svg('l4', 2)}${m.tag}</span><h3>${m.h}</h3><p>${m.p}</p>
+      <div class="mv-ctrl" role="group">${m.layouts.map((l, i) => `<button type="button" data-l="${i + 2}"${i === 2 ? ' class="on"' : ''}>${svg('l' + (i + 2), 1.8)}${l}</button>`).join('')}</div>
+      <ul class="spot-ul">${m.ul.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="spot-vis"><div class="tvframe" aria-hidden="true"><div class="mv big" data-l="4" data-auto>${mvTiles(lang, false)}</div><i class="glare"></i></div>
+      <p class="mv-hint">${m.hint}</p></div>
+  </div>
+  <div class="spot spot-kids rv">
+    <div class="spot-vis" aria-hidden="true"><div class="kstage">
+      <div class="kphone" data-step="0"><div class="kscreen">
+        <div class="khead"><b>Sahra</b><span class="kt">${k.ui.home}</span><span class="kbadge">${k.ui.badge}</span></div>
+        <div class="kban"><img class="kb-n" src="/assets/art/w3015.svg" alt="" loading="lazy"><img class="kb-k" src="/assets/art/w3039.svg" alt="" loading="lazy"><b class="kb-n">${k.ui.banner}</b><b class="kb-k">${k.kidsT[1]}</b></div>
+        <div class="kgrid">${kids}</div>
+        <div class="ktab">${['tv', 'live', 'grid', 'search', 'star'].map((x, i) => `<i${i ? '' : ' class="on"'}>${svg(x, 1.9)}</i>`).join('')}</div>
+        <div class="ksheet"><div><b>${k.ui.toggle}</b><small>${k.ui.hint}</small></div><span class="ksw"><i></i></span></div>
+        <div class="kpin"><span class="kpl">${svg('lock', 2)}</span><b>${k.ui.pin}</b><span class="dots"><i></i><i></i><i></i><i></i></span>
+          <span class="keys">${keys}</span><span class="kok">${svg('check', 2.6)}${k.ui.ok}</span></div>
+        <i class="island"></i></div></div>
+      <div class="kfloat k1">${svg('shield', 2)}<span>+18</span></div>
+      <div class="kfloat k2">${svg('lock', 2)}<span>PIN</span></div>
+    </div></div>
+    <div class="spot-copy"><span class="tag">${svg('lock', 2)}${k.tag}</span><h3>${k.h}</h3><p>${k.p}</p>
+      <ol class="ksteps">${k.steps.map(([a, b], i) => `<li data-s="${i}"><b>${a}</b><span>${b}</span><i></i></li>`).join('')}</ol>
+      <ul class="spot-ul">${k.ul.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+  </div>`;
+}
+
 /* ---------- home ---------- */
 function renderHome(lang) {
   const h = home[lang], t = ui[lang];
   const app = { '@type': 'SoftwareApplication', name: 'Sahra — IPTV Player', alternateName: ['سهرة', 'Sahra TV', 'Sahra IPTV'], applicationCategory: 'MultimediaApplication', applicationSubCategory: 'IPTV Player', operatingSystem: 'Samsung Tizen, Android, Android TV, Fire OS', inLanguage: ['ar', 'en'], offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: h.description, featureList: ['Xtream Codes', 'M3U playlists', 'EPG TV guide', 'Multi-view', 'Continue watching', 'Kids mode with PIN', 'Chromecast', 'Picture-in-picture', 'Arabic and English interface'], image: `${SITE}/assets/tv-home.webp`, screenshot: [`${SITE}/assets/tv-home.webp`, `${SITE}/assets/phone-home.webp`], url: url(lang), publisher: { '@id': `${SITE}/#org` } };
   const ld = [org, { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Sahra · سهرة', inLanguage: ['ar', 'en'], publisher: { '@id': `${SITE}/#org` } }, app, faqLd(h.faq)];
-  const html = head(lang, { title: h.title, description: h.description, slug: '', ogTitle: h.ogTitle, ld }).replace('<link rel="stylesheet"', '<link rel="preload" as="image" href="/assets/tv-home.webp">\n<link rel="stylesheet"')
+  const html = head(lang, { title: h.title, description: h.description, slug: '', ogTitle: h.ogTitle, ld }).replace('<link rel="stylesheet"', `<link rel="preload" as="image" href="/assets/shots/${lang}-tv-home.webp">\n<link rel="stylesheet"`)
     + header(lang, '') + `
 <main id="main">
 <section class="hero"><div class="wrap"><div>
@@ -231,13 +325,11 @@ function renderHome(lang) {
   <div class="cta rv d3"><a class="btn btn-primary" href="#download">${svg('dl', 2.2)}${h.cta1}</a><a class="btn btn-ghost" href="#features">${h.cta2}</a></div>
   <div class="trust rv d3">${h.trust.map((x) => `<span>${svg('check', 2.4)}${x}</span>`).join('')}</div>
 </div>
-<div class="devices rv d2" aria-hidden="true">
-  <div class="tv"><img src="/assets/tv-home.webp" alt="${h.show1[3]}" width="1600" height="900" fetchpriority="high"></div>
-  <div class="phone"><img src="/assets/phone-home.webp" alt="${h.show2[3]}" width="600" height="1333" loading="lazy"></div>
-</div></div></section>
+${heroStage(lang)}</div></section>
 
 <section id="features"><div class="wrap">
-  <div class="sec-head rv"><h2>${h.featH}</h2><p>${h.featP}</p></div>
+  ${spotlight(lang)}
+  <div class="sec-head rv sec-gap"><h2>${h.featH}</h2><p>${h.featP}</p></div>
   <div class="grid3">
 ${h.features.map(([ic, ti, p], i) => `    <article class="card rv${i % 3 ? ' d' + (i % 3) : ''}"><div class="ic">${svg(ic)}</div><h3>${ti}</h3><p>${p}</p></article>`).join('\n')}
   </div>
@@ -252,8 +344,8 @@ ${h.plats.map(([ic, b, s, soon, link], i) => `    <${link ? `a href="${href(lang
 
 <section><div class="wrap">
   <div class="show"><div class="rv"><h3>${h.show1[0]}</h3><p>${h.show1[1]}</p><ul>${h.show1[2].map((x) => `<li>${x}</li>`).join('')}</ul></div>
-    <div class="shot rv d1"><img src="/assets/tv-home.webp" alt="${h.show1[3]}" width="1600" height="900" loading="lazy"></div></div>
-  <div class="show"><div class="shot phone-shot rv"><img src="/assets/phone-detail.webp" alt="${h.show2[3]}" width="600" height="1333" loading="lazy"></div>
+    <div class="shot rv d1"><img src="/assets/shots/${lang}-tv-home.webp" alt="${h.show1[3]}" width="1280" height="720" loading="lazy"></div></div>
+  <div class="show"><div class="shot phone-shot rv"><img src="/assets/shots/${lang}-ph-series.webp" alt="${h.show2[3]}" width="540" height="960" loading="lazy"></div>
     <div class="rv d1"><h3>${h.show2[0]}</h3><p>${h.show2[1]}</p><ul>${h.show2[2].map((x) => `<li>${x}</li>`).join('')}</ul></div></div>
 </div></section>
 
