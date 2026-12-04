@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 // node build/build.mjs → writes every page, sitemap.xml and llms.txt from build/content.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +11,9 @@ const href = (lang, slug = '') => `${lang === 'en' ? '/en' : ''}/${slug ? slug +
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const written = [];
+// Content hash per asset, so a new deploy never pairs fresh HTML with a cached stylesheet or script.
+const ver = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, 'assets', f))).digest('hex').slice(0, 8);
+const V = { css: ver('style.css'), consent: ver('consent.js'), site: ver('site.js') };
 function write(rel, html) {
   const p = path.join(root, rel);
   fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -142,8 +146,8 @@ ${alts}
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plex-${lang === 'ar' ? 'arabic' : 'latin'}-700.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
-<script src="/assets/consent.js"></script>
+<link rel="stylesheet" href="/assets/style.css?v=${V.css}">
+<script src="/assets/consent.js?v=${V.consent}"></script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld })}</script>
 </head>`;
 }
@@ -192,7 +196,7 @@ function footer(lang) {
     </div>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=${V.site}" defer></script>
 </body>
 </html>
 `;
