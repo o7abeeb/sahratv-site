@@ -27,6 +27,7 @@ const I = {
   phone: '<path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm4 17h2"/>',
   apple: '<path d="M15.5 3c.2 1.4-.4 2.7-1.3 3.6-.9.9-2.2 1.4-3.3 1.2-.2-1.3.4-2.6 1.3-3.5.9-.9 2.2-1.4 3.3-1.3zM19 16.6c-.6 1.3-.9 1.9-1.7 3-1.1 1.6-2.6 3.5-4.5 3.5-1.7 0-2.1-1.1-4.4-1.1s-2.8 1.1-4.4 1.1"/>',
   dl: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
+  mail: '<path d="M3 6h18v12H3zm0 0 9 7 9-7"/>', up: '<path d="M12 19V5m-6 6 6-6 6 6"/>',
 };
 const svg = (k, w = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round">${I[k]}</svg>`;
 
@@ -164,18 +165,31 @@ function header(lang, slug, solid) {
 }
 function footer(lang) {
   const t = ui[lang];
-  const links = pages.map((p) => `<a href="${href(lang, p.slug)}">${strip(p[lang].h1)}</a>`).join('\n      ');
-  return `<footer>
+  const col = (title, links) => `<div class="foot-col"><h3>${title}</h3>${links}</div>`;
+  const a = ([h, l]) => `<a href="${h}">${l}</a>`;
+  const guides = pages.map((p) => `<a href="${href(lang, p.slug)}">${strip(p[lang].h1)}</a>`).join('');
+  return `<footer class="foot">
+  <div class="foot-glow" aria-hidden="true"></div>
+  <div class="foot-mark" aria-hidden="true"><img src="/assets/icon-512.png" alt="" width="512" height="512" loading="lazy"><span>${lang === 'ar' ? 'سهرة' : 'Sahra'}</span></div>
   <div class="wrap">
-    <a class="logo" href="${href(lang)}"><img src="/assets/icon-192.png" alt="" width="36" height="36"><span>Sah<span class="grad-text">ra</span></span></a>
-    <nav class="foot-pages" aria-label="${t.footerPages}">
-      ${links}
-    </nav>
-    <nav aria-label="${lang === 'ar' ? 'روابط' : 'Links'}">
-      ${t.footer.map(([h, l]) => `<a href="${h}">${l}</a>`).join('\n      ')}
-      <a href="mailto:support@sahratv.app">support@sahratv.app</a>
-    </nav>
-    <p class="disclaimer">${t.disclaimer} © <span id="y">2026</span> Sahra.</p>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="${href(lang)}"><img src="/assets/icon-192.png" alt="" width="36" height="36"><span>Sah<span class="grad-text">ra</span></span><small>IPTV</small></a>
+        <p>${t.footTag}</p>
+        <div class="foot-stores">${t.footStores.map(([ic, l]) => `<a class="store-pill" href="${href(lang)}#download">${svg(ic, 1.7)}<span><small>${t.footSoon}</small>${l}</span></a>`).join('')}</div>
+        <a class="foot-mail" href="mailto:support@sahratv.app">${svg('mail', 1.7)}<span dir="ltr">support@sahratv.app</span></a>
+      </div>
+      ${col(t.footCols[0], t.nav.map(a).join(''))}
+      ${col(t.footCols[1], guides)}
+      ${col(t.footCols[2], t.footer.map(a).join(''))}
+    </div>
+    <div class="foot-bar">
+      <p class="disclaimer">${t.disclaimer}</p>
+      <div class="foot-meta">
+        <span>© <span id="y">2026</span> Sahra · ${t.footMade}</span>
+        <a class="foot-up" href="#top" aria-label="${t.footTop}">${svg('up', 2)}</a>
+      </div>
+    </div>
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
