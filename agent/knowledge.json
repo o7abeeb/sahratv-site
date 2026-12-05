@@ -322,6 +322,24 @@
       "source": "https://sahratv.app/ibo-player-alternative/"
     },
     {
+      "lang": "ar",
+      "question": "ما هو أفضل تطبيق IPTV لشاشة سامسونج؟",
+      "answer": "اختر مشغّلاً مصمّماً لنظام Tizen ويعمل بالريموت بسهولة ويدعم Xtream Codes و M3U. سهرة مصمّم لهذا تحديداً ومجاني.",
+      "source": "https://sahratv.app/best-iptv-app/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل أحتاج تطبيقاً مدفوعاً لتشغيل الاشتراك؟",
+      "answer": "لا. اشتراكك يعمل في المشغّلات المجانية مثل سهرة، والتفعيل المدفوع ليس شرطاً.",
+      "source": "https://sahratv.app/best-iptv-app/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يمكنني استخدام الاشتراك نفسه في أكثر من تطبيق؟",
+      "answer": "نعم، بيانات Xtream Codes أو رابط M3U تعمل في أي مشغّل يدعمها، ضمن عدد الاتصالات المسموح في اشتراكك.",
+      "source": "https://sahratv.app/best-iptv-app/"
+    },
+    {
       "lang": "en",
       "question": "What is Sahra?",
       "answer": "Sahra is an IPTV player that plays your provider subscription on Samsung TV, Android TV and phones. It is a player only and provides no channels or content.",
@@ -518,6 +536,24 @@
       "question": "Does Sahra run on the same devices as IBO Player?",
       "answer": "Sahra runs on Samsung Tizen TVs, Android TV, Google TV, Fire TV and Android phones.",
       "source": "https://sahratv.app/en/ibo-player-alternative/"
+    },
+    {
+      "lang": "en",
+      "question": "What is the best IPTV app for Samsung TV?",
+      "answer": "Pick a player built for Tizen that is easy to use with the remote and supports Xtream Codes and M3U. Sahra is built exactly for this, and it is free.",
+      "source": "https://sahratv.app/en/best-iptv-app/"
+    },
+    {
+      "lang": "en",
+      "question": "Do I need a paid app to play my subscription?",
+      "answer": "No. Your subscription works in free players like Sahra; paid activation is not required.",
+      "source": "https://sahratv.app/en/best-iptv-app/"
+    },
+    {
+      "lang": "en",
+      "question": "Can I use the same subscription in more than one app?",
+      "answer": "Yes. Xtream Codes details or an M3U link work in any player that supports them, within the number of connections your subscription allows.",
+      "source": "https://sahratv.app/en/best-iptv-app/"
     }
   ],
   "pages": [
@@ -582,6 +618,12 @@
       "description": "تبحث عن بديل لتطبيق IBO Player؟ سهرة مشغّل IPTV مجاني بدون تفعيل مدفوع: Xtream Codes و M3U، دليل برامج، مشاهدة متعددة، ووضع أطفال على سامسونج وأندرويد."
     },
     {
+      "lang": "ar",
+      "title": "أفضل تطبيق IPTV للتلفزيون: كيف تختار؟",
+      "url": "https://sahratv.app/best-iptv-app/",
+      "description": "ما هو أفضل تطبيق IPTV لشاشة سامسونج وأندرويد تي في والجوال؟ مقارنة بين أنواع المشغّلات، والمزايا التي تهمّك فعلاً قبل أن تختار، ولماذا صُمّم سهرة."
+    },
+    {
       "lang": "en",
       "title": "Your night in, on every screen",
       "url": "https://sahratv.app/en/",
@@ -640,6 +682,12 @@
       "title": "A free alternative to IBO Player",
       "url": "https://sahratv.app/en/ibo-player-alternative/",
       "description": "Looking for an IBO Player alternative? Sahra is a free IPTV player with no paid activation: Xtream Codes and M3U, TV guide, multi-view and kids mode on Samsung and Android."
+    },
+    {
+      "lang": "en",
+      "title": "The best IPTV app for TV: how to choose",
+      "url": "https://sahratv.app/en/best-iptv-app/",
+      "description": "What is the best IPTV app for Samsung TV, Android TV and phones? The types of players, the features that actually matter before you choose, and why we built Sahra."
     }
   ],
   "legal": {

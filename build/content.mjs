@@ -377,6 +377,44 @@ export const pages = [
     },
     related: ['iptv-smarters-alternative', 'xtream-codes-player', 'm3u-player'],
   },
+  {
+    slug: 'best-iptv-app',
+    ar: {
+      title: 'أفضل تطبيق IPTV للتلفزيون والجوال: كيف تختار المشغّل المناسب | سهرة',
+      description: 'ما هو أفضل تطبيق IPTV لشاشة سامسونج وأندرويد تي في والجوال؟ مقارنة بين أنواع المشغّلات، والمزايا التي تهمّك فعلاً قبل أن تختار، ولماذا صُمّم سهرة.',
+      h1: 'أفضل <span class="grad-text">تطبيق IPTV</span> للتلفزيون: كيف تختار؟',
+      lead: 'تطبيق IPTV هو المشغّل الذي تضع فيه اشتراكك ليعرض القنوات والأفلام. الاشتراك نفسه يعمل في أكثر من تطبيق، لكن تجربة المشاهدة تختلف كثيراً من مشغّل لآخر.',
+      sections: [
+        ['أنواع تطبيقات IPTV', null, ['مشغّلات مجانية: تضيف فيها بيانات اشتراكك مباشرة، مثل سهرة', 'مشغّلات بتفعيل مدفوع: تتطلب دفع رسوم لتفعيل جهازك برقم MAC، وغالباً رفع القائمة من موقع خارجي', 'تطبيقات المزوّد الخاصة: يقدّمها بعض مزوّدي الخدمة لاشتراكهم فقط']],
+        ['ما الذي يهمّك قبل أن تختار؟', null, ['أن يعمل على جهازك: شاشة سامسونج، أندرويد تي في، أو الجوال', 'أن يدعم Xtream Codes و M3U معاً', 'سرعة فتح القنوات والتنقّل بينها بالريموت', 'دليل البرامج (EPG) وتصنيفات مرتّبة وبحث سريع', 'أن يحفظ مكانك في الأفلام والمسلسلات', 'رقم سري ووضع أطفال إن كان في البيت أطفال', 'واجهة عربية واضحة إن كنت تفضّل العربية']],
+        ['لماذا صمّمنا سهرة؟', ['أردنا مشغّلاً عربياً مجانياً يعمل بالريموت براحة، بدون تفعيل مدفوع وبدون إعلانات.'], ['يعمل على سامسونج (Tizen) وأندرويد تي في وجوجل تي في وفاير تي في وجوالات أندرويد', 'Xtream Codes و M3U و M3U8', 'دليل برامج، ومفضلة، ومتابعة المشاهدة', 'مشاهدة متعددة حتى 4 قنوات على التلفزيون', 'وضع أطفال كامل برقم سري']],
+        ['ملاحظة مهمّة', ['التطبيق لا يحدد جودة البث وحده: سرعة الإنترنت لديك وجودة سيرفر المزوّد تؤثران أكثر. إن واجهت تقطيعاً فاقرأ <a href="/guides/iptv-buffering/">دليل حل مشكلة التقطيع</a>. سهرة مشغّل فقط ولا يبيع اشتراكات.']],
+      ],
+      faq: [
+        ['ما هو أفضل تطبيق IPTV لشاشة سامسونج؟', 'اختر مشغّلاً مصمّماً لنظام Tizen ويعمل بالريموت بسهولة ويدعم Xtream Codes و M3U. سهرة مصمّم لهذا تحديداً ومجاني.'],
+        ['هل أحتاج تطبيقاً مدفوعاً لتشغيل الاشتراك؟', 'لا. اشتراكك يعمل في المشغّلات المجانية مثل سهرة، والتفعيل المدفوع ليس شرطاً.'],
+        ['هل يمكنني استخدام الاشتراك نفسه في أكثر من تطبيق؟', 'نعم، بيانات Xtream Codes أو رابط M3U تعمل في أي مشغّل يدعمها، ضمن عدد الاتصالات المسموح في اشتراكك.'],
+      ],
+    },
+    en: {
+      title: 'Best IPTV App for TV and Phone: How to Choose the Right Player | Sahra',
+      description: 'What is the best IPTV app for Samsung TV, Android TV and phones? The types of players, the features that actually matter before you choose, and why we built Sahra.',
+      h1: 'The best <span class="grad-text">IPTV app</span> for TV: how to choose',
+      lead: 'An IPTV app is the player you put your subscription in to watch channels and movies. The same subscription works in many apps, but the viewing experience differs a lot between players.',
+      sections: [
+        ['Types of IPTV apps', null, ['Free players: you enter your subscription details directly, like Sahra', 'Players with paid activation: you pay to activate your device by MAC address, often uploading the playlist on an outside website', 'Provider apps: some providers offer their own app for their subscription only']],
+        ['What matters before you choose', null, ['It runs on your device: Samsung TV, Android TV or your phone', 'It supports both Xtream Codes and M3U', 'Channels open fast and are easy to browse with the remote', 'A TV guide (EPG), tidy categories and fast search', 'It remembers where you stopped in movies and series', 'A PIN and kids mode if there are children at home', 'A clear interface in your language, including Arabic']],
+        ['Why we built Sahra', ['We wanted a free player that is comfortable with a remote, with no paid activation and no ads.'], ['Runs on Samsung (Tizen), Android TV, Google TV, Fire TV and Android phones', 'Xtream Codes, M3U and M3U8', 'TV guide, favorites and continue watching', 'Multi-view: up to 4 channels on TV', 'Full kids mode with a PIN']],
+        ['An important note', ['The app alone does not decide stream quality: your internet speed and the provider’s server matter more. If you get buffering, read the <a href="/en/guides/iptv-buffering/">buffering guide</a>. Sahra is a player only and sells no subscriptions.']],
+      ],
+      faq: [
+        ['What is the best IPTV app for Samsung TV?', 'Pick a player built for Tizen that is easy to use with the remote and supports Xtream Codes and M3U. Sahra is built exactly for this, and it is free.'],
+        ['Do I need a paid app to play my subscription?', 'No. Your subscription works in free players like Sahra; paid activation is not required.'],
+        ['Can I use the same subscription in more than one app?', 'Yes. Xtream Codes details or an M3U link work in any player that supports them, within the number of connections your subscription allows.'],
+      ],
+    },
+    related: ['samsung-tv-iptv', 'iptv-subscription', 'guides/iptv-buffering'],
+  },
 ];
 
 /* ---------- closed test page (temporary, noindex, not in the sitemap or menus) ---------- */
