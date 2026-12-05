@@ -245,9 +245,81 @@
     },
     {
       "lang": "ar",
+      "question": "هل أستطيع استخدام الاشتراك على جهازين؟",
+      "answer": "نعم إن كان اشتراكك يسمح بأكثر من اتصال. أضف البيانات نفسها في سهرة على التلفزيون والجوال، وستجد عدد الاتصالات في صفحة الحساب.",
+      "source": "https://sahratv.app/guides/setup/"
+    },
+    {
+      "lang": "ar",
       "question": "هل يعمل اشتراكي من IPTV Smarters في سهرة؟",
       "answer": "نعم، طالما أنه اشتراك Xtream Codes أو رابط M3U، فهو يعمل في سهرة.",
       "source": "https://sahratv.app/iptv-smarters-alternative/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل سهرة بديل لتطبيق Smarters Player Lite و IPTV Stream Player؟",
+      "answer": "نعم. هذه التطبيقات تشغّل اشتراكات Xtream Codes و M3U، وسهرة يشغّل النوعين نفسيهما مجاناً على التلفزيون والجوال.",
+      "source": "https://sahratv.app/iptv-smarters-alternative/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يعمل سهرة على تلفزيون سامسونج مثل IPTV Smarters Pro للتلفزيون؟",
+      "answer": "نعم، سهرة مصمم لتلفزيونات سامسونج بنظام Tizen ويعمل بالريموت بالكامل.",
+      "source": "https://sahratv.app/iptv-smarters-alternative/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يبيع سهرة اشتراكات IPTV؟",
+      "answer": "لا. سهرة مشغّل فقط. تحتاج اشتراكاً من مزوّد خدمة، ثم تشغّله في سهرة مجاناً.",
+      "source": "https://sahratv.app/iptv-subscription/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يعمل اشتراك IPTV واحد على جهازين؟",
+      "answer": "يعتمد ذلك على عدد الاتصالات في اشتراكك. يعرض سهرة هذا العدد في صفحة الحساب، ويمكنك إضافة الاشتراك نفسه على التلفزيون والجوال.",
+      "source": "https://sahratv.app/iptv-subscription/"
+    },
+    {
+      "lang": "ar",
+      "question": "ما الفرق بين Xtream Codes ورابط M3U؟",
+      "answer": "كلاهما يعطيك المحتوى نفسه غالباً. يتيح Xtream Codes تنظيماً أفضل للأفلام والمسلسلات ودليل البرامج، أما M3U فرابط واحد سهل النسخ.",
+      "source": "https://sahratv.app/iptv-subscription/"
+    },
+    {
+      "lang": "ar",
+      "question": "كيف أجدد اشتراك IPTV؟",
+      "answer": "التجديد يتم عند مزوّد الخدمة. بعد التجديد تبقى البيانات نفسها عادةً، فلا تحتاج إلى تغيير شيء في سهرة.",
+      "source": "https://sahratv.app/iptv-subscription/"
+    },
+    {
+      "lang": "ar",
+      "question": "لماذا يقطع IPTV في وقت المباريات فقط؟",
+      "answer": "لأن عدد المشاهدين على سيرفر المزوّد يرتفع كثيراً في وقت الذروة. هذه مشكلة في السيرفر ولا يحلّها تغيير التطبيق.",
+      "source": "https://sahratv.app/guides/iptv-buffering/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يحلّ VPN مشكلة التقطيع؟",
+      "answer": "أحياناً، إن كان مزوّد الإنترنت يبطّئ البث. لكنه يضيف تأخيراً، فجرّبه فقط بعد الخطوات الأخرى.",
+      "source": "https://sahratv.app/guides/iptv-buffering/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل أحتاج رسيفر خاصاً لبث بدون تقطيع؟",
+      "answer": "لا. التلفزيون الذكي مع اتصال إنترنت جيد يكفي، وسهرة يعمل مباشرة عليه دون جهاز إضافي.",
+      "source": "https://sahratv.app/guides/iptv-buffering/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل أحتاج إلى تفعيل مدفوع في سهرة؟",
+      "answer": "لا. سهرة مجاني بالكامل ولا يتطلب تفعيل الجهاز.",
+      "source": "https://sahratv.app/ibo-player-alternative/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يعمل سهرة على الأجهزة التي يعمل عليها IBO Player؟",
+      "answer": "يعمل سهرة على تلفزيونات سامسونج بنظام Tizen، وأندرويد تي في وجوجل تي في وفاير تي في، وجوالات أندرويد.",
+      "source": "https://sahratv.app/ibo-player-alternative/"
     },
     {
       "lang": "en",
@@ -371,9 +443,81 @@
     },
     {
       "lang": "en",
+      "question": "Can I use my subscription on two devices?",
+      "answer": "Yes, if your subscription allows more than one connection. Add the same details in Sahra on the TV and the phone; the account page shows your connections.",
+      "source": "https://sahratv.app/en/guides/setup/"
+    },
+    {
+      "lang": "en",
       "question": "Will my IPTV Smarters subscription work in Sahra?",
       "answer": "Yes, as long as it is an Xtream Codes login or an M3U link.",
       "source": "https://sahratv.app/en/iptv-smarters-alternative/"
+    },
+    {
+      "lang": "en",
+      "question": "Is Sahra an alternative to Smarters Player Lite and IPTV Stream Player?",
+      "answer": "Yes. Those apps play Xtream Codes and M3U subscriptions, and Sahra plays both types for free on TV and phones.",
+      "source": "https://sahratv.app/en/iptv-smarters-alternative/"
+    },
+    {
+      "lang": "en",
+      "question": "Does Sahra work on Samsung TV like IPTV Smarters Pro for TV?",
+      "answer": "Yes. Sahra is built for Samsung Tizen TVs and works fully with the remote.",
+      "source": "https://sahratv.app/en/iptv-smarters-alternative/"
+    },
+    {
+      "lang": "en",
+      "question": "Does Sahra sell IPTV subscriptions?",
+      "answer": "No. Sahra is a player only. You need a subscription from a provider, then you play it in Sahra for free.",
+      "source": "https://sahratv.app/en/iptv-subscription/"
+    },
+    {
+      "lang": "en",
+      "question": "Does one IPTV subscription work on two devices?",
+      "answer": "That depends on the connections in your subscription. Sahra shows the number on the account page, and you can add the same subscription on your TV and phone.",
+      "source": "https://sahratv.app/en/iptv-subscription/"
+    },
+    {
+      "lang": "en",
+      "question": "What is the difference between Xtream Codes and M3U?",
+      "answer": "Both usually give the same content. Xtream Codes organises movies, series and the TV guide better; M3U is a single link that is easy to copy.",
+      "source": "https://sahratv.app/en/iptv-subscription/"
+    },
+    {
+      "lang": "en",
+      "question": "How do I renew an IPTV subscription?",
+      "answer": "Renewal happens with your provider. Your details usually stay the same, so nothing changes in Sahra.",
+      "source": "https://sahratv.app/en/iptv-subscription/"
+    },
+    {
+      "lang": "en",
+      "question": "Why does IPTV buffer only during matches?",
+      "answer": "Because viewer numbers on the provider’s server spike at peak time. That is a server problem that changing the app cannot fix.",
+      "source": "https://sahratv.app/en/guides/iptv-buffering/"
+    },
+    {
+      "lang": "en",
+      "question": "Does a VPN fix buffering?",
+      "answer": "Sometimes, if your internet provider throttles streaming. It adds latency, so try it only after the other steps.",
+      "source": "https://sahratv.app/en/guides/iptv-buffering/"
+    },
+    {
+      "lang": "en",
+      "question": "Do I need a special receiver for smooth IPTV?",
+      "answer": "No. A smart TV with a good connection is enough, and Sahra runs on it directly with no extra device.",
+      "source": "https://sahratv.app/en/guides/iptv-buffering/"
+    },
+    {
+      "lang": "en",
+      "question": "Do I need a paid activation in Sahra?",
+      "answer": "No. Sahra is completely free and needs no device activation.",
+      "source": "https://sahratv.app/en/ibo-player-alternative/"
+    },
+    {
+      "lang": "en",
+      "question": "Does Sahra run on the same devices as IBO Player?",
+      "answer": "Sahra runs on Samsung Tizen TVs, Android TV, Google TV, Fire TV and Android phones.",
+      "source": "https://sahratv.app/en/ibo-player-alternative/"
     }
   ],
   "pages": [
@@ -403,9 +547,9 @@
     },
     {
       "lang": "ar",
-      "title": "مشغل M3U و M3U8 سريع ومرتّب",
+      "title": "شغّل قائمة تشغيل IPTV بصيغة M3U و M3U8",
       "url": "https://sahratv.app/m3u-player/",
-      "description": "شغّل روابط M3U و M3U8 على شاشة سامسونج وأندرويد تي في والجوال مع سهرة: الصق رابط القائمة وشاهد القنوات مرتّبة مع الشعارات ودليل البرامج."
+      "description": "شغّل قائمة تشغيل IPTV بصيغة M3U أو M3U8 على شاشة سامسونج وأندرويد تي في والجوال مع سهرة: الصق رابط القائمة وشاهد القنوات مرتّبة مع الشعارات ودليل البرامج."
     },
     {
       "lang": "ar",
@@ -418,6 +562,24 @@
       "title": "بديل عربي لتطبيقات IPTV Smarters",
       "url": "https://sahratv.app/iptv-smarters-alternative/",
       "description": "تبحث عن بديل لتطبيق IPTV Smarters؟ قارن مميزات سهرة: واجهة عربية بأسلوب منصات البث، مشاهدة متعددة، وضع أطفال، ودعم Xtream Codes و M3U مجاناً وبدون إعلانات."
+    },
+    {
+      "lang": "ar",
+      "title": "اشتراك IPTV: دليلك الكامل قبل أن تشترك",
+      "url": "https://sahratv.app/iptv-subscription/",
+      "description": "كل ما تحتاج معرفته عن اشتراك IPTV: ماذا تستلم من مزوّد الخدمة، كيف تختار اشتراكاً بدون تقطيع، الاشتراك التجريبي وعدد الأجهزة، وطريقة تشغيله على شاشة سامسونج وأندرويد."
+    },
+    {
+      "lang": "ar",
+      "title": "حل مشكلة تقطيع IPTV",
+      "url": "https://sahratv.app/guides/iptv-buffering/",
+      "description": "IPTV يقطع أو يعلّق؟ خطوات عملية لحل مشكلة التقطيع على شاشة سامسونج وأندرويد تي في والجوال: سرعة الإنترنت، الراوتر، صيغة البث، والاشتراك."
+    },
+    {
+      "lang": "ar",
+      "title": "بديل مجاني لتطبيق IBO Player",
+      "url": "https://sahratv.app/ibo-player-alternative/",
+      "description": "تبحث عن بديل لتطبيق IBO Player؟ سهرة مشغّل IPTV مجاني بدون تفعيل مدفوع: Xtream Codes و M3U، دليل برامج، مشاهدة متعددة، ووضع أطفال على سامسونج وأندرويد."
     },
     {
       "lang": "en",
@@ -460,6 +622,24 @@
       "title": "A modern alternative to IPTV Smarters",
       "url": "https://sahratv.app/en/iptv-smarters-alternative/",
       "description": "Looking for an IPTV Smarters alternative? Compare Sahra: streaming-app design, multi-view, kids mode, full Arabic and English, Xtream Codes and M3U support, free with no ads."
+    },
+    {
+      "lang": "en",
+      "title": "IPTV subscription: the complete guide",
+      "url": "https://sahratv.app/en/iptv-subscription/",
+      "description": "Everything about an IPTV subscription: what your provider sends you, how to choose one without buffering, free trials and multiple devices, and how to play it on Samsung TV and Android."
+    },
+    {
+      "lang": "en",
+      "title": "How to fix IPTV buffering",
+      "url": "https://sahratv.app/en/guides/iptv-buffering/",
+      "description": "IPTV buffering or freezing? Practical steps to fix it on Samsung TV, Android TV and phones: internet speed, router, stream format and your subscription."
+    },
+    {
+      "lang": "en",
+      "title": "A free alternative to IBO Player",
+      "url": "https://sahratv.app/en/ibo-player-alternative/",
+      "description": "Looking for an IBO Player alternative? Sahra is a free IPTV player with no paid activation: Xtream Codes and M3U, TV guide, multi-view and kids mode on Samsung and Android."
     }
   ],
   "legal": {

@@ -45,9 +45,13 @@ Check the subscription is active and the server URL is correct, then reload the 
 
 No. Sahra needs no account and keeps your details on your device.
 
+**Can I use my subscription on two devices?**
+
+Yes, if your subscription allows more than one connection. Add the same details in Sahra on the TV and the phone; the account page shows your connections.
+
 ## Read next
 
-[A beautiful Xtream Codes player · Play your Xtream Codes subscription on Samsung TV, Android TV and phones with Sahra: live TV, movies, series a…](https://sahratv.app/en/xtream-codes-player/) · [A fast, tidy M3U & M3U8 player · Play M3U and M3U8 playlists on Samsung TV, Android TV and phones with Sahra: paste your playlist link and get …](https://sahratv.app/en/m3u-player/) · [The best IPTV experience on Samsung TV · Sahra is a free IPTV app for Samsung Smart TVs running Tizen: Xtream Codes and M3U playlists, EPG TV guide, mu…](https://sahratv.app/en/samsung-tv-iptv/)
+[IPTV subscription: the complete guide · Everything about an IPTV subscription: what your provider sends you, how to choose one without buffering, free…](https://sahratv.app/en/iptv-subscription/) · [How to fix IPTV buffering · IPTV buffering or freezing? Practical steps to fix it on Samsung TV, Android TV and phones: internet speed, ro…](https://sahratv.app/en/guides/iptv-buffering/) · [A beautiful Xtream Codes player · Play your Xtream Codes subscription on Samsung TV, Android TV and phones with Sahra: live TV, movies, series a…](https://sahratv.app/en/xtream-codes-player/)
 
 ## Ready for movie night?
 

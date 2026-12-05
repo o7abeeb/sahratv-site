@@ -35,9 +35,17 @@ IPTV Smarters is a trademark of its owners and is not affiliated with Sahra. Thi
 
 Yes, as long as it is an Xtream Codes login or an M3U link.
 
+**Is Sahra an alternative to Smarters Player Lite and IPTV Stream Player?**
+
+Yes. Those apps play Xtream Codes and M3U subscriptions, and Sahra plays both types for free on TV and phones.
+
+**Does Sahra work on Samsung TV like IPTV Smarters Pro for TV?**
+
+Yes. Sahra is built for Samsung Tizen TVs and works fully with the remote.
+
 ## Read next
 
-[Set up IPTV step by step · Step-by-step guide: add an Xtream Codes subscription or M3U link in the Sahra app on Samsung TV, Android TV or…](https://sahratv.app/en/guides/setup/) · [A beautiful Xtream Codes player · Play your Xtream Codes subscription on Samsung TV, Android TV and phones with Sahra: live TV, movies, series a…](https://sahratv.app/en/xtream-codes-player/) · [The best IPTV experience on Samsung TV · Sahra is a free IPTV app for Samsung Smart TVs running Tizen: Xtream Codes and M3U playlists, EPG TV guide, mu…](https://sahratv.app/en/samsung-tv-iptv/)
+[A free alternative to IBO Player · Looking for an IBO Player alternative? Sahra is a free IPTV player with no paid activation: Xtream Codes and M…](https://sahratv.app/en/ibo-player-alternative/) · [Set up IPTV step by step · Step-by-step guide: add an Xtream Codes subscription or M3U link in the Sahra app on Samsung TV, Android TV or…](https://sahratv.app/en/guides/setup/) · [The best IPTV experience on Samsung TV · Sahra is a free IPTV app for Samsung Smart TVs running Tizen: Xtream Codes and M3U playlists, EPG TV guide, mu…](https://sahratv.app/en/samsung-tv-iptv/)
 
 ## Ready for movie night?
 

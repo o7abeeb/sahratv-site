@@ -13,6 +13,12 @@ Paste the M3U link from your provider and Sahra turns it into organised channels
 
 [Get the app](https://sahratv.app/en/#download)
 
+## How do I play an IPTV playlist?
+
+- Copy the playlist (M3U) link your provider sent you
+- Open Sahra and choose M3U when adding an account
+- Paste the link and sign in; channels appear organised by category
+
 ## What is an M3U link?
 
 M3U is a playlist file that lists channel links, names and logos. M3U8 is the same format in UTF-8 and is also used for HLS streaming.

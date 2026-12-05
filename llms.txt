@@ -19,11 +19,17 @@
 - [A beautiful Xtream Codes player](https://sahratv.app/en/xtream-codes-player/): Play your Xtream Codes subscription on Samsung TV, Android TV and phones with Sahra: live TV, movies, series and EPG from just the server URL, username and password.
 - [مشغل Xtream Codes بواجهة عربية](https://sahratv.app/xtream-codes-player/) (Arabic)
 - [A fast, tidy M3U & M3U8 player](https://sahratv.app/en/m3u-player/): Play M3U and M3U8 playlists on Samsung TV, Android TV and phones with Sahra: paste your playlist link and get organised channels with logos and a TV guide.
-- [مشغل M3U و M3U8 سريع ومرتّب](https://sahratv.app/m3u-player/) (Arabic)
+- [شغّل قائمة تشغيل IPTV بصيغة M3U و M3U8](https://sahratv.app/m3u-player/) (Arabic)
 - [Set up IPTV step by step](https://sahratv.app/en/guides/setup/): Step-by-step guide: add an Xtream Codes subscription or M3U link in the Sahra app on Samsung TV, Android TV or your phone and start watching in a minute.
 - [طريقة تشغيل IPTV خطوة بخطوة](https://sahratv.app/guides/setup/) (Arabic)
 - [A modern alternative to IPTV Smarters](https://sahratv.app/en/iptv-smarters-alternative/): Looking for an IPTV Smarters alternative? Compare Sahra: streaming-app design, multi-view, kids mode, full Arabic and English, Xtream Codes and M3U support, free with no ads.
 - [بديل عربي لتطبيقات IPTV Smarters](https://sahratv.app/iptv-smarters-alternative/) (Arabic)
+- [IPTV subscription: the complete guide](https://sahratv.app/en/iptv-subscription/): Everything about an IPTV subscription: what your provider sends you, how to choose one without buffering, free trials and multiple devices, and how to play it on Samsung TV and Android.
+- [اشتراك IPTV: دليلك الكامل قبل أن تشترك](https://sahratv.app/iptv-subscription/) (Arabic)
+- [How to fix IPTV buffering](https://sahratv.app/en/guides/iptv-buffering/): IPTV buffering or freezing? Practical steps to fix it on Samsung TV, Android TV and phones: internet speed, router, stream format and your subscription.
+- [حل مشكلة تقطيع IPTV](https://sahratv.app/guides/iptv-buffering/) (Arabic)
+- [A free alternative to IBO Player](https://sahratv.app/en/ibo-player-alternative/): Looking for an IBO Player alternative? Sahra is a free IPTV player with no paid activation: Xtream Codes and M3U, TV guide, multi-view and kids mode on Samsung and Android.
+- [بديل مجاني لتطبيق IBO Player](https://sahratv.app/ibo-player-alternative/) (Arabic)
 - [Privacy policy](https://sahratv.app/en/privacy/)
 - [Terms of use](https://sahratv.app/en/terms/)
 

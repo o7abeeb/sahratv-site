@@ -2,6 +2,7 @@
   // Worker in front of the GitHub Pages site (sahratv.app is proxied through Cloudflare).
   // Deploy: cd worker && wrangler deploy
   "name": "sahra-site",
+  "account_id": "33475c14db1fb117e0a6d1d16e131ea2",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "routes": [{ "pattern": "sahratv.app/*", "zone_name": "sahratv.app" }],

@@ -35,9 +35,17 @@ IPTV Smarters علامة تجارية لمالكيها، ولا يرتبط سه�
 
 نعم، طالما أنه اشتراك Xtream Codes أو رابط M3U، فهو يعمل في سهرة.
 
+**هل سهرة بديل لتطبيق Smarters Player Lite و IPTV Stream Player؟**
+
+نعم. هذه التطبيقات تشغّل اشتراكات Xtream Codes و M3U، وسهرة يشغّل النوعين نفسيهما مجاناً على التلفزيون والجوال.
+
+**هل يعمل سهرة على تلفزيون سامسونج مثل IPTV Smarters Pro للتلفزيون؟**
+
+نعم، سهرة مصمم لتلفزيونات سامسونج بنظام Tizen ويعمل بالريموت بالكامل.
+
 ## اقرأ أيضاً
 
-[طريقة تشغيل IPTV خطوة بخطوة · دليل بالصور: كيف تضيف اشتراك Xtream Codes أو رابط M3U في تطبيق سهرة على شاشة سامسونج أو أندرويد تي في أو الجوا…](https://sahratv.app/guides/setup/) · [مشغل Xtream Codes بواجهة عربية · شغّل اشتراك Xtream Codes على تلفزيون سامسونج وأندرويد تي في والجوال مع سهرة: قنوات مباشرة وأفلام ومسلسلات ودلي…](https://sahratv.app/xtream-codes-player/) · [أفضل تجربة IPTV على شاشة سامسونج · سهرة تطبيق IPTV مجاني لشاشات سامسونج الذكية بنظام Tizen: تشغيل Xtream Codes وروابط M3U، دليل برامج EPG، مشاهدة…](https://sahratv.app/samsung-tv-iptv/)
+[بديل مجاني لتطبيق IBO Player · تبحث عن بديل لتطبيق IBO Player؟ سهرة مشغّل IPTV مجاني بدون تفعيل مدفوع: Xtream Codes و M3U، دليل برامج، مشاهدة…](https://sahratv.app/ibo-player-alternative/) · [طريقة تشغيل IPTV خطوة بخطوة · دليل بالصور: كيف تضيف اشتراك Xtream Codes أو رابط M3U في تطبيق سهرة على شاشة سامسونج أو أندرويد تي في أو الجوا…](https://sahratv.app/guides/setup/) · [أفضل تجربة IPTV على شاشة سامسونج · سهرة تطبيق IPTV مجاني لشاشات سامسونج الذكية بنظام Tizen: تشغيل Xtream Codes وروابط M3U، دليل برامج EPG، مشاهدة…](https://sahratv.app/samsung-tv-iptv/)
 
 ## جاهز لسهرتك؟
 
