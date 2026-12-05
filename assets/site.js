@@ -90,3 +90,40 @@
     onView(ph, function (v) { clearTimeout(t); if (v) run(); });
   });
 })();
+
+// WebMCP: let in-browser AI agents ask about Sahra (read-only, same data as /mcp and /api/v1).
+(function () {
+  var mc = document.modelContext || navigator.modelContext;
+  if (!mc || typeof mc.registerTool !== 'function') return;
+  var kb;
+  var load = function () { return kb || (kb = fetch('/agent/knowledge.json').then(function (r) { return r.json(); })); };
+  var pageLang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  var langOf = function (a) { return a && (a.lang === 'ar' || a.lang === 'en') ? a.lang : pageLang; };
+  var norm = function (s) { return String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\p{L}\p{N}\s]/gu, ' '); };
+  var reply = function (data) { return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }; };
+  var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  var opts = ctrl ? { signal: ctrl.signal } : undefined;
+  var langProp = { type: 'string', enum: ['en', 'ar'], description: 'Answer language (defaults to the page language)' };
+  var tools = [
+    { name: 'get_app_info', description: 'Facts about the Sahra IPTV player: platforms, subscription types, features, price, privacy and where to get it.',
+      inputSchema: { type: 'object', properties: { lang: langProp } },
+      execute: function (a) { return load().then(function (k) { var l = langOf(a); return reply({ name: k.name, summary: k.summary[l], price: k.price, platforms: k.platforms, subscriptionTypes: k.subscriptionTypes, features: k.features, privacy: k.privacy, install: k.install, downloadPage: k.downloadPage[l], contact: k.contact, disclaimer: k.contentDisclaimer }); }); } },
+    { name: 'get_setup_steps', description: 'How to add an Xtream Codes or M3U subscription in Sahra on a device, with install status for that device.',
+      inputSchema: { type: 'object', properties: { device: { type: 'string', enum: ['samsung-tv', 'android-tv', 'fire-tv', 'android-phone', 'ios'] }, lang: langProp } },
+      execute: function (a) { return load().then(function (k) { var l = langOf(a); return reply({ device: a && a.device || null, install: a && a.device ? k.install[a.device] : k.install, steps: k.setupSteps[l], tips: k.tips[l] }); }); } },
+    { name: 'search_faq', description: 'Search Sahra frequently asked questions in Arabic or English.',
+      inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Question or keywords' }, lang: langProp }, required: ['query'] },
+      execute: function (a) { return load().then(function (k) {
+        var l = langOf(a), words = norm(a && a.query).split(/\s+/).filter(function (w) { return w.length > 1; });
+        var hits = k.faq.filter(function (f) { return f.lang === l; }).map(function (f) {
+          var hay = norm(f.question + ' ' + f.answer);
+          return { f: f, s: words.reduce(function (n, w) { return n + (hay.indexOf(w) >= 0 ? 1 : 0); }, 0) };
+        }).filter(function (x) { return x.s > 0 || !words.length; }).sort(function (x, y) { return y.s - x.s; }).slice(0, 5).map(function (x) { return x.f; });
+        return reply({ results: hits });
+      }); } },
+  ];
+  tools.forEach(function (t) {
+    try { var p = mc.registerTool(t, opts); if (p && p.catch) p.catch(function () {}); } catch (e) { /* older API shape */ }
+  });
+  window.addEventListener('pagehide', function () { if (ctrl) ctrl.abort(); });
+})();

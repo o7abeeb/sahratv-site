@@ -1,0 +1,48 @@
+{
+  "serverInfo": {
+    "name": "sahra-info",
+    "title": "Sahra IPTV Player — product info",
+    "version": "1.0.0"
+  },
+  "description": "Read-only MCP server answering questions about the Sahra IPTV player app: devices, setup, features, FAQ and links. No authentication, no user data.",
+  "protocolVersion": "2025-06-18",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://sahratv.app/mcp"
+  },
+  "endpoint": "https://sahratv.app/mcp",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false,
+      "subscribe": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_app_info",
+      "description": "Facts about the Sahra IPTV player: platforms, supported subscription types, features, price, privacy and install status."
+    },
+    {
+      "name": "get_setup_steps",
+      "description": "Step-by-step instructions to add an Xtream Codes or M3U subscription in Sahra on a given device, in Arabic or English."
+    },
+    {
+      "name": "search_faq",
+      "description": "Search Sahra's frequently asked questions (Arabic and English) and return the best matching answers."
+    },
+    {
+      "name": "list_pages",
+      "description": "List the pages of sahratv.app with their URLs and descriptions, to cite or link."
+    }
+  ],
+  "authentication": {
+    "required": false
+  },
+  "documentationUrl": "https://sahratv.app/docs/api/",
+  "iconUrl": "https://sahratv.app/assets/icon-512.png",
+  "websiteUrl": "https://sahratv.app/en/",
+  "contact": "support@sahratv.app"
+}

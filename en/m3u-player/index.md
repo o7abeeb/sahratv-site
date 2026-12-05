@@ -1,0 +1,45 @@
+---
+title: "M3U & M3U8 Player for IPTV on TV and Phone | Sahra"
+description: "Play M3U and M3U8 playlists on Samsung TV, Android TV and phones with Sahra: paste your playlist link and get organised channels with logos and a TV guide."
+url: https://sahratv.app/en/m3u-player/
+lang: en
+---
+
+[Home](https://sahratv.app/en/) / A fast, tidy M3U & M3U8 player
+
+# A fast, tidy M3U & M3U8 player
+
+Paste the M3U link from your provider and Sahra turns it into organised channels with categories and logos in seconds.
+
+[Get the app](https://sahratv.app/en/#download)
+
+## What is an M3U link?
+
+M3U is a playlist file that lists channel links, names and logos. M3U8 is the same format in UTF-8 and is also used for HLS streaming.
+
+## What Sahra does with your playlist
+
+- Reads categories (group-title) and shows them as sections
+- Shows channel logos (tvg-logo)
+- Links the TV guide through tvg-id when available
+- Recognises movies and series in the playlist
+
+## Frequently asked questions
+
+**Does Sahra support local M3U files?**
+
+Sahra supports M3U and M3U8 links over the internet (http or https).
+
+**My playlist is huge. Will it cope?**
+
+Yes. Sahra is built for big playlists with thousands of channels and has instant search.
+
+## Read next
+
+[Set up IPTV step by step · Step-by-step guide: add an Xtream Codes subscription or M3U link in the Sahra app on Samsung TV, Android TV or…](https://sahratv.app/en/guides/setup/) · [A beautiful Xtream Codes player · Play your Xtream Codes subscription on Samsung TV, Android TV and phones with Sahra: live TV, movies, series a…](https://sahratv.app/en/xtream-codes-player/) · [IPTV for Android TV and phones · Sahra is a free IPTV player for Android TV, Google TV, Fire TV and phones: Xtream Codes and M3U, TV guide, Chr…](https://sahratv.app/en/android-tv-iptv/)
+
+## Ready for movie night?
+
+Sahra is coming soon to the Samsung store and Google Play. Get notified at launch.
+
+[Notify me at launch](mailto:support@sahratv.app?subject=Sahra%20-%20notify%20me%20at%20launch) · [Contact us](mailto:support@sahratv.app)

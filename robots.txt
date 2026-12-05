@@ -1,5 +1,7 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /download/
 
 Sitemap: https://sahratv.app/sitemap.xml
+Agentmap: https://sahratv.app/.well-known/ai-catalog.json

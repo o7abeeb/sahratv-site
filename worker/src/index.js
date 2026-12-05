@@ -1,0 +1,200 @@
+// sahra-site: Worker in front of the GitHub Pages site on sahratv.app.
+//  - Link headers (RFC 8288) on pages, markdown for Accept: text/markdown (serves the prebuilt index.md)
+//  - correct types/CORS for the agent-discovery files in /.well-known
+//  - read-only product-info REST API (/api/v1/*) and MCP server (/mcp, Streamable HTTP, stateless)
+// Everything else passes through to the origin untouched (including ACME challenges for GitHub's certificate).
+
+const VERSION = '1.0.0';
+const LINKS = [
+  '</.well-known/api-catalog>; rel="api-catalog"',
+  '</api/openapi.json>; rel="service-desc"; type="application/openapi+json"',
+  '</docs/api/>; rel="service-doc"; type="text/html"',
+  '</llms.txt>; rel="describedby"; type="text/markdown"',
+  '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
+];
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version' };
+const DEVICES = ['samsung-tv', 'android-tv', 'fire-tv', 'android-phone', 'ios'];
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const p = url.pathname;
+    if (request.method === 'OPTIONS' && (p === '/mcp' || p.startsWith('/api/') || p.startsWith('/.well-known/'))) return new Response(null, { status: 204, headers: CORS });
+    if (p.startsWith('/.well-known/acme-challenge/')) return fetch(request);
+    if (p.startsWith('/worker/')) return new Response('Not found', { status: 404 });
+    if (p === '/mcp') return mcp(request, url);
+    if (p.startsWith('/api/v1/')) return api(request, url);
+
+    const res = await fetch(request);
+    if (p.startsWith('/.well-known/')) return wellKnown(p, res);
+
+    const type = res.headers.get('content-type') || '';
+    if (!type.includes('text/html')) return res;
+    if (wantsMarkdown(request) && res.ok) {
+      const md = await markdownFor(request, url);
+      if (md) return md;
+    }
+    const out = new Response(res.body, res);
+    for (const l of LINKS) out.headers.append('Link', l);
+    if (res.ok) out.headers.append('Link', `<${mdPath(p)}>; rel="alternate"; type="text/markdown"`);
+    out.headers.append('Vary', 'Accept');
+    return out;
+  },
+};
+
+/* ---------------- pages ---------------- */
+function wantsMarkdown(request) {
+  const a = (request.headers.get('accept') || '').toLowerCase();
+  if (!a.includes('text/markdown')) return false;
+  // prefer markdown unless text/html is asked for with a higher q
+  const q = (t) => { const m = a.split(',').map((x) => x.trim()).find((x) => x.startsWith(t)); if (!m) return -1; const v = /;\s*q=([\d.]+)/.exec(m); return v ? +v[1] : 1; };
+  return q('text/markdown') >= q('text/html');
+}
+const mdPath = (p) => (p.endsWith('/') ? p + 'index.md' : p.endsWith('.html') ? p.replace(/[^/]+$/, 'index.md') : p + '/index.md');
+async function markdownFor(request, url) {
+  const r = await fetch(new URL(mdPath(url.pathname), url), { headers: { 'user-agent': request.headers.get('user-agent') || 'sahra-site' } });
+  if (!r.ok) return null;
+  const body = await r.text();
+  return new Response(request.method === 'HEAD' ? null : body, {
+    headers: {
+      'Content-Type': 'text/markdown; charset=utf-8',
+      'x-markdown-tokens': String(Math.ceil(body.length / 4)),
+      'Vary': 'Accept',
+      'Cache-Control': 'public, max-age=600',
+      'Content-Location': mdPath(url.pathname),
+      'Link': LINKS.join(', '),
+      'Access-Control-Allow-Origin': '*',
+    },
+  });
+}
+
+function wellKnown(p, res) {
+  if (!res.ok) return res;
+  const out = new Response(res.body, res);
+  out.headers.set('Access-Control-Allow-Origin', '*');
+  if (p === '/.well-known/api-catalog') out.headers.set('Content-Type', 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"');
+  else if (p.endsWith('.json')) out.headers.set('Content-Type', 'application/json; charset=utf-8');
+  else if (p.endsWith('.md')) out.headers.set('Content-Type', 'text/markdown; charset=utf-8');
+  return out;
+}
+
+/* ---------------- knowledge ---------------- */
+let kbCache = null;
+async function knowledge(url) {
+  if (kbCache && Date.now() - kbCache.at < 10 * 60 * 1000) return kbCache.data;
+  const r = await fetch(new URL('/agent/knowledge.json', url), { cf: { cacheTtl: 600, cacheEverything: true } });
+  if (!r.ok) throw new Error('knowledge unavailable: ' + r.status);
+  kbCache = { at: Date.now(), data: await r.json() };
+  return kbCache.data;
+}
+const L = (v) => (v === 'ar' ? 'ar' : 'en');
+const norm = (s) => String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\p{L}\p{N}\s]/gu, ' ');
+
+const ops = {
+  info(k, a) {
+    const l = L(a.lang);
+    return { name: k.name, alternateNames: k.alternateNames, summary: k.summary[l], price: k.price, disclaimer: k.contentDisclaimer, platforms: k.platforms, subscriptionTypes: k.subscriptionTypes, features: k.features, privacy: k.privacy, install: k.install, downloadPage: k.downloadPage[l], website: k.website[l], legal: k.legal, contact: k.contact, updated: k.updated };
+  },
+  setup(k, a) {
+    const l = L(a.lang);
+    if (a.device && !DEVICES.includes(a.device)) throw new RangeError(`device must be one of: ${DEVICES.join(', ')}`);
+    return { device: a.device || null, install: a.device ? k.install[a.device] : k.install, steps: k.setupSteps[l], tips: k.tips[l], guide: k.pages.find((x) => x.lang === l && x.url.includes('/guides/setup/'))?.url };
+  },
+  faq(k, a) {
+    const l = L(a.lang);
+    const words = norm(a.query ?? a.q).split(/\s+/).filter((w) => w.length > 1);
+    const list = k.faq.filter((f) => f.lang === l);
+    if (!words.length) return { results: list };
+    const results = list.map((f) => { const hay = norm(`${f.question} ${f.answer}`); return { f, s: words.reduce((n, w) => n + (hay.includes(w) ? 1 : 0), 0) }; })
+      .filter((x) => x.s > 0).sort((x, y) => y.s - x.s).slice(0, 5).map((x) => x.f);
+    return { results };
+  },
+  pages(k, a) {
+    const l = L(a.lang);
+    return { pages: k.pages.filter((x) => x.lang === l), legal: k.legal };
+  },
+};
+
+/* ---------------- REST ---------------- */
+const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data, null, 2), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300', ...CORS, ...extra } });
+
+async function api(request, url) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'method not allowed' }, 405, { Allow: 'GET, HEAD, OPTIONS' });
+  const name = url.pathname.slice('/api/v1/'.length).replace(/\/$/, '');
+  if (name === 'health') return json({ status: 'ok', version: VERSION, time: new Date().toISOString() }, 200, { 'Cache-Control': 'no-store' });
+  const op = { info: 'info', setup: 'setup', faq: 'faq', pages: 'pages' }[name];
+  if (!op) return json({ error: 'not found', endpoints: ['/api/v1/info', '/api/v1/setup', '/api/v1/faq', '/api/v1/pages', '/api/v1/health'], docs: '/docs/api/' }, 404);
+  const args = Object.fromEntries(url.searchParams);
+  try { return json(ops[op](await knowledge(url), args)); }
+  catch (e) { return json({ error: e.message }, e instanceof RangeError ? 400 : 502); }
+}
+
+/* ---------------- MCP (Streamable HTTP, stateless JSON responses) ---------------- */
+const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
+const langSchema = { type: 'string', enum: ['en', 'ar'], description: 'Answer language, default en' };
+const TOOLS = [
+  { name: 'get_app_info', title: 'Sahra app facts', description: 'Facts about the Sahra IPTV player: platforms, supported subscription types, features, price, privacy and install status.', inputSchema: { type: 'object', properties: { lang: langSchema } }, run: 'info' },
+  { name: 'get_setup_steps', title: 'Setup steps', description: 'Step-by-step instructions to add an Xtream Codes or M3U subscription in Sahra on a given device, with that device\'s install status, in Arabic or English.', inputSchema: { type: 'object', properties: { device: { type: 'string', enum: DEVICES }, lang: langSchema } }, run: 'setup' },
+  { name: 'search_faq', title: 'Search the FAQ', description: 'Search Sahra\'s frequently asked questions (Arabic and English) and return the best matching answers.', inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Question or keywords' }, lang: langSchema }, required: ['query'] }, run: 'faq' },
+  { name: 'list_pages', title: 'Site pages', description: 'List the pages of sahratv.app with their URLs and descriptions, to cite or link.', inputSchema: { type: 'object', properties: { lang: langSchema } }, run: 'pages' },
+];
+const RESOURCES = [
+  { uri: 'https://sahratv.app/agent/knowledge.json', name: 'knowledge', title: 'Sahra knowledge file', mimeType: 'application/json', description: 'All facts, install status, setup steps and FAQ in one JSON file.' },
+  { uri: 'https://sahratv.app/llms.txt', name: 'llms-txt', title: 'llms.txt', mimeType: 'text/markdown', description: 'Short summary of Sahra and its pages for language models.' },
+];
+
+async function mcp(request, url) {
+  if (request.method === 'GET' || request.method === 'DELETE') return new Response('This MCP server is stateless: send JSON-RPC with POST.', { status: 405, headers: { Allow: 'POST, OPTIONS', ...CORS } });
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST, OPTIONS', ...CORS } });
+  let body;
+  try { body = await request.json(); } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400, { 'Cache-Control': 'no-store' }); }
+  const batch = Array.isArray(body);
+  const replies = (await Promise.all((batch ? body : [body]).map((m) => rpc(m, url)))).filter(Boolean);
+  if (!replies.length) return new Response(null, { status: 202, headers: CORS });
+  return json(batch ? replies : replies[0], 200, { 'Cache-Control': 'no-store' });
+}
+
+async function rpc(msg, url) {
+  if (!msg || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') return msg && 'id' in msg ? err(msg.id ?? null, -32600, 'Invalid Request') : null;
+  const isNote = !('id' in msg);
+  const ok = (result) => (isNote ? null : { jsonrpc: '2.0', id: msg.id, result });
+  const a = msg.params || {};
+  try {
+    switch (msg.method) {
+      case 'initialize':
+        return ok({
+          protocolVersion: PROTOCOLS.includes(a.protocolVersion) ? a.protocolVersion : PROTOCOLS[1],
+          capabilities: { tools: { listChanged: false }, resources: { listChanged: false, subscribe: false } },
+          serverInfo: { name: 'sahra-info', title: 'Sahra IPTV Player — product info', version: VERSION, websiteUrl: 'https://sahratv.app/en/' },
+          instructions: 'Read-only facts about the Sahra IPTV player app (sahratv.app). Sahra is a player only: it provides no channels or streams. Use get_setup_steps for install status before telling someone where to download.',
+        });
+      case 'ping': return ok({});
+      case 'tools/list': return ok({ tools: TOOLS.map(({ run, ...t }) => ({ ...t, annotations: { readOnlyHint: true, openWorldHint: false } })) });
+      case 'tools/call': {
+        const t = TOOLS.find((x) => x.name === a.name);
+        if (!t) return err(msg.id, -32602, `Unknown tool: ${a.name}`);
+        try {
+          const data = ops[t.run](await knowledge(url), a.arguments || {});
+          return ok({ content: [{ type: 'text', text: JSON.stringify(data, null, 2) }], structuredContent: data, isError: false });
+        } catch (e) {
+          return ok({ content: [{ type: 'text', text: e.message }], isError: true });
+        }
+      }
+      case 'resources/list': return ok({ resources: RESOURCES });
+      case 'resources/templates/list': return ok({ resourceTemplates: [] });
+      case 'resources/read': {
+        const r = RESOURCES.find((x) => x.uri === a.uri);
+        if (!r) return err(msg.id, -32002, 'Resource not found');
+        const res = await fetch(r.uri);
+        return ok({ contents: [{ uri: r.uri, mimeType: r.mimeType, text: await res.text() }] });
+      }
+      case 'prompts/list': return ok({ prompts: [] });
+      default:
+        if (msg.method.startsWith('notifications/')) return null;
+        return err(msg.id, -32601, `Method not found: ${msg.method}`);
+    }
+  } catch (e) {
+    return isNote ? null : err(msg.id, -32603, e.message);
+  }
+}
+const err = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, message } });

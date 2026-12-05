@@ -1,0 +1,471 @@
+{
+  "name": "Sahra",
+  "alternateNames": [
+    "سهرة",
+    "Sahra TV",
+    "Sahra IPTV"
+  ],
+  "updated": "2026-12-01",
+  "website": {
+    "ar": "https://sahratv.app/",
+    "en": "https://sahratv.app/en/"
+  },
+  "summary": {
+    "en": "Sahra is a free, ad-free IPTV player app for Samsung Smart TVs (Tizen), Android TV, Google TV, Fire TV and Android phones and tablets. It plays the user's own IPTV subscription (Xtream Codes or M3U/M3U8 playlist). It is a player only and provides no channels or content. Full Arabic and English interface.",
+    "ar": "سهرة مشغّل IPTV مجاني وبدون إعلانات لشاشات سامسونج الذكية وأندرويد تي في وجوجل تي في وفاير تي في والجوالات والأجهزة اللوحية بنظام أندرويد. يشغّل اشتراك IPTV الخاص بالمستخدم (Xtream Codes أو قائمة M3U/M3U8). هو مشغّل فقط ولا يقدّم أي قنوات أو محتوى. واجهة عربية وإنجليزية كاملة."
+  },
+  "price": "Free, no ads, no account required",
+  "contentDisclaimer": "Sahra provides no channels, streams or subscriptions. Users bring their own IPTV subscription from a provider of their choice.",
+  "platforms": [
+    "Samsung Tizen TV (2017 and newer)",
+    "Android TV / Google TV",
+    "Amazon Fire TV",
+    "Android phones and tablets (Android 7+)",
+    "iOS (planned)"
+  ],
+  "subscriptionTypes": [
+    "Xtream Codes API (server URL, username, password)",
+    "M3U / M3U8 playlist link"
+  ],
+  "features": [
+    "Live TV with native player",
+    "Movies and series (VOD)",
+    "EPG TV guide with catch-up",
+    "Multi-view: up to 4 streams at once on TV",
+    "Continue watching and next episode",
+    "Instant search",
+    "Audio and subtitle tracks",
+    "Kids mode with PIN and parental controls",
+    "Chromecast (Android)",
+    "Picture-in-picture (Android)",
+    "Arabic and English interface"
+  ],
+  "privacy": "Subscription credentials and watch history stay on the device. The app connects directly to the user's provider. Anonymous usage statistics (Firebase) can be turned off in Settings.",
+  "install": {
+    "samsung-tv": {
+      "store": "Samsung TV Apps store",
+      "status": "coming-soon",
+      "note": "Submitted to the Samsung TV store and in review. Search for \"Sahra\" in Apps once it is live."
+    },
+    "android-tv": {
+      "store": "Google Play",
+      "status": "coming-soon",
+      "note": "Google Play release is in closed testing. Search for \"Sahra\" on Google Play once it is live."
+    },
+    "fire-tv": {
+      "store": "Google Play / sideload",
+      "status": "coming-soon",
+      "note": "Fire TV support ships with the Android TV release."
+    },
+    "android-phone": {
+      "store": "Google Play",
+      "status": "coming-soon",
+      "note": "Google Play release is in closed testing."
+    },
+    "ios": {
+      "store": "App Store",
+      "status": "planned",
+      "note": "iPhone and iPad versions are planned."
+    }
+  },
+  "downloadPage": {
+    "ar": "https://sahratv.app/#download",
+    "en": "https://sahratv.app/en/#download"
+  },
+  "setupSteps": {
+    "ar": [
+      {
+        "title": "ثبّت تطبيق سهرة",
+        "detail": "من متجر سامسونج على التلفزيون، أو من Google Play على أندرويد تي في والجوال. ابحث عن \"Sahra\" أو \"سهرة\"."
+      },
+      {
+        "title": "اختر نوع الاشتراك",
+        "detail": "عند فتح التطبيق لأول مرة اختر Xtream Codes إن كان لديك رابط سيرفر واسم مستخدم وكلمة مرور، أو M3U إن كان لديك رابط قائمة."
+      },
+      {
+        "title": "أدخل البيانات",
+        "detail": "اكتب رابط السيرفر مع المنفذ (مثل http://example.com:8080) واسم المستخدم وكلمة المرور، أو الصق رابط M3U كاملاً."
+      },
+      {
+        "title": "ابدأ المشاهدة",
+        "detail": "يحمّل سهرة القنوات والأفلام والمسلسلات ودليل البرامج. اختر قناة أو فيلماً واضغط تشغيل."
+      }
+    ],
+    "en": [
+      {
+        "title": "Install Sahra",
+        "detail": "From the Samsung store on your TV, or Google Play on Android TV and phones. Search for “Sahra”."
+      },
+      {
+        "title": "Choose your subscription type",
+        "detail": "On first launch pick Xtream Codes if you have a server URL, username and password, or M3U if you have a playlist link."
+      },
+      {
+        "title": "Enter your details",
+        "detail": "Type the server URL with its port (e.g. http://example.com:8080), username and password, or paste the full M3U link."
+      },
+      {
+        "title": "Start watching",
+        "detail": "Sahra loads channels, movies, series and the TV guide. Pick something and press play."
+      }
+    ]
+  },
+  "tips": {
+    "ar": [
+      "استخدم اتصالاً سلكياً أو شبكة 5GHz للبث بجودة 4K",
+      "فعّل وضع الأطفال من الإعدادات إن كان الجهاز يستخدمه أطفال",
+      "استخدم زر المفضلة لتجميع قنواتك الأساسية في مكان واحد"
+    ],
+    "en": [
+      "Use Ethernet or 5 GHz Wi-Fi for 4K streams",
+      "Turn on kids mode in Settings if children use the device",
+      "Use favourites to keep your main channels in one place"
+    ]
+  },
+  "faq": [
+    {
+      "lang": "ar",
+      "question": "ما هو تطبيق سهرة؟",
+      "answer": "سهرة (Sahra) مشغّل IPTV يشغّل اشتراكك من مزوّد الخدمة على تلفزيون سامسونج وأندرويد تي في والجوال. التطبيق مشغّل فقط ولا يقدّم أي قنوات أو محتوى.",
+      "source": "https://sahratv.app/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يعمل سهرة على تلفزيون سامسونج؟",
+      "answer": "نعم، سهرة مصمم خصيصاً لتلفزيونات سامسونج الذكية بنظام Tizen، مع تشغيل سريع بمشغّل التلفزيون الأصلي ودعم كامل للريموت.",
+      "source": "https://sahratv.app/"
+    },
+    {
+      "lang": "ar",
+      "question": "كيف أضيف اشتراك Xtream Codes أو رابط M3U؟",
+      "answer": "افتح التطبيق واختر Xtream Codes ثم اكتب رابط السيرفر واسم المستخدم وكلمة المرور، أو اختر M3U والصق الرابط. تُحفظ البيانات على جهازك فقط.",
+      "source": "https://sahratv.app/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل تطبيق سهرة مجاني؟",
+      "answer": "نعم، التطبيق مجاني وبدون إعلانات. تحتاج فقط إلى اشتراك IPTV من مزوّد خدمة لمشاهدة المحتوى.",
+      "source": "https://sahratv.app/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل سهرة بديل لتطبيق IPTV Smarters؟",
+      "answer": "سهرة يدعم أنواع الاشتراكات نفسها (Xtream Codes و M3U) مع واجهة عربية حديثة، ومشاهدة متعددة، ووضع أطفال، ومتابعة مشاهدة ذكية.",
+      "source": "https://sahratv.app/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يدعم دليل البرامج EPG والمشاهدة المتعددة؟",
+      "answer": "نعم، يتضمن دليل برامج كاملاً، ومشاهدة متعددة حتى 4 قنوات على الشاشة نفسها، وإعادة المشاهدة للقنوات التي تدعم الأرشيف.",
+      "source": "https://sahratv.app/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يجمع سهرة بياناتي؟",
+      "answer": "بيانات اشتراكك وسجل مشاهدتك تبقى على جهازك فقط، والتطبيق يتصل مباشرة بمزوّد الخدمة. نجمع إحصاءات استخدام مجهولة لتحسين التطبيق، ويمكنك إيقافها من الإعدادات.",
+      "source": "https://sahratv.app/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يعمل سهرة على كل شاشات سامسونج؟",
+      "answer": "يعمل على تلفزيونات سامسونج الذكية بنظام Tizen من 2017 فما بعد. الشاشات الأقدم بنظام Orsay غير مدعومة.",
+      "source": "https://sahratv.app/samsung-tv-iptv/"
+    },
+    {
+      "lang": "ar",
+      "question": "كيف أحمّل سهرة على تلفزيون سامسونج؟",
+      "answer": "سيتوفر سهرة في متجر تطبيقات سامسونج (Samsung Apps). ابحث عن \"Sahra\" أو \"سهرة\" وثبّته، ثم أضف بيانات اشتراكك.",
+      "source": "https://sahratv.app/samsung-tv-iptv/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل أحتاج جهازاً إضافياً مثل Fire Stick؟",
+      "answer": "لا. سهرة يعمل مباشرة على التلفزيون دون أي جهاز إضافي.",
+      "source": "https://sahratv.app/samsung-tv-iptv/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يعمل سهرة على Fire TV Stick؟",
+      "answer": "نعم، يعمل على أجهزة Amazon Fire TV التي تعمل بنظام Fire OS المبني على أندرويد.",
+      "source": "https://sahratv.app/android-tv-iptv/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يدعم سهرة Chromecast؟",
+      "answer": "نعم، يمكنك إرسال الفيلم أو القناة من جوالك إلى أي جهاز Chromecast أو تلفزيون يدعم Google Cast.",
+      "source": "https://sahratv.app/android-tv-iptv/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل التطبيق مجاني على Google Play؟",
+      "answer": "نعم، سهرة مجاني وبدون إعلانات. تحتاج فقط إلى اشتراك IPTV من مزوّد خدمة.",
+      "source": "https://sahratv.app/android-tv-iptv/"
+    },
+    {
+      "lang": "ar",
+      "question": "من أين أحصل على بيانات Xtream Codes؟",
+      "answer": "يرسلها مزوّد خدمة IPTV الذي اشتركت معه. سهرة لا يبيع اشتراكات ولا يقدّم محتوى.",
+      "source": "https://sahratv.app/xtream-codes-player/"
+    },
+    {
+      "lang": "ar",
+      "question": "لماذا يظهر خطأ في تسجيل الدخول؟",
+      "answer": "تأكد من كتابة رابط السيرفر مع المنفذ إن وُجد (مثل http://example.com:8080) ومن صحة اسم المستخدم وكلمة المرور، ومن أن الاشتراك فعّال.",
+      "source": "https://sahratv.app/xtream-codes-player/"
+    },
+    {
+      "lang": "ar",
+      "question": "ما الفرق بين Xtream Codes و M3U؟",
+      "answer": "Xtream Codes يعطي معلومات أغنى مثل التصنيفات ودليل البرامج والأفلام والمسلسلات، بينما M3U قائمة روابط. سهرة يدعم الاثنين.",
+      "source": "https://sahratv.app/xtream-codes-player/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يدعم سهرة ملفات M3U المحلية؟",
+      "answer": "يدعم سهرة روابط M3U و M3U8 عبر الإنترنت (http أو https).",
+      "source": "https://sahratv.app/m3u-player/"
+    },
+    {
+      "lang": "ar",
+      "question": "القائمة كبيرة جداً، هل سيتحمّلها التطبيق؟",
+      "answer": "نعم، سهرة مصمم للقوائم الكبيرة التي تحتوي على آلاف القنوات، مع بحث فوري.",
+      "source": "https://sahratv.app/m3u-player/"
+    },
+    {
+      "lang": "ar",
+      "question": "لا تظهر القنوات بعد تسجيل الدخول، ماذا أفعل؟",
+      "answer": "تأكد من أن الاشتراك فعّال وأن رابط السيرفر صحيح، ثم أعد تحميل القوائم من الإعدادات.",
+      "source": "https://sahratv.app/guides/setup/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل أحتاج إلى إنشاء حساب في سهرة؟",
+      "answer": "لا. لا يتطلب سهرة أي حساب، وتُحفظ بياناتك على جهازك.",
+      "source": "https://sahratv.app/guides/setup/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يعمل اشتراكي من IPTV Smarters في سهرة؟",
+      "answer": "نعم، طالما أنه اشتراك Xtream Codes أو رابط M3U، فهو يعمل في سهرة.",
+      "source": "https://sahratv.app/iptv-smarters-alternative/"
+    },
+    {
+      "lang": "en",
+      "question": "What is Sahra?",
+      "answer": "Sahra is an IPTV player that plays your provider subscription on Samsung TV, Android TV and phones. It is a player only and provides no channels or content.",
+      "source": "https://sahratv.app/en/"
+    },
+    {
+      "lang": "en",
+      "question": "Does Sahra work on Samsung TV?",
+      "answer": "Yes. Sahra is built for Samsung Smart TVs running Tizen, with fast native playback and full remote support.",
+      "source": "https://sahratv.app/en/"
+    },
+    {
+      "lang": "en",
+      "question": "How do I add Xtream Codes or an M3U link?",
+      "answer": "Open the app, choose Xtream Codes and enter the server URL, username and password, or choose M3U and paste the link. Details stay on your device.",
+      "source": "https://sahratv.app/en/"
+    },
+    {
+      "lang": "en",
+      "question": "Is Sahra free?",
+      "answer": "Yes, free and ad-free. You only need an IPTV subscription from a provider.",
+      "source": "https://sahratv.app/en/"
+    },
+    {
+      "lang": "en",
+      "question": "Is Sahra an IPTV Smarters alternative?",
+      "answer": "Sahra supports the same subscription types (Xtream Codes and M3U) with a modern design, multi-view, kids mode and smart continue watching.",
+      "source": "https://sahratv.app/en/"
+    },
+    {
+      "lang": "en",
+      "question": "Does it have an EPG and multi-view?",
+      "answer": "Yes: a full TV guide, multi-view with up to 4 channels on one screen, and catch-up on supported channels.",
+      "source": "https://sahratv.app/en/"
+    },
+    {
+      "lang": "en",
+      "question": "Does Sahra collect my data?",
+      "answer": "Your subscription details and watch history stay on your device and the app talks directly to your provider. We collect anonymous usage statistics to improve the app; you can turn them off in Settings.",
+      "source": "https://sahratv.app/en/"
+    },
+    {
+      "lang": "en",
+      "question": "Does Sahra work on every Samsung TV?",
+      "answer": "It works on Samsung Smart TVs running Tizen from 2017 onwards. Older Orsay models are not supported.",
+      "source": "https://sahratv.app/en/samsung-tv-iptv/"
+    },
+    {
+      "lang": "en",
+      "question": "How do I install Sahra on a Samsung TV?",
+      "answer": "Sahra will be available in the Samsung Apps store. Search for “Sahra”, install it, then add your subscription details.",
+      "source": "https://sahratv.app/en/samsung-tv-iptv/"
+    },
+    {
+      "lang": "en",
+      "question": "Do I need an extra device like a Fire Stick?",
+      "answer": "No. Sahra runs directly on the TV with no extra hardware.",
+      "source": "https://sahratv.app/en/samsung-tv-iptv/"
+    },
+    {
+      "lang": "en",
+      "question": "Does Sahra work on Fire TV Stick?",
+      "answer": "Yes. It runs on Amazon Fire TV devices with Fire OS, which is based on Android.",
+      "source": "https://sahratv.app/en/android-tv-iptv/"
+    },
+    {
+      "lang": "en",
+      "question": "Does Sahra support Chromecast?",
+      "answer": "Yes. Cast a movie or channel from your phone to any Chromecast or Google Cast TV.",
+      "source": "https://sahratv.app/en/android-tv-iptv/"
+    },
+    {
+      "lang": "en",
+      "question": "Is the app free on Google Play?",
+      "answer": "Yes. Sahra is free with no ads. You only need an IPTV subscription from a provider.",
+      "source": "https://sahratv.app/en/android-tv-iptv/"
+    },
+    {
+      "lang": "en",
+      "question": "Where do I get Xtream Codes details?",
+      "answer": "From the IPTV provider you subscribed with. Sahra does not sell subscriptions or provide content.",
+      "source": "https://sahratv.app/en/xtream-codes-player/"
+    },
+    {
+      "lang": "en",
+      "question": "Why does login fail?",
+      "answer": "Check the server URL includes the port if there is one (e.g. http://example.com:8080), that the username and password are correct, and that the subscription is active.",
+      "source": "https://sahratv.app/en/xtream-codes-player/"
+    },
+    {
+      "lang": "en",
+      "question": "Xtream Codes or M3U?",
+      "answer": "Xtream Codes gives richer data such as categories, EPG, movies and series; M3U is a list of links. Sahra supports both.",
+      "source": "https://sahratv.app/en/xtream-codes-player/"
+    },
+    {
+      "lang": "en",
+      "question": "Does Sahra support local M3U files?",
+      "answer": "Sahra supports M3U and M3U8 links over the internet (http or https).",
+      "source": "https://sahratv.app/en/m3u-player/"
+    },
+    {
+      "lang": "en",
+      "question": "My playlist is huge. Will it cope?",
+      "answer": "Yes. Sahra is built for big playlists with thousands of channels and has instant search.",
+      "source": "https://sahratv.app/en/m3u-player/"
+    },
+    {
+      "lang": "en",
+      "question": "No channels after login. What now?",
+      "answer": "Check the subscription is active and the server URL is correct, then reload the lists from Settings.",
+      "source": "https://sahratv.app/en/guides/setup/"
+    },
+    {
+      "lang": "en",
+      "question": "Do I need a Sahra account?",
+      "answer": "No. Sahra needs no account and keeps your details on your device.",
+      "source": "https://sahratv.app/en/guides/setup/"
+    },
+    {
+      "lang": "en",
+      "question": "Will my IPTV Smarters subscription work in Sahra?",
+      "answer": "Yes, as long as it is an Xtream Codes login or an M3U link.",
+      "source": "https://sahratv.app/en/iptv-smarters-alternative/"
+    }
+  ],
+  "pages": [
+    {
+      "lang": "ar",
+      "title": "سهرتك على كل الشاشات، بجودة تليق بك",
+      "url": "https://sahratv.app/",
+      "description": "سهرة (Sahra) مشغّل IPTV مجاني وبدون إعلانات لشاشات سامسونج الذكية وأندرويد تي في والجوال. يدعم Xtream Codes وروابط M3U، دليل البرامج EPG، المشاهدة المتعددة، وضع الأطفال، Chromecast وواجهة عربية كاملة."
+    },
+    {
+      "lang": "ar",
+      "title": "أفضل تجربة IPTV على شاشة سامسونج",
+      "url": "https://sahratv.app/samsung-tv-iptv/",
+      "description": "سهرة تطبيق IPTV مجاني لشاشات سامسونج الذكية بنظام Tizen: تشغيل Xtream Codes وروابط M3U، دليل برامج EPG، مشاهدة متعددة، وواجهة عربية كاملة تعمل بالريموت."
+    },
+    {
+      "lang": "ar",
+      "title": "تطبيق IPTV لـ أندرويد تي في والجوال",
+      "url": "https://sahratv.app/android-tv-iptv/",
+      "description": "سهرة مشغل IPTV مجاني لأندرويد تي في وجوجل تي في و Fire TV والجوال: Xtream Codes و M3U، دليل برامج، Chromecast، صورة داخل صورة، وواجهة عربية."
+    },
+    {
+      "lang": "ar",
+      "title": "مشغل Xtream Codes بواجهة عربية",
+      "url": "https://sahratv.app/xtream-codes-player/",
+      "description": "شغّل اشتراك Xtream Codes على تلفزيون سامسونج وأندرويد تي في والجوال مع سهرة: قنوات مباشرة وأفلام ومسلسلات ودليل برامج، بإدخال رابط السيرفر واسم المستخدم وكلمة المرور."
+    },
+    {
+      "lang": "ar",
+      "title": "مشغل M3U و M3U8 سريع ومرتّب",
+      "url": "https://sahratv.app/m3u-player/",
+      "description": "شغّل روابط M3U و M3U8 على شاشة سامسونج وأندرويد تي في والجوال مع سهرة: الصق رابط القائمة وشاهد القنوات مرتّبة مع الشعارات ودليل البرامج."
+    },
+    {
+      "lang": "ar",
+      "title": "طريقة تشغيل IPTV خطوة بخطوة",
+      "url": "https://sahratv.app/guides/setup/",
+      "description": "دليل بالصور: كيف تضيف اشتراك Xtream Codes أو رابط M3U في تطبيق سهرة على شاشة سامسونج أو أندرويد تي في أو الجوال وتبدأ المشاهدة خلال دقيقة."
+    },
+    {
+      "lang": "ar",
+      "title": "بديل عربي لتطبيقات IPTV Smarters",
+      "url": "https://sahratv.app/iptv-smarters-alternative/",
+      "description": "تبحث عن بديل لتطبيق IPTV Smarters؟ قارن مميزات سهرة: واجهة عربية بأسلوب منصات البث، مشاهدة متعددة، وضع أطفال، ودعم Xtream Codes و M3U مجاناً وبدون إعلانات."
+    },
+    {
+      "lang": "en",
+      "title": "Your night in, on every screen",
+      "url": "https://sahratv.app/en/",
+      "description": "Sahra is a free, ad-free IPTV player for Samsung Smart TV (Tizen), Android TV and phones. Xtream Codes and M3U playlists, EPG TV guide, multi-view, kids mode, Chromecast and a full Arabic & English interface."
+    },
+    {
+      "lang": "en",
+      "title": "The best IPTV experience on Samsung TV",
+      "url": "https://sahratv.app/en/samsung-tv-iptv/",
+      "description": "Sahra is a free IPTV app for Samsung Smart TVs running Tizen: Xtream Codes and M3U playlists, EPG TV guide, multi-view and a remote-first interface in English and Arabic."
+    },
+    {
+      "lang": "en",
+      "title": "IPTV for Android TV and phones",
+      "url": "https://sahratv.app/en/android-tv-iptv/",
+      "description": "Sahra is a free IPTV player for Android TV, Google TV, Fire TV and phones: Xtream Codes and M3U, TV guide, Chromecast, picture-in-picture and an Arabic interface."
+    },
+    {
+      "lang": "en",
+      "title": "A beautiful Xtream Codes player",
+      "url": "https://sahratv.app/en/xtream-codes-player/",
+      "description": "Play your Xtream Codes subscription on Samsung TV, Android TV and phones with Sahra: live TV, movies, series and EPG from just the server URL, username and password."
+    },
+    {
+      "lang": "en",
+      "title": "A fast, tidy M3U & M3U8 player",
+      "url": "https://sahratv.app/en/m3u-player/",
+      "description": "Play M3U and M3U8 playlists on Samsung TV, Android TV and phones with Sahra: paste your playlist link and get organised channels with logos and a TV guide."
+    },
+    {
+      "lang": "en",
+      "title": "Set up IPTV step by step",
+      "url": "https://sahratv.app/en/guides/setup/",
+      "description": "Step-by-step guide: add an Xtream Codes subscription or M3U link in the Sahra app on Samsung TV, Android TV or your phone and start watching in a minute."
+    },
+    {
+      "lang": "en",
+      "title": "A modern alternative to IPTV Smarters",
+      "url": "https://sahratv.app/en/iptv-smarters-alternative/",
+      "description": "Looking for an IPTV Smarters alternative? Compare Sahra: streaming-app design, multi-view, kids mode, full Arabic and English, Xtream Codes and M3U support, free with no ads."
+    }
+  ],
+  "legal": {
+    "privacy": "https://sahratv.app/en/privacy/",
+    "terms": "https://sahratv.app/en/terms/",
+    "deleteData": "https://sahratv.app/en/delete-data/"
+  },
+  "contact": "support@sahratv.app"
+}

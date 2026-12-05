@@ -26,3 +26,8 @@
 - [بديل عربي لتطبيقات IPTV Smarters](https://sahratv.app/iptv-smarters-alternative/) (Arabic)
 - [Privacy policy](https://sahratv.app/en/privacy/)
 - [Terms of use](https://sahratv.app/en/terms/)
+
+## For AI agents
+- [API and MCP server docs](https://sahratv.app/docs/api/): read-only facts about Sahra (devices, setup, FAQ); MCP endpoint https://sahratv.app/mcp
+- [Knowledge file](https://sahratv.app/agent/knowledge.json)
+- Every page is available as markdown (Accept: text/markdown, or index.md)

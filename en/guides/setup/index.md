@@ -1,0 +1,56 @@
+---
+title: "How to Set Up IPTV on Samsung TV & Android, Step by Step | Sahra"
+description: "Step-by-step guide: add an Xtream Codes subscription or M3U link in the Sahra app on Samsung TV, Android TV or your phone and start watching in a minute."
+url: https://sahratv.app/en/guides/setup/
+lang: en
+---
+
+[Home](https://sahratv.app/en/) / Set up IPTV step by step
+
+# Set up IPTV step by step
+
+Three steps and you are watching. This guide works on Samsung TV, Android TV and phones.
+
+[Get the app](https://sahratv.app/en/#download)
+
+### Install Sahra
+
+From the Samsung store on your TV, or Google Play on Android TV and phones. Search for “Sahra”.
+
+### Choose your subscription type
+
+On first launch pick Xtream Codes if you have a server URL, username and password, or M3U if you have a playlist link.
+
+### Enter your details
+
+Type the server URL with its port (e.g. http://example.com:8080), username and password, or paste the full M3U link.
+
+### Start watching
+
+Sahra loads channels, movies, series and the TV guide. Pick something and press play.
+
+## Tips for the best experience
+
+- Use Ethernet or 5 GHz Wi-Fi for 4K streams
+- Turn on kids mode in Settings if children use the device
+- Use favourites to keep your main channels in one place
+
+## Frequently asked questions
+
+**No channels after login. What now?**
+
+Check the subscription is active and the server URL is correct, then reload the lists from Settings.
+
+**Do I need a Sahra account?**
+
+No. Sahra needs no account and keeps your details on your device.
+
+## Read next
+
+[A beautiful Xtream Codes player · Play your Xtream Codes subscription on Samsung TV, Android TV and phones with Sahra: live TV, movies, series a…](https://sahratv.app/en/xtream-codes-player/) · [A fast, tidy M3U & M3U8 player · Play M3U and M3U8 playlists on Samsung TV, Android TV and phones with Sahra: paste your playlist link and get …](https://sahratv.app/en/m3u-player/) · [The best IPTV experience on Samsung TV · Sahra is a free IPTV app for Samsung Smart TVs running Tizen: Xtream Codes and M3U playlists, EPG TV guide, mu…](https://sahratv.app/en/samsung-tv-iptv/)
+
+## Ready for movie night?
+
+Sahra is coming soon to the Samsung store and Google Play. Get notified at launch.
+
+[Notify me at launch](mailto:support@sahratv.app?subject=Sahra%20-%20notify%20me%20at%20launch) · [Contact us](mailto:support@sahratv.app)

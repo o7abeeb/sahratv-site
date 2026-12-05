@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ui, pages, legal, test, TEST, UPDATED } from './content.mjs';
+import { buildAgents, TOOLS } from './agents.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..');
 const SITE = 'https://sahratv.app';
@@ -165,6 +166,9 @@ ${alts}
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/markdown" href="${href(lang, slug)}index.md">
+<link rel="ai-catalog" href="/.well-known/ai-catalog.json">
+<link rel="api-catalog" href="/.well-known/api-catalog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sahra · سهرة">
 <meta property="og:locale" content="${t.locale}">
@@ -428,6 +432,32 @@ ${faqHtml(lang, c.faq)}
   write(`${lang === 'en' ? 'en/' : ''}${slug}/index.html`, html);
 }
 
+/* ---------- API / MCP docs (English) ---------- */
+function renderApiDocs() {
+  const lang = 'en', slug = 'docs/api';
+  const ep = [['GET /api/v1/info?lang=en|ar', 'App facts: platforms, subscription types, features, price, privacy, install status.'],
+    ['GET /api/v1/setup?device=samsung-tv|android-tv|fire-tv|android-phone|ios&lang=en|ar', 'Install status for the device and the setup steps.'],
+    ['GET /api/v1/faq?q=...&lang=en|ar', 'Best matching questions and answers (all of them when q is empty).'],
+    ['GET /api/v1/pages?lang=en|ar', 'Pages of this site with URLs and descriptions.'],
+    ['GET /api/v1/health', 'Health check.']];
+  const html = head(lang, { title: 'Sahra API and MCP server for AI agents | Sahra', description: 'Public read-only API and MCP server with facts about the Sahra IPTV player: devices, setup steps, features and FAQ. No authentication.', slug, ld: [org], alt: false }) + header(lang, slug, true) + `
+<main id="main" class="legal"><div class="wrap">
+  <h1>Sahra API and MCP server</h1>
+  <p>Read-only, public endpoints for AI agents and developers that answer questions about the Sahra IPTV player app. No authentication, no user data, CORS open. Sahra provides no channels or streams, and neither do these endpoints.</p>
+  <h2 id="rest">REST API</h2>
+  <p>Base URL <code>${SITE}/api/v1</code>, JSON responses. OpenAPI description: <a href="/api/openapi.json">/api/openapi.json</a>.</p>
+  <ul>${ep.map(([e, d]) => `<li><code>${esc(e)}</code>: ${d}</li>`).join('')}</ul>
+  <h2 id="mcp">MCP server</h2>
+  <p>Streamable HTTP endpoint <code>${SITE}/mcp</code> (JSON-RPC over POST, stateless, no auth). Server card: <a href="/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a>.</p>
+  <ul>${TOOLS.map(([n, d]) => `<li><code>${n}</code>: ${d}</li>`).join('')}</ul>
+  <h2 id="discovery">Discovery</h2>
+  <ul><li><a href="/.well-known/api-catalog">/.well-known/api-catalog</a> (RFC 9727)</li><li><a href="/.well-known/ai-catalog.json">/.well-known/ai-catalog.json</a> (ARD)</li><li><a href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/index.json</a> (agent skills)</li><li><a href="/llms.txt">/llms.txt</a></li><li>Every page is also available as markdown: send <code>Accept: text/markdown</code> or add <code>index.md</code> to the URL.</li></ul>
+  <p>Contact: <a href="mailto:support@sahratv.app">support@sahratv.app</a></p>
+</div></main>
+` + footer(lang);
+  write(`${slug}/index.html`, html);
+}
+
 /* ---------- run ---------- */
 for (const lang of ['ar', 'en']) {
   renderHome(lang);
@@ -435,6 +465,7 @@ for (const lang of ['ar', 'en']) {
   for (const s of Object.keys(legal)) renderLegal(s, lang);
   renderTest(lang);
 }
+renderApiDocs();
 
 // sitemap with hreflang pairs
 const slugs = [['', '1.0'], ...pages.map((p) => [p.slug, '0.8']), ...Object.keys(legal).map((s) => [s, '0.3'])];
@@ -463,6 +494,12 @@ const llms = `# Sahra (سهرة)
 ${pages.map((p) => `- [${strip(p.en.h1)}](${url('en', p.slug)}): ${p.en.description}\n- [${strip(p.ar.h1)}](${url('ar', p.slug)}) (Arabic)`).join('\n')}
 - [Privacy policy](${url('en', 'privacy')})
 - [Terms of use](${url('en', 'terms')})
+
+## For AI agents
+- [API and MCP server docs](${SITE}/docs/api/): read-only facts about Sahra (devices, setup, FAQ); MCP endpoint ${SITE}/mcp
+- [Knowledge file](${SITE}/agent/knowledge.json)
+- Every page is available as markdown (Accept: text/markdown, or index.md)
 `;
 write('llms.txt', llms);
+buildAgents({ root, SITE, url, strip, pages, home, UPDATED, write, written });
 console.log(written.length, 'files written');

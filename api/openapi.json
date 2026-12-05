@@ -1,0 +1,202 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Sahra product info API",
+    "version": "1.0.0",
+    "description": "Public, read-only API with facts about the Sahra IPTV player app. No authentication. Sahra provides no channels or streams.",
+    "contact": {
+      "email": "support@sahratv.app",
+      "url": "https://sahratv.app/docs/api/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sahratv.app/api/v1"
+    }
+  ],
+  "paths": {
+    "/info": {
+      "get": {
+        "operationId": "getAppInfo",
+        "summary": "App facts",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "default": "en"
+            },
+            "description": "Answer language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "App facts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/setup": {
+      "get": {
+        "operationId": "getSetupSteps",
+        "summary": "Setup steps for a device",
+        "parameters": [
+          {
+            "name": "device",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "samsung-tv",
+                "android-tv",
+                "fire-tv",
+                "android-phone",
+                "ios"
+              ]
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "default": "en"
+            },
+            "description": "Answer language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Install status and setup steps",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/faq": {
+      "get": {
+        "operationId": "searchFaq",
+        "summary": "Search the FAQ",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Question or keywords; empty returns all"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "default": "en"
+            },
+            "description": "Answer language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching questions and answers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pages": {
+      "get": {
+        "operationId": "listPages",
+        "summary": "Site pages",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "default": "en"
+            },
+            "description": "Answer language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pages with URLs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

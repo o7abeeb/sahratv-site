@@ -1,0 +1,54 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Sahra",
+    "identifier": "did:web:sahratv.app",
+    "url": "https://sahratv.app/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:sahratv.app:server:sahra-info",
+      "displayName": "Sahra product info MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://sahratv.app/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "How do I watch IPTV on a Samsung Smart TV?",
+        "Which IPTV player supports Xtream Codes and M3U with an Arabic interface?",
+        "Is the Sahra IPTV app free?",
+        "How do I add an M3U playlist on Android TV?"
+      ]
+    },
+    {
+      "identifier": "urn:air:sahratv.app:api:sahra-info",
+      "displayName": "Sahra product info REST API",
+      "type": "application/openapi+json",
+      "url": "https://sahratv.app/api/openapi.json",
+      "representativeQueries": [
+        "Sahra IPTV supported devices",
+        "Sahra setup steps for Android TV",
+        "Sahra IPTV frequently asked questions"
+      ]
+    },
+    {
+      "identifier": "urn:air:sahratv.app:skill:sahra-iptv-setup",
+      "displayName": "Sahra IPTV setup skill",
+      "type": "text/markdown",
+      "url": "https://sahratv.app/.well-known/agent-skills/sahra-iptv-setup/SKILL.md",
+      "representativeQueries": [
+        "Set up an Xtream Codes subscription on a TV",
+        "IPTV shows no channels after login",
+        "Turn on kids mode in an IPTV app"
+      ]
+    },
+    {
+      "identifier": "urn:air:sahratv.app:docs:llms",
+      "displayName": "Sahra summary for language models (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://sahratv.app/llms.txt",
+      "representativeQueries": [
+        "What is the Sahra IPTV player?",
+        "Best IPTV player for Samsung TV in Arabic"
+      ]
+    }
+  ]
+}

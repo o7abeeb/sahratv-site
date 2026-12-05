@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "sahra-iptv-setup",
+      "type": "skill-md",
+      "description": "Help someone watch their own IPTV subscription (Xtream Codes or M3U) with the Sahra player on Samsung TV, Android TV, Fire TV or Android phones.",
+      "url": "/.well-known/agent-skills/sahra-iptv-setup/SKILL.md",
+      "digest": "sha256:33311294cc1fc75fa6e6a0dd99ba7009b53f160a2de3f4cd14117afeb4610dab"
+    }
+  ]
+}

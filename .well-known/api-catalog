@@ -1,0 +1,46 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://sahratv.app/api/v1/",
+      "service-desc": [
+        {
+          "href": "https://sahratv.app/api/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://sahratv.app/docs/api/",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://sahratv.app/api/v1/health",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://sahratv.app/mcp",
+      "service-desc": [
+        {
+          "href": "https://sahratv.app/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://sahratv.app/docs/api/#mcp",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://sahratv.app/api/v1/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

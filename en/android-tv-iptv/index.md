@@ -1,0 +1,53 @@
+---
+title: "IPTV App for Android TV, Google TV & Fire TV | Sahra"
+description: "Sahra is a free IPTV player for Android TV, Google TV, Fire TV and phones: Xtream Codes and M3U, TV guide, Chromecast, picture-in-picture and an Arabic interface."
+url: https://sahratv.app/en/android-tv-iptv/
+lang: en
+---
+
+[Home](https://sahratv.app/en/) / IPTV for Android TV and phones
+
+# IPTV for Android TV and phones
+
+One Sahra app runs on Android TV, Google TV, Fire TV devices, phones and tablets, with the same polished experience on every screen.
+
+[Get the app](https://sahratv.app/en/#download)
+
+## On the big screen
+
+A remote-first interface that appears in your TV’s app row, with fast native Android playback and multi-view.
+
+## On phones and tablets
+
+- Streaming-app style design with a bottom tab bar
+- Picture-in-picture while you use other apps
+- Cast to your TV with Chromecast
+- TV guide and kids mode on mobile too
+
+## Supported devices
+
+Android 7 and later on phones and tablets, Android TV and Google TV devices, Chromecast with Google TV and Amazon Fire TV Stick.
+
+## Frequently asked questions
+
+**Does Sahra work on Fire TV Stick?**
+
+Yes. It runs on Amazon Fire TV devices with Fire OS, which is based on Android.
+
+**Does Sahra support Chromecast?**
+
+Yes. Cast a movie or channel from your phone to any Chromecast or Google Cast TV.
+
+**Is the app free on Google Play?**
+
+Yes. Sahra is free with no ads. You only need an IPTV subscription from a provider.
+
+## Read next
+
+[Set up IPTV step by step · Step-by-step guide: add an Xtream Codes subscription or M3U link in the Sahra app on Samsung TV, Android TV or…](https://sahratv.app/en/guides/setup/) · [The best IPTV experience on Samsung TV · Sahra is a free IPTV app for Samsung Smart TVs running Tizen: Xtream Codes and M3U playlists, EPG TV guide, mu…](https://sahratv.app/en/samsung-tv-iptv/) · [A fast, tidy M3U & M3U8 player · Play M3U and M3U8 playlists on Samsung TV, Android TV and phones with Sahra: paste your playlist link and get …](https://sahratv.app/en/m3u-player/)
+
+## Ready for movie night?
+
+Sahra is coming soon to the Samsung store and Google Play. Get notified at launch.
+
+[Notify me at launch](mailto:support@sahratv.app?subject=Sahra%20-%20notify%20me%20at%20launch) · [Contact us](mailto:support@sahratv.app)
