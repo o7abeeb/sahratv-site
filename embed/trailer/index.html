@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trailer</title>
+<!-- Used by the Sahra app to play a movie trailer inside the app (TV, Android, any device).
+     YouTube needs a real web origin for embeds, so the app frames this page instead of YouTube directly.
+     Parent → page: {sahraCmd:'toggle'} | {sahraCmd:'seek', by:seconds}
+     Page → parent: {sahra:1, t:'ready'|'state'|'error', s?, code?} -->
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#p{position:absolute;top:0;left:0;width:100%;height:100%;border:0}</style>
+</head>
+<body>
+<div id="p"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var v = (q.get('v') || '').replace(/[^\w-]/g, '').slice(0, 20);
+  var pl = null;
+  function send(m) { m.sahra = 1; try { window.parent.postMessage(m, '*'); } catch (e) {} }
+  if (!v) { send({ t: 'error', code: 'id' }); return; }
+  window.onYouTubeIframeAPIReady = function () {
+    pl = new YT.Player('p', {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: v,
+      playerVars: { autoplay: 1, controls: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3, origin: location.origin },
+      events: {
+        onReady: function (e) { e.target.playVideo(); send({ t: 'ready' }); },
+        onStateChange: function (e) { send({ t: 'state', s: e.data }); },
+        onError: function (e) { send({ t: 'error', code: e.data }); }
+      }
+    });
+  };
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || typeof d !== 'object' || !d.sahraCmd || !pl || !pl.getPlayerState) return;
+    if (d.sahraCmd === 'toggle') { if (pl.getPlayerState() === 1) pl.pauseVideo(); else pl.playVideo(); }
+    else if (d.sahraCmd === 'seek') pl.seekTo(Math.max(0, pl.getCurrentTime() + (+d.by || 0)), true);
+  });
+  var s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = function () { send({ t: 'error', code: 'api' }); };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

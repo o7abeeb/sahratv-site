@@ -245,6 +245,7 @@ Use this skill when a person asks how to watch an IPTV subscription on a Samsung
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /download/
+Disallow: /embed/
 
 Sitemap: ${SITE}/sitemap.xml
 Agentmap: ${SITE}/.well-known/ai-catalog.json
