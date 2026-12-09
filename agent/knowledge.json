@@ -364,6 +364,30 @@
       "source": "https://sahratv.app/guides/what-is-iptv/"
     },
     {
+      "lang": "ar",
+      "question": "هل رابط M3U و Xtream Codes من نفس الاشتراك؟",
+      "answer": "غالباً نعم. معظم المزوّدين يعطونك الاثنين لنفس الحساب، ويحتسب كلاهما من عدد الاتصالات نفسه.",
+      "source": "https://sahratv.app/guides/m3u-vs-xtream-codes/"
+    },
+    {
+      "lang": "ar",
+      "question": "لماذا لا تظهر المسلسلات مع رابط M3U؟",
+      "answer": "لأن ملف M3U يعرض كل حلقة كعنصر منفصل. استخدم بيانات Xtream Codes، أو الصق الرابط في سهرة ليحوّله تلقائياً.",
+      "source": "https://sahratv.app/guides/m3u-vs-xtream-codes/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يمكن استخدام نفس البيانات على أكثر من جهاز؟",
+      "answer": "نعم، ضمن عدد الاتصالات الذي يسمح به اشتراكك. كل جهاز يشاهد في الوقت نفسه يستهلك اتصالاً.",
+      "source": "https://sahratv.app/guides/m3u-vs-xtream-codes/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل تبيع سهرة اشتراكات أو روابط؟",
+      "answer": "لا. سهرة مشغّل فقط، ويعمل باشتراكك الخاص بك من المزوّد الذي تختاره.",
+      "source": "https://sahratv.app/guides/m3u-vs-xtream-codes/"
+    },
+    {
       "lang": "en",
       "question": "What is Sahra?",
       "answer": "Sahra is an IPTV player that plays your provider subscription on Samsung TV, Android TV and phones. It is a player only and provides no channels or content.",
@@ -602,6 +626,30 @@
       "question": "Does IPTV work on phones?",
       "answer": "Yes. Add the same subscription in Sahra on your Android phone and your TV, within the connections your subscription allows.",
       "source": "https://sahratv.app/en/guides/what-is-iptv/"
+    },
+    {
+      "lang": "en",
+      "question": "Are the M3U link and Xtream Codes the same subscription?",
+      "answer": "Usually yes. Most providers give you both for the same account, and both count against the same connection limit.",
+      "source": "https://sahratv.app/en/guides/m3u-vs-xtream-codes/"
+    },
+    {
+      "lang": "en",
+      "question": "Why don’t series show up with an M3U link?",
+      "answer": "Because an M3U file lists every episode as a separate item. Use the Xtream Codes details, or paste the link into Sahra to convert it automatically.",
+      "source": "https://sahratv.app/en/guides/m3u-vs-xtream-codes/"
+    },
+    {
+      "lang": "en",
+      "question": "Can I use the same details on more than one device?",
+      "answer": "Yes, within the number of connections your subscription allows. Each device watching at the same time uses one connection.",
+      "source": "https://sahratv.app/en/guides/m3u-vs-xtream-codes/"
+    },
+    {
+      "lang": "en",
+      "question": "Does Sahra sell subscriptions or links?",
+      "answer": "No. Sahra is only a player and works with your own subscription from the provider you choose.",
+      "source": "https://sahratv.app/en/guides/m3u-vs-xtream-codes/"
     }
   ],
   "pages": [
@@ -678,6 +726,12 @@
       "description": "شرح مبسّط لتقنية IPTV: كيف تصل القنوات عبر الإنترنت، الفرق بينه وبين الستلايت، ما هي روابط M3U وبيانات Xtream Codes، وما تحتاجه لتشاهده على التلفزيون والجوال."
     },
     {
+      "lang": "ar",
+      "title": "الفرق بين M3U و Xtream Codes",
+      "url": "https://sahratv.app/guides/m3u-vs-xtream-codes/",
+      "description": "مقارنة واضحة بين رابط M3U وبيانات Xtream Codes: كيف يعمل كل منهما، أيهما يعطيك المسلسلات ودليل البرامج والإعادة، وكيف تستخرج بيانات Xtream من رابط M3U."
+    },
+    {
       "lang": "en",
       "title": "Your night in, on every screen",
       "url": "https://sahratv.app/en/",
@@ -748,6 +802,12 @@
       "title": "What is IPTV and how does it work?",
       "url": "https://sahratv.app/en/guides/what-is-iptv/",
       "description": "A simple guide to IPTV: how channels reach you over the internet, how it differs from satellite, what M3U links and Xtream Codes are, and what you need to watch on TV and phone."
+    },
+    {
+      "lang": "en",
+      "title": "M3U vs Xtream Codes",
+      "url": "https://sahratv.app/en/guides/m3u-vs-xtream-codes/",
+      "description": "A clear comparison of M3U links and Xtream Codes logins: how each works, which gives you series, a TV guide and catch-up, and how to get Xtream details out of an M3U link."
     }
   ],
   "legal": {

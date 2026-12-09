@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Sahra: تسجيل الدخول على التلفزيون</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+  :root { color-scheme: dark; --bg: #0a0a0f; --card: #15161d; --line: #2a2c36; --fg: #f3f3f6; --mut: #a0a3b1; --acc: #e8304e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, "Segoe UI", Tahoma, sans-serif; display: flex; justify-content: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 420px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; margin-bottom: 18px; }
+  .brand b { color: var(--acc); }
+  .brand i { width: 34px; height: 34px; border-radius: 9px; background: var(--acc); display: inline-block; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { color: var(--mut); margin: 0 0 18px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tabs button { flex: 1; padding: 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font: inherit; cursor: pointer; }
+  .tabs button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  label { display: block; margin-bottom: 12px; }
+  label span { display: block; font-size: 14px; color: var(--mut); margin-bottom: 4px; }
+  input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font: inherit; }
+  input:focus { outline: 2px solid var(--acc); border-color: transparent; }
+  .go { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: var(--acc); color: #fff; font: inherit; font-weight: 700; cursor: pointer; margin-top: 6px; }
+  .go:disabled { opacity: .6; }
+  .note { font-size: 13px; color: var(--mut); margin-top: 14px; }
+  .msg { padding: 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+  .err { color: #ff7a8a; font-size: 14px; min-height: 1em; margin: 6px 0 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><i></i><span>Sah<b>ra</b></span></div>
+  <section id="form-view">
+    <h1 data-t="title"></h1>
+    <p data-t="sub"></p>
+    <div class="tabs">
+      <button type="button" id="tab-x" class="on" data-t="xtream"></button>
+      <button type="button" id="tab-m" data-t="m3u"></button>
+    </div>
+    <form id="f" autocomplete="off" novalidate>
+      <div id="xtream-fields">
+        <label><span data-t="server"></span><input id="server" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" placeholder="http://example.com:8080"></label>
+        <label><span data-t="user"></span><input id="user" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr"></label>
+        <label><span data-t="pass"></span><input id="pass" type="password" dir="ltr"></label>
+      </div>
+      <div id="m3u-fields" hidden>
+        <label><span data-t="link"></span><input id="link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" placeholder="http://…/get.php?username=…"></label>
+      </div>
+      <label><span data-t="name"></span><input id="name"></label>
+      <button class="go" id="go" type="submit" data-t="send"></button>
+      <p class="err" id="err"></p>
+    </form>
+    <p class="note" data-t="privacy"></p>
+  </section>
+  <section id="done-view" class="msg" hidden><h1 data-t="doneT"></h1><p data-t="done"></p></section>
+  <section id="bad-view" class="msg" hidden><h1 data-t="badT"></h1><p data-t="bad"></p></section>
+</main>
+<script>
+(() => {
+  const T = {
+    ar: { title: 'تسجيل الدخول على التلفزيون', sub: 'أدخل بيانات اشتراكك هنا، وسيتصل بها تطبيق Sahra على التلفزيون تلقائياً.',
+      xtream: 'Xtream Codes', m3u: 'رابط M3U', server: 'رابط السيرفر', user: 'اسم المستخدم', pass: 'كلمة المرور', link: 'رابط القائمة',
+      name: 'اسم الحساب (اختياري)', send: 'إرسال إلى التلفزيون', sending: 'جارٍ الإرسال…',
+      privacy: 'تُشفَّر البيانات على جوالك بمفتاح أنشأه التلفزيون، فلا يستطيع أحد غيره قراءتها، ولا نحتفظ بها.',
+      doneT: 'تم الإرسال', done: 'ارجع إلى التلفزيون، سيتصل بحسابك خلال ثوانٍ.',
+      badT: 'الرابط غير صالح', bad: 'امسح رمز QR الظاهر على شاشة التلفزيون من جديد.',
+      fill: 'أكمل الحقول المطلوبة.', fail: 'تعذّر الإرسال. تأكد من الإنترنت وحاول مرة أخرى.', used: 'انتهت صلاحية هذا الرمز. اعرض رمزاً جديداً على التلفزيون وامسحه.' },
+    en: { title: 'Sign in on your TV', sub: 'Enter your subscription details here and Sahra on your TV will connect automatically.',
+      xtream: 'Xtream Codes', m3u: 'M3U link', server: 'Server URL', user: 'Username', pass: 'Password', link: 'Playlist link',
+      name: 'Account name (optional)', send: 'Send to TV', sending: 'Sending…',
+      privacy: 'Your details are encrypted on this phone with a key your TV created, so only the TV can read them. We keep nothing.',
+      doneT: 'Sent', done: 'Go back to your TV; it will connect in a few seconds.',
+      badT: 'Invalid link', bad: 'Scan the QR code on your TV screen again.',
+      fill: 'Fill in the required fields.', fail: 'Could not send. Check your connection and try again.', used: 'This code has expired. Show a new code on the TV and scan it.' },
+  };
+  const lang = /^ar/i.test(navigator.language || '') ? 'ar' : 'en';
+  const L = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = L[e.dataset.t]; });
+  const $ = (id) => document.getElementById(id);
+  const show = (v) => ['form-view', 'done-view', 'bad-view'].forEach((x) => { $(x).hidden = x !== v; });
+
+  const q = new URLSearchParams(location.hash.slice(1));
+  const id = q.get('i') || '', k = q.get('k') || '';
+  // The key and id stay in the fragment: never sent to any server, and gone from the address bar.
+  history.replaceState(null, '', location.pathname);
+  if (!/^[A-Za-z0-9_-]{22}$/.test(id) || !/^[A-Za-z0-9_-]{40,}$/.test(k) || !(window.crypto && crypto.subtle)) { show('bad-view'); return; }
+
+  let mode = 'x';
+  const tab = (m) => { mode = m; $('tab-x').classList.toggle('on', m === 'x'); $('tab-m').classList.toggle('on', m === 'm'); $('xtream-fields').hidden = m !== 'x'; $('m3u-fields').hidden = m !== 'm'; };
+  $('tab-x').onclick = () => tab('x');
+  $('tab-m').onclick = () => tab('m');
+
+  const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+
+  $('f').onsubmit = async (e) => {
+    e.preventDefault();
+    const v = (x) => $(x).value.trim();
+    const data = mode === 'm' ? { t: 'm3u', link: v('link'), name: v('name') } : { t: 'xtream', server: v('server'), user: v('user'), pass: $('pass').value, name: v('name') };
+    if (mode === 'm' ? !data.link : !data.server || !data.user || !data.pass) { $('err').textContent = L.fill; return; }
+    $('err').textContent = '';
+    $('go').disabled = true; $('go').textContent = L.sending;
+    try {
+      const tv = await crypto.subtle.importKey('raw', unb64u(k), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+      const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+      const aes = await crypto.subtle.deriveKey({ name: 'ECDH', public: tv }, eph.privateKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(id) }, aes, new TextEncoder().encode(JSON.stringify(data)));
+      const epk = await crypto.subtle.exportKey('raw', eph.publicKey);
+      const r = await fetch('/api/link/' + id, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ epk: b64u(epk), iv: b64u(iv), ct: b64u(ct) }) });
+      if (r.status === 409) throw new Error(L.used);
+      if (!r.ok) throw new Error(L.fail);
+      $('pass').value = '';
+      show('done-view');
+    } catch (ex) {
+      $('err').textContent = ex && ex.message && (ex.message === L.used || ex.message === L.fail) ? ex.message : L.fail;
+      $('go').disabled = false; $('go').textContent = L.send;
+    }
+  };
+})();
+</script>
+</body>
+</html>

@@ -34,6 +34,8 @@
 - [أفضل تطبيق IPTV للتلفزيون: كيف تختار؟](https://sahratv.app/best-iptv-app/) (Arabic)
 - [What is IPTV and how does it work?](https://sahratv.app/en/guides/what-is-iptv/): A simple guide to IPTV: how channels reach you over the internet, how it differs from satellite, what M3U links and Xtream Codes are, and what you need to watch on TV and phone.
 - [ما هو IPTV وكيف يعمل؟](https://sahratv.app/guides/what-is-iptv/) (Arabic)
+- [M3U vs Xtream Codes](https://sahratv.app/en/guides/m3u-vs-xtream-codes/): A clear comparison of M3U links and Xtream Codes logins: how each works, which gives you series, a TV guide and catch-up, and how to get Xtream details out of an M3U link.
+- [الفرق بين M3U و Xtream Codes](https://sahratv.app/guides/m3u-vs-xtream-codes/) (Arabic)
 - [Privacy policy](https://sahratv.app/en/privacy/)
 - [Terms of use](https://sahratv.app/en/terms/)
 

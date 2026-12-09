@@ -6,5 +6,7 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "routes": [{ "pattern": "sahratv.app/*", "zone_name": "sahratv.app" }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // QR sign-in relay: holds one encrypted blob per TV session for 10 minutes.
+  "kv_namespaces": [{ "binding": "LINK", "id": "3bca0fb9e89c40dab63a3769d9e0268b" }]
 }

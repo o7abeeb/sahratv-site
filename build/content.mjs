@@ -489,6 +489,49 @@ export const pages = [
     },
     related: ['iptv-subscription', 'guides/setup', 'm3u-player'],
   },
+  {
+    slug: 'guides/m3u-vs-xtream-codes',
+    date: '2026-12-10', kind: 'guides',
+    ar: {
+      title: 'الفرق بين M3U و Xtream Codes: أيهما أفضل لاشتراك IPTV؟ | سهرة',
+      description: 'مقارنة واضحة بين رابط M3U وبيانات Xtream Codes: كيف يعمل كل منهما، أيهما يعطيك المسلسلات ودليل البرامج والإعادة، وكيف تستخرج بيانات Xtream من رابط M3U.',
+      h1: 'الفرق بين <span class="grad-text">M3U</span> و Xtream Codes',
+      lead: 'عندما تشترك في خدمة IPTV يرسل لك المزوّد عادةً رابط M3U أو بيانات Xtream Codes، وأحياناً الاثنين معاً. في هذا الدليل نشرح الفرق بينهما، وأيهما يعطيك تجربة أفضل، وكيف تحوّل أحدهما إلى الآخر.',
+      sections: [
+        ['ما هو رابط M3U؟', ['رابط M3U (أو M3U8) هو ملف قائمة تشغيل نصي يحتوي على عنوان كل قناة واسمها وشعارها والقسم الذي تنتمي إليه. يحمّل المشغّل هذا الملف كاملاً ثم يعرض القنوات منه.', 'لأنه ملف واحد كبير، قد يستغرق تحميله وقتاً عندما يحتوي على آلاف القنوات والأفلام، ويحتاج المشغّل إلى إعادة تحميله كلما أراد تحديث القائمة.']],
+        ['ما هي بيانات Xtream Codes؟', ['Xtream Codes طريقة دخول تتكون من ثلاثة أشياء: رابط السيرفر واسم المستخدم وكلمة المرور. بدلاً من ملف واحد، يتحدث المشغّل مع السيرفر مباشرة ويطلب ما يحتاجه فقط: أقسام القنوات، أو قائمة الأفلام، أو تفاصيل مسلسل معيّن.']],
+        ['الفرق العملي بينهما', null, ['السرعة: Xtream Codes يحمّل كل قسم عند فتحه، أما M3U فيحمّل القائمة كاملة مرة واحدة', 'المسلسلات: مع Xtream تظهر المسلسلات مرتبة بالمواسم والحلقات، ومع M3U تظهر غالباً كملفات متفرقة', 'دليل البرامج (EPG): يصل تلقائياً مع Xtream، ومع M3U يحتاج رابطاً منفصلاً في أغلب الأحيان', 'الإعادة (Catch-up): متاحة مع Xtream إذا كان المزوّد يدعمها', 'معلومات الاشتراك: Xtream يعرض تاريخ الانتهاء وعدد الاتصالات المسموحة']],
+        ['أيهما تختار؟', ['إذا أعطاك المزوّد بيانات Xtream Codes فاستخدمها، لأنها تعطيك تجربة أسرع وأكثر ترتيباً. استخدم رابط M3U عندما لا يتوفر غيره، أو عندما يكون المزوّد يقدّم قائمة قنوات فقط.']],
+        ['كيف تستخرج بيانات Xtream من رابط M3U؟', ['كثير من روابط M3U تحتوي على بيانات Xtream بداخلها. إذا كان الرابط بهذا الشكل:', 'http://server.com:8080/get.php?username=USER&password=PASS&type=m3u_plus', 'فرابط السيرفر هو http://server.com:8080، واسم المستخدم هو قيمة username، وكلمة المرور هي قيمة password.', 'في سهرة لا تحتاج إلى فعل ذلك يدوياً: الصق رابط M3U في خانة الرابط، وسيتعرّف التطبيق على بيانات Xtream ويضيف الحساب بكامل مزاياه من مسلسلات ودليل برامج وإعادة.']],
+      ],
+      faq: [
+        ['هل رابط M3U و Xtream Codes من نفس الاشتراك؟', 'غالباً نعم. معظم المزوّدين يعطونك الاثنين لنفس الحساب، ويحتسب كلاهما من عدد الاتصالات نفسه.'],
+        ['لماذا لا تظهر المسلسلات مع رابط M3U؟', 'لأن ملف M3U يعرض كل حلقة كعنصر منفصل. استخدم بيانات Xtream Codes، أو الصق الرابط في سهرة ليحوّله تلقائياً.'],
+        ['هل يمكن استخدام نفس البيانات على أكثر من جهاز؟', 'نعم، ضمن عدد الاتصالات الذي يسمح به اشتراكك. كل جهاز يشاهد في الوقت نفسه يستهلك اتصالاً.'],
+        ['هل تبيع سهرة اشتراكات أو روابط؟', 'لا. سهرة مشغّل فقط، ويعمل باشتراكك الخاص بك من المزوّد الذي تختاره.'],
+      ],
+    },
+    en: {
+      title: 'M3U vs Xtream Codes: Which Is Better for Your IPTV Subscription? | Sahra',
+      description: 'A clear comparison of M3U links and Xtream Codes logins: how each works, which gives you series, a TV guide and catch-up, and how to get Xtream details out of an M3U link.',
+      h1: '<span class="grad-text">M3U</span> vs Xtream Codes',
+      lead: 'When you subscribe to an IPTV service, the provider usually sends an M3U link, Xtream Codes details, or both. This guide explains the difference, which one gives you a better experience, and how to turn one into the other.',
+      sections: [
+        ['What is an M3U link?', ['An M3U (or M3U8) link is a plain-text playlist listing every channel with its address, name, logo and category. The player downloads the whole file and builds the channel list from it.', 'Because it is one large file, it can take a while to load when it holds thousands of channels and movies, and the player has to download it again to refresh.']],
+        ['What are Xtream Codes details?', ['Xtream Codes is a login made of three parts: a server URL, a username and a password. Instead of one file, the player talks to the server directly and asks only for what it needs: channel categories, the movie list or one series’ episodes.']],
+        ['The practical difference', null, ['Speed: Xtream loads each category when you open it; M3U loads the whole list at once', 'Series: with Xtream they are grouped into seasons and episodes; with M3U they usually appear as loose files', 'TV guide (EPG): comes automatically with Xtream; M3U usually needs a separate link', 'Catch-up: available with Xtream when the provider supports it', 'Account info: Xtream shows the expiry date and allowed connections']],
+        ['Which should you use?', ['If your provider gives you Xtream Codes details, use them: the experience is faster and better organised. Use the M3U link when nothing else is available, or when the provider only offers a channel list.']],
+        ['How to get Xtream details from an M3U link', ['Many M3U links carry Xtream details inside them. If your link looks like this:', 'http://server.com:8080/get.php?username=USER&password=PASS&type=m3u_plus', 'then the server URL is http://server.com:8080, the username is the username value and the password is the password value.', 'In Sahra you do not need to do this by hand: paste the M3U link and the app recognises the Xtream details and adds the account with series, TV guide and catch-up.']],
+      ],
+      faq: [
+        ['Are the M3U link and Xtream Codes the same subscription?', 'Usually yes. Most providers give you both for the same account, and both count against the same connection limit.'],
+        ['Why don’t series show up with an M3U link?', 'Because an M3U file lists every episode as a separate item. Use the Xtream Codes details, or paste the link into Sahra to convert it automatically.'],
+        ['Can I use the same details on more than one device?', 'Yes, within the number of connections your subscription allows. Each device watching at the same time uses one connection.'],
+        ['Does Sahra sell subscriptions or links?', 'No. Sahra is only a player and works with your own subscription from the provider you choose.'],
+      ],
+    },
+    related: ['guides/what-is-iptv', 'xtream-codes-player', 'm3u-player'],
+  },
 ];
 
 /* ---------- closed test page (temporary, noindex, not in the sitemap or menus) ---------- */

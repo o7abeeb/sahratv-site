@@ -23,6 +23,7 @@ export default {
     if (p.startsWith('/.well-known/acme-challenge/')) return fetch(request);
     if (p.startsWith('/worker/')) return new Response('Not found', { status: 404 });
     if (p === '/mcp') return mcp(request, url);
+    if (p.startsWith('/api/link/')) return link(request, p, env);
     if (p.startsWith('/api/v1/')) return api(request, url);
 
     const res = await fetch(request);
@@ -198,3 +199,32 @@ async function rpc(msg, url) {
   }
 }
 const err = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, message } });
+
+/* ---------------- QR sign-in relay ----------------
+ * The TV makes a random id and an ECDH key pair and shows sahratv.app/link/#i=<id>&k=<public key> as a QR code.
+ * The phone encrypts the sign-in details to that key and POSTs {epk, iv, ct} here; the TV polls GET and decrypts.
+ * The worker only ever sees ciphertext. One blob per id, read once, gone after 10 minutes. */
+async function link(request, p, env) {
+  const id = p.slice('/api/link/'.length);
+  const h = { ...CORS, 'Cache-Control': 'no-store' };
+  if (!/^[A-Za-z0-9_-]{22}$/.test(id) || !env.LINK) return new Response('bad id', { status: 400, headers: h });
+  const key = 'l:' + id;
+  if (request.method === 'GET') {
+    const v = await env.LINK.get(key);
+    if (!v) return new Response(null, { status: 204, headers: h });
+    await env.LINK.delete(key);
+    return new Response(v, { headers: { ...h, 'Content-Type': 'application/json' } });
+  }
+  if (request.method === 'POST') {
+    const body = await request.text();
+    if (body.length > 4096) return new Response('too large', { status: 413, headers: h });
+    let j;
+    try { j = JSON.parse(body); } catch { j = null; }
+    const b64 = (x) => typeof x === 'string' && /^[A-Za-z0-9_-]{1,3000}$/.test(x);
+    if (!j || !b64(j.epk) || !b64(j.iv) || !b64(j.ct)) return new Response('bad body', { status: 400, headers: h });
+    if (await env.LINK.get(key)) return new Response('used', { status: 409, headers: h });
+    await env.LINK.put(key, JSON.stringify({ epk: j.epk, iv: j.iv, ct: j.ct }), { expirationTtl: 600 });
+    return new Response(null, { status: 204, headers: h });
+  }
+  return new Response('method', { status: 405, headers: h });
+}
