@@ -5,11 +5,15 @@ url: https://sahratv.app/guides/iptv-buffering/
 lang: ar
 ---
 
-[الرئيسية](https://sahratv.app/) / حل مشكلة تقطيع IPTV
+[الرئيسية](https://sahratv.app/) / [المدونة](https://sahratv.app/guides/) / حل مشكلة تقطيع IPTV
+
+[أدلة وشروحات](https://sahratv.app/guides/#guides)
 
 # حل مشكلة تقطيع IPTV
 
 للتقطيع أربعة أسباب رئيسية: الإنترنت، أو الشبكة داخل البيت، أو إعدادات المشغّل، أو سيرفر المزوّد. اتبع هذه الخطوات بالترتيب لتعرف السبب وتحلّه.
+
+نُشر في 5 ديسمبر 2026 · 2 دقائق قراءة
 
 [حمّل التطبيق](https://sahratv.app/#download)
 

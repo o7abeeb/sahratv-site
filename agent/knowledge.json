@@ -340,6 +340,30 @@
       "source": "https://sahratv.app/best-iptv-app/"
     },
     {
+      "lang": "ar",
+      "question": "هل IPTV قانوني؟",
+      "answer": "التقنية نفسها قانونية، وتستخدمها شركات الاتصالات ومنصات البث الكبرى. ما يحدد القانونية هو المزوّد: هل يملك حقوق المحتوى الذي يبثّه؟",
+      "source": "https://sahratv.app/guides/what-is-iptv/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل أحتاج رسيفر لمشاهدة IPTV؟",
+      "answer": "لا. التلفزيون الذكي أو الجوال مع تطبيق مشغّل واتصال إنترنت يكفي.",
+      "source": "https://sahratv.app/guides/what-is-iptv/"
+    },
+    {
+      "lang": "ar",
+      "question": "ما الفرق بين M3U و M3U8؟",
+      "answer": "كلاهما قائمة تشغيل. M3U8 هو الصيغة نفسها بترميز UTF-8، ويدعمها سهرة مثل M3U تماماً.",
+      "source": "https://sahratv.app/guides/what-is-iptv/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يعمل IPTV على الجوال؟",
+      "answer": "نعم. يمكنك إضافة الاشتراك نفسه في سهرة على جوال أندرويد والتلفزيون، ضمن عدد الاتصالات المسموح في اشتراكك.",
+      "source": "https://sahratv.app/guides/what-is-iptv/"
+    },
+    {
       "lang": "en",
       "question": "What is Sahra?",
       "answer": "Sahra is an IPTV player that plays your provider subscription on Samsung TV, Android TV and phones. It is a player only and provides no channels or content.",
@@ -554,6 +578,30 @@
       "question": "Can I use the same subscription in more than one app?",
       "answer": "Yes. Xtream Codes details or an M3U link work in any player that supports them, within the number of connections your subscription allows.",
       "source": "https://sahratv.app/en/best-iptv-app/"
+    },
+    {
+      "lang": "en",
+      "question": "Is IPTV legal?",
+      "answer": "The technology itself is legal and used by telecoms and major streaming services. What matters is the provider: does it hold the rights to what it streams?",
+      "source": "https://sahratv.app/en/guides/what-is-iptv/"
+    },
+    {
+      "lang": "en",
+      "question": "Do I need a receiver to watch IPTV?",
+      "answer": "No. A smart TV or phone with a player app and an internet connection is enough.",
+      "source": "https://sahratv.app/en/guides/what-is-iptv/"
+    },
+    {
+      "lang": "en",
+      "question": "What is the difference between M3U and M3U8?",
+      "answer": "Both are playlists. M3U8 is the same format encoded in UTF-8, and Sahra supports it just like M3U.",
+      "source": "https://sahratv.app/en/guides/what-is-iptv/"
+    },
+    {
+      "lang": "en",
+      "question": "Does IPTV work on phones?",
+      "answer": "Yes. Add the same subscription in Sahra on your Android phone and your TV, within the connections your subscription allows.",
+      "source": "https://sahratv.app/en/guides/what-is-iptv/"
     }
   ],
   "pages": [
@@ -624,6 +672,12 @@
       "description": "ما هو أفضل تطبيق IPTV لشاشة سامسونج وأندرويد تي في والجوال؟ مقارنة بين أنواع المشغّلات، والمزايا التي تهمّك فعلاً قبل أن تختار، ولماذا صُمّم سهرة."
     },
     {
+      "lang": "ar",
+      "title": "ما هو IPTV وكيف يعمل؟",
+      "url": "https://sahratv.app/guides/what-is-iptv/",
+      "description": "شرح مبسّط لتقنية IPTV: كيف تصل القنوات عبر الإنترنت، الفرق بينه وبين الستلايت، ما هي روابط M3U وبيانات Xtream Codes، وما تحتاجه لتشاهده على التلفزيون والجوال."
+    },
+    {
       "lang": "en",
       "title": "Your night in, on every screen",
       "url": "https://sahratv.app/en/",
@@ -688,6 +742,12 @@
       "title": "The best IPTV app for TV: how to choose",
       "url": "https://sahratv.app/en/best-iptv-app/",
       "description": "What is the best IPTV app for Samsung TV, Android TV and phones? The types of players, the features that actually matter before you choose, and why we built Sahra."
+    },
+    {
+      "lang": "en",
+      "title": "What is IPTV and how does it work?",
+      "url": "https://sahratv.app/en/guides/what-is-iptv/",
+      "description": "A simple guide to IPTV: how channels reach you over the internet, how it differs from satellite, what M3U links and Xtream Codes are, and what you need to watch on TV and phone."
     }
   ],
   "legal": {

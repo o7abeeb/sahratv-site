@@ -5,11 +5,15 @@ url: https://sahratv.app/en/iptv-smarters-alternative/
 lang: en
 ---
 
-[Home](https://sahratv.app/en/) / A modern alternative to IPTV Smarters
+[Home](https://sahratv.app/en/) / [Blog](https://sahratv.app/en/guides/) / A modern alternative to IPTV Smarters
+
+[Comparisons](https://sahratv.app/en/guides/#compare)
 
 # A modern alternative to IPTV Smarters
 
 If you use IPTV Smarters or a similar app, Sahra works with the same subscription and adds a modern, polished experience.
+
+Published 1 December 2026 · 2 min read
 
 [Get the app](https://sahratv.app/en/#download)
 

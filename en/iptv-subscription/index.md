@@ -5,11 +5,15 @@ url: https://sahratv.app/en/iptv-subscription/
 lang: en
 ---
 
-[Home](https://sahratv.app/en/) / IPTV subscription: the complete guide
+[Home](https://sahratv.app/en/) / [Blog](https://sahratv.app/en/guides/) / IPTV subscription: the complete guide
+
+[Guides](https://sahratv.app/en/guides/#guides)
 
 # IPTV subscription: the complete guide
 
 Before you pay for any IPTV subscription, know what you will receive, what to check and how to play it on your TV in a minute. Sahra is a player only and sells no subscriptions, so this guide is neutral.
+
+Published 5 December 2026 · 2 min read
 
 [Get the app](https://sahratv.app/en/#download)
 

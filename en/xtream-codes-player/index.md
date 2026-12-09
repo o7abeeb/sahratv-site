@@ -5,11 +5,15 @@ url: https://sahratv.app/en/xtream-codes-player/
 lang: en
 ---
 
-[Home](https://sahratv.app/en/) / A beautiful Xtream Codes player
+[Home](https://sahratv.app/en/) / [Blog](https://sahratv.app/en/guides/) / A beautiful Xtream Codes player
+
+[Players & formats](https://sahratv.app/en/guides/#players)
 
 # A beautiful Xtream Codes player
 
 Enter the server URL, username and password from your provider and Sahra organises live TV, movies, series and the TV guide for you.
+
+Published 1 December 2026 · 2 min read
 
 [Get the app](https://sahratv.app/en/#download)
 

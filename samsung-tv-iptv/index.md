@@ -5,11 +5,15 @@ url: https://sahratv.app/samsung-tv-iptv/
 lang: ar
 ---
 
-[الرئيسية](https://sahratv.app/) / أفضل تجربة IPTV على شاشة سامسونج
+[الرئيسية](https://sahratv.app/) / [المدونة](https://sahratv.app/guides/) / أفضل تجربة IPTV على شاشة سامسونج
+
+[الأجهزة](https://sahratv.app/guides/#devices)
 
 # أفضل تجربة IPTV على شاشة سامسونج
 
 سهرة مصمم خصيصاً لتلفزيونات سامسونج الذكية بنظام Tizen، ويشغّل اشتراك IPTV الخاص بك بمشغّل التلفزيون الأصلي لأسرع بدء تشغيل وأعلى جودة.
+
+نُشر في 1 ديسمبر 2026 · 2 دقائق قراءة
 
 [حمّل التطبيق](https://sahratv.app/#download)
 

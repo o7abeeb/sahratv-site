@@ -5,11 +5,15 @@ url: https://sahratv.app/en/guides/setup/
 lang: en
 ---
 
-[Home](https://sahratv.app/en/) / Set up IPTV step by step
+[Home](https://sahratv.app/en/) / [Blog](https://sahratv.app/en/guides/) / Set up IPTV step by step
+
+[Guides](https://sahratv.app/en/guides/#guides)
 
 # Set up IPTV step by step
 
 Three steps and you are watching. This guide works on Samsung TV, Android TV and phones.
+
+Published 1 December 2026 · 2 min read
 
 [Get the app](https://sahratv.app/en/#download)
 

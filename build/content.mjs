@@ -6,7 +6,7 @@ export const UPDATED = '2026-12-01';
 export const ui = {
   ar: {
     dir: 'rtl', locale: 'ar_AR', other: 'en', otherLabel: 'English',
-    nav: [['/#features', 'المميزات'], ['/#platforms', 'المنصات'], ['/guides/setup/', 'طريقة الإعداد'], ['/#faq', 'الأسئلة الشائعة']],
+    nav: [['/#features', 'المميزات'], ['/#platforms', 'المنصات'], ['/guides/', 'المدونة'], ['/#faq', 'الأسئلة الشائعة']],
     download: 'حمّل التطبيق', skip: 'تخطَّ إلى المحتوى', home: 'الرئيسية',
     footer: [['/privacy/', 'سياسة الخصوصية'], ['/terms/', 'شروط الاستخدام'], ['/delete-data/', 'حذف البيانات'], ['#consent', 'إعدادات ملفات تعريف الارتباط']],
     footerPages: 'صفحات مفيدة',
@@ -17,10 +17,18 @@ export const ui = {
     faq: 'الأسئلة الشائعة', related: 'اقرأ أيضاً', updated: 'آخر تحديث',
     ctaTitle: 'جاهز لسهرتك؟', ctaText: 'سهرة قريباً على متجر سامسونج و Google Play. اترك بريدك لنخبرك عند الإطلاق.',
     notify: 'أبلغني عند الإطلاق', contact: 'تواصل معنا',
+    blog: {
+      name: 'المدونة', title: 'مدونة سهرة: أدلة IPTV وشروحات التشغيل على التلفزيون والجوال',
+      description: 'مقالات وأدلة عربية عن IPTV: ما هو IPTV، اختيار الاشتراك، حل مشكلة التقطيع، تشغيل Xtream Codes و M3U على سامسونج وأندرويد تي في، ومقارنات بين المشغّلات.',
+      h1: 'مدونة <span class="grad-text">سهرة</span>',
+      lead: 'أدلة عملية بالعربية تساعدك على فهم IPTV وتشغيل اشتراكك على التلفزيون والجوال بدون تعقيد. نضيف مقالات جديدة باستمرار.',
+      all: 'الكل', kinds: { guides: 'أدلة وشروحات', devices: 'الأجهزة', players: 'المشغّلات والصيغ', compare: 'مقارنات' },
+      published: 'نُشر في', updated: 'آخر تحديث', read: 'اقرأ المقال', min: 'دقائق قراءة',
+    },
   },
   en: {
     dir: 'ltr', locale: 'en_US', other: 'ar', otherLabel: 'العربية',
-    nav: [['/en/#features', 'Features'], ['/en/#platforms', 'Platforms'], ['/en/guides/setup/', 'Setup guide'], ['/en/#faq', 'FAQ']],
+    nav: [['/en/#features', 'Features'], ['/en/#platforms', 'Platforms'], ['/en/guides/', 'Blog'], ['/en/#faq', 'FAQ']],
     download: 'Get the app', skip: 'Skip to content', home: 'Home',
     footer: [['/en/privacy/', 'Privacy policy'], ['/en/terms/', 'Terms of use'], ['/en/delete-data/', 'Delete data'], ['#consent', 'Cookie settings']],
     footerPages: 'Useful pages',
@@ -31,6 +39,14 @@ export const ui = {
     faq: 'Frequently asked questions', related: 'Read next', updated: 'Last updated',
     ctaTitle: 'Ready for movie night?', ctaText: 'Sahra is coming soon to the Samsung store and Google Play. Get notified at launch.',
     notify: 'Notify me at launch', contact: 'Contact us',
+    blog: {
+      name: 'Blog', title: 'Sahra Blog: IPTV Guides and How-tos for TV and Phone',
+      description: 'Guides and articles about IPTV: what IPTV is, choosing a subscription, fixing buffering, playing Xtream Codes and M3U on Samsung and Android TV, and player comparisons.',
+      h1: 'The Sahra <span class="grad-text">blog</span>',
+      lead: 'Practical guides to understand IPTV and play your subscription on your TV and phone without the hassle. New articles are added regularly.',
+      all: 'All', kinds: { guides: 'Guides', devices: 'Devices', players: 'Players & formats', compare: 'Comparisons' },
+      published: 'Published', updated: 'Updated', read: 'Read article', min: 'min read',
+    },
   },
 };
 
@@ -38,6 +54,7 @@ export const ui = {
 export const pages = [
   {
     slug: 'samsung-tv-iptv',
+    date: '2026-12-01', kind: 'devices',
     ar: {
       title: 'مشغل IPTV لتلفزيون سامسونج الذكي (Tizen) | سهرة',
       description: 'سهرة تطبيق IPTV مجاني لشاشات سامسونج الذكية بنظام Tizen: تشغيل Xtream Codes وروابط M3U، دليل برامج EPG، مشاهدة متعددة، وواجهة عربية كاملة تعمل بالريموت.',
@@ -74,6 +91,7 @@ export const pages = [
   },
   {
     slug: 'android-tv-iptv',
+    date: '2026-12-01', kind: 'devices',
     ar: {
       title: 'تطبيق IPTV لأندرويد تي في وجوجل تي في وفاير تي في | سهرة',
       description: 'سهرة مشغل IPTV مجاني لأندرويد تي في وجوجل تي في و Fire TV والجوال: Xtream Codes و M3U، دليل برامج، Chromecast، صورة داخل صورة، وواجهة عربية.',
@@ -110,6 +128,7 @@ export const pages = [
   },
   {
     slug: 'xtream-codes-player',
+    date: '2026-12-01', kind: 'players',
     ar: {
       title: 'مشغل Xtream Codes (اكستريم كود) لشاشات سامسونج وأندرويد | سهرة',
       description: 'شغّل اشتراك Xtream Codes على تلفزيون سامسونج وأندرويد تي في والجوال مع سهرة: قنوات مباشرة وأفلام ومسلسلات ودليل برامج، بإدخال رابط السيرفر واسم المستخدم وكلمة المرور.',
@@ -146,6 +165,7 @@ export const pages = [
   },
   {
     slug: 'm3u-player',
+    date: '2026-12-01', kind: 'players', updated: '2026-12-05',
     ar: {
       title: 'تشغيل قائمة تشغيل IPTV (رابط M3U و M3U8) على التلفزيون والجوال | سهرة',
       description: 'شغّل قائمة تشغيل IPTV بصيغة M3U أو M3U8 على شاشة سامسونج وأندرويد تي في والجوال مع سهرة: الصق رابط القائمة وشاهد القنوات مرتّبة مع الشعارات ودليل البرامج.',
@@ -180,6 +200,7 @@ export const pages = [
   },
   {
     slug: 'guides/setup',
+    date: '2026-12-01', kind: 'guides',
     howto: true,
     ar: {
       title: 'طريقة تشغيل IPTV على تلفزيون سامسونج وأندرويد خطوة بخطوة | سهرة',
@@ -221,6 +242,7 @@ export const pages = [
   },
   {
     slug: 'iptv-smarters-alternative',
+    date: '2026-12-01', kind: 'compare',
     ar: {
       title: 'بديل IPTV Smarters بواجهة عربية: مقارنة مع سهرة | سهرة',
       description: 'تبحث عن بديل لتطبيق IPTV Smarters؟ قارن مميزات سهرة: واجهة عربية بأسلوب منصات البث، مشاهدة متعددة، وضع أطفال، ودعم Xtream Codes و M3U مجاناً وبدون إعلانات.',
@@ -250,6 +272,7 @@ export const pages = [
   {
     // "اشتراك iptv" family: an honest buyer's guide. Never name or rank providers/resellers (store policy risk).
     slug: 'iptv-subscription',
+    date: '2026-12-05', kind: 'guides',
     ar: {
       title: 'اشتراك IPTV: دليلك الكامل قبل الاشتراك وطريقة تشغيله على التلفزيون | سهرة',
       description: 'كل ما تحتاج معرفته عن اشتراك IPTV: ماذا تستلم من مزوّد الخدمة، كيف تختار اشتراكاً بدون تقطيع، الاشتراك التجريبي وعدد الأجهزة، وطريقة تشغيله على شاشة سامسونج وأندرويد.',
@@ -294,6 +317,7 @@ export const pages = [
   },
   {
     slug: 'guides/iptv-buffering',
+    date: '2026-12-05', kind: 'guides',
     howto: true,
     ar: {
       title: 'حل مشكلة تقطيع IPTV: خطوات لبث بدون تقطيع على التلفزيون | سهرة',
@@ -345,6 +369,7 @@ export const pages = [
   },
   {
     slug: 'ibo-player-alternative',
+    date: '2026-12-05', kind: 'compare',
     ar: {
       title: 'بديل IBO Player مجاني بواجهة عربية لتلفزيون سامسونج وأندرويد | سهرة',
       description: 'تبحث عن بديل لتطبيق IBO Player؟ سهرة مشغّل IPTV مجاني بدون تفعيل مدفوع: Xtream Codes و M3U، دليل برامج، مشاهدة متعددة، ووضع أطفال على سامسونج وأندرويد.',
@@ -379,6 +404,7 @@ export const pages = [
   },
   {
     slug: 'best-iptv-app',
+    date: '2026-12-06', kind: 'compare',
     ar: {
       title: 'أفضل تطبيق IPTV للتلفزيون والجوال: كيف تختار المشغّل المناسب | سهرة',
       description: 'ما هو أفضل تطبيق IPTV لشاشة سامسونج وأندرويد تي في والجوال؟ مقارنة بين أنواع المشغّلات، والمزايا التي تهمّك فعلاً قبل أن تختار، ولماذا صُمّم سهرة.',
@@ -414,6 +440,54 @@ export const pages = [
       ],
     },
     related: ['samsung-tv-iptv', 'iptv-subscription', 'guides/iptv-buffering'],
+  },
+  {
+    // Informational "what is IPTV" intent; also answers "روابط iptv" / "m3u قنوات عربية" honestly (no free-link lists).
+    slug: 'guides/what-is-iptv',
+    date: '2026-12-10', kind: 'guides',
+    ar: {
+      title: 'ما هو IPTV وكيف يعمل؟ شرح مبسّط للقنوات والروابط والتطبيقات | سهرة',
+      description: 'شرح مبسّط لتقنية IPTV: كيف تصل القنوات عبر الإنترنت، الفرق بينه وبين الستلايت، ما هي روابط M3U وبيانات Xtream Codes، وما تحتاجه لتشاهده على التلفزيون والجوال.',
+      h1: 'ما هو <span class="grad-text">IPTV</span> وكيف يعمل؟',
+      lead: 'IPTV طريقة لمشاهدة القنوات والأفلام والمسلسلات عبر الإنترنت بدلاً من طبق الستلايت أو الكابل. في هذا الدليل نشرح كيف يعمل، وما معنى روابط M3U وبيانات Xtream Codes، وما الذي تحتاجه لتبدأ.',
+      sections: [
+        ['معنى IPTV', ['IPTV اختصار لعبارة Internet Protocol Television، أي التلفزيون عبر بروتوكول الإنترنت. يصل البث إلى جهازك كبيانات عبر اتصال الإنترنت نفسه الذي تستخدمه للتصفّح، ثم يعرضه تطبيق مشغّل على الشاشة.', 'ولهذا لا تحتاج إلى طبق أو رسيفر: يكفي تلفزيون ذكي أو جوال واتصال إنترنت جيد.']],
+        ['كيف يعمل IPTV؟', null, ['مزوّد الخدمة يجمع القنوات والأفلام على سيرفرات متصلة بالإنترنت', 'يعطيك المزوّد بيانات دخول (Xtream Codes) أو رابط قائمة تشغيل (M3U)', 'تضع هذه البيانات في تطبيق مشغّل مثل سهرة', 'يطلب التطبيق البث من السيرفر ويعرضه لك مرتّباً: بث مباشر، أفلام، مسلسلات، ودليل برامج']],
+        ['الفرق بين IPTV والستلايت', null, ['الستلايت يحتاج طبقاً ورسيفراً، وIPTV يحتاج إنترنت فقط', 'IPTV يتيح الأفلام والمسلسلات حسب الطلب والعودة إلى البرامج السابقة، لا القنوات المباشرة فقط', 'تشاهد الاشتراك نفسه على التلفزيون والجوال', 'جودة IPTV تعتمد على سرعة الإنترنت لديك وعلى سيرفر المزوّد، أما الستلايت فيتأثر بالطقس']],
+        ['ما هي روابط IPTV؟', ['عندما يتحدث الناس عن "روابط IPTV" فهم يقصدون غالباً واحداً من نوعين:'], ['رابط M3U أو M3U8: ملف قائمة تشغيل يحتوي على عناوين كل القنوات، تنسخه وتضعه في المشغّل', 'بيانات Xtream Codes: رابط السيرفر مع اسم مستخدم وكلمة مرور، وتعطي تنظيماً أفضل للأفلام والمسلسلات ودليل البرامج']],
+        ['لماذا نحذّر من الروابط المجانية المنشورة؟', ['تنتشر على الإنترنت قوائم "روابط IPTV مجانية" و"قنوات عربية M3U". أغلبها يبث محتوى بدون حقوق، ويتوقف خلال أيام، وقد يجمع بيانات جهازك. الأفضل أن تشترك عند مزوّد مرخّص يملك حقوق ما يبثّه، وأن تطلب منه تجربة قبل الدفع. اقرأ <a href="/iptv-subscription/">دليل اختيار اشتراك IPTV</a>.']],
+        ['ما الذي تحتاجه لتشاهد IPTV؟', null, ['اشتراك من مزوّد خدمة (بيانات Xtream Codes أو رابط M3U)', 'تطبيق مشغّل على جهازك، مثل سهرة على شاشة سامسونج أو أندرويد تي في أو الجوال', 'إنترنت بسرعة 10 ميجابت في الثانية تقريباً لجودة FHD، و25 ميجابت لجودة 4K']],
+        ['أين يأتي دور سهرة؟', ['سهرة مشغّل IPTV مجاني بواجهة عربية. لا يبيع اشتراكات ولا يقدّم أي قنوات أو محتوى، بل يعرض اشتراكك بأسلوب منصات البث: صور واضحة، وتصنيفات مرتّبة، ودليل برامج، ومتابعة المشاهدة، ومشاهدة متعددة، ووضع أطفال برقم سري. لتبدأ، اتبع <a href="/guides/setup/">دليل الإعداد خطوة بخطوة</a>.']],
+      ],
+      faq: [
+        ['هل IPTV قانوني؟', 'التقنية نفسها قانونية، وتستخدمها شركات الاتصالات ومنصات البث الكبرى. ما يحدد القانونية هو المزوّد: هل يملك حقوق المحتوى الذي يبثّه؟'],
+        ['هل أحتاج رسيفر لمشاهدة IPTV؟', 'لا. التلفزيون الذكي أو الجوال مع تطبيق مشغّل واتصال إنترنت يكفي.'],
+        ['ما الفرق بين M3U و M3U8؟', 'كلاهما قائمة تشغيل. M3U8 هو الصيغة نفسها بترميز UTF-8، ويدعمها سهرة مثل M3U تماماً.'],
+        ['هل يعمل IPTV على الجوال؟', 'نعم. يمكنك إضافة الاشتراك نفسه في سهرة على جوال أندرويد والتلفزيون، ضمن عدد الاتصالات المسموح في اشتراكك.'],
+      ],
+    },
+    en: {
+      title: 'What Is IPTV and How Does It Work? A Simple Guide | Sahra',
+      description: 'A simple guide to IPTV: how channels reach you over the internet, how it differs from satellite, what M3U links and Xtream Codes are, and what you need to watch on TV and phone.',
+      h1: 'What is <span class="grad-text">IPTV</span> and how does it work?',
+      lead: 'IPTV is a way to watch channels, movies and series over the internet instead of a satellite dish or cable. This guide explains how it works, what M3U links and Xtream Codes details mean, and what you need to start.',
+      sections: [
+        ['What IPTV means', ['IPTV stands for Internet Protocol Television. The stream reaches your device as data over the same internet connection you browse with, and a player app shows it on screen.', 'That is why you need no dish or receiver: a smart TV or phone and a good connection are enough.']],
+        ['How IPTV works', null, ['A provider hosts channels and movies on servers connected to the internet', 'The provider gives you login details (Xtream Codes) or a playlist link (M3U)', 'You enter them in a player app such as Sahra', 'The app requests the streams from the server and shows them organised: live TV, movies, series and a TV guide']],
+        ['IPTV vs satellite', null, ['Satellite needs a dish and a receiver; IPTV needs only internet', 'IPTV adds on-demand movies and series and catch-up, not just live channels', 'You can watch the same subscription on your TV and your phone', 'IPTV quality depends on your internet speed and the provider’s server; satellite is affected by weather']],
+        ['What are IPTV links?', ['When people talk about “IPTV links” they usually mean one of two things:'], ['An M3U or M3U8 link: a playlist file listing every channel address, which you copy into the player', 'Xtream Codes details: a server URL with a username and password, which organise movies, series and the TV guide better']],
+        ['Why we warn against free public links', ['Lists of “free IPTV links” are everywhere online. Most stream content without rights, stop working within days and may collect data from your device. It is better to subscribe with a licensed provider that holds the rights to what it streams, and to ask for a trial before paying. Read the <a href="/en/iptv-subscription/">IPTV subscription guide</a>.']],
+        ['What you need to watch IPTV', null, ['A subscription from a provider (Xtream Codes details or an M3U link)', 'A player app on your device, such as Sahra on Samsung TV, Android TV or your phone', 'Roughly 10 Mbps for FHD and 25 Mbps for 4K']],
+        ['Where Sahra fits in', ['Sahra is a free IPTV player. It sells no subscriptions and provides no channels or content; it shows your subscription like a streaming service: clear artwork, tidy categories, a TV guide, continue watching, multi-view and kids mode with a PIN. To start, follow the <a href="/en/guides/setup/">step-by-step setup guide</a>.']],
+      ],
+      faq: [
+        ['Is IPTV legal?', 'The technology itself is legal and used by telecoms and major streaming services. What matters is the provider: does it hold the rights to what it streams?'],
+        ['Do I need a receiver to watch IPTV?', 'No. A smart TV or phone with a player app and an internet connection is enough.'],
+        ['What is the difference between M3U and M3U8?', 'Both are playlists. M3U8 is the same format encoded in UTF-8, and Sahra supports it just like M3U.'],
+        ['Does IPTV work on phones?', 'Yes. Add the same subscription in Sahra on your Android phone and your TV, within the connections your subscription allows.'],
+      ],
+    },
+    related: ['iptv-subscription', 'guides/setup', 'm3u-player'],
   },
 ];
 

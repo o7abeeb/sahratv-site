@@ -366,10 +366,15 @@ ${ctaHtml(lang)}
   write(lang === 'en' ? 'en/index.html' : 'index.html', lang === 'en' ? html.replace(' ←</a>', ' →</a>') : html);
 }
 
-/* ---------- landing pages ---------- */
+/* ---------- landing pages / blog articles ---------- */
+const BLOG = 'guides';
+const modified = (p) => p.updated || p.date || UPDATED;
+const fmtDate = (lang, d) => new Date(d + 'T12:00:00Z').toLocaleDateString(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const readMin = (c) => Math.max(2, Math.round(strip([c.lead, ...(c.sections || []).flatMap(([h, ps, ul]) => [h, ...(ps || []), ...(ul || [])]), ...(c.steps || []).flat(), ...(c.faq || []).flat()].join(' ')).split(/s+/).length / 180));
+const byDate = () => [...pages].sort((a, b) => modified(b).localeCompare(modified(a)) || b.date.localeCompare(a.date));
 function renderPage(p, lang) {
-  const c = p[lang], t = ui[lang];
-  const ld = [org, crumbs(lang, [[t.home, url(lang)], [strip(c.h1), url(lang, p.slug)]]), { '@type': 'WebPage', name: c.title, description: c.description, url: url(lang, p.slug), inLanguage: lang, dateModified: UPDATED, isPartOf: { '@id': `${SITE}/#site` } }];
+  const c = p[lang], t = ui[lang], b = t.blog;
+  const ld = [org, crumbs(lang, [[t.home, url(lang)], [b.name, url(lang, BLOG)], [strip(c.h1), url(lang, p.slug)]]), { '@type': 'BlogPosting', headline: strip(c.h1), name: c.title, description: c.description, url: url(lang, p.slug), mainEntityOfPage: url(lang, p.slug), inLanguage: lang, datePublished: p.date, dateModified: modified(p), author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, image: `${SITE}/assets/og.png`, articleSection: b.kinds[p.kind], isPartOf: { '@id': `${SITE}/${lang === 'en' ? 'en/' : ''}${BLOG}/#blog` } }];
   if (c.faq?.length) ld.push(faqLd(c.faq));
   if (c.steps) ld.push({ '@type': 'HowTo', name: strip(c.h1), description: c.description, totalTime: 'PT2M', step: c.steps.map(([n, x], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: x })) });
   const sec = (c.sections || []).map(([h2, ps, ul]) => `<section class="doc-sec rv"><h2>${h2}</h2>${(ps || []).map((x) => `<p>${x}</p>`).join('')}${ul ? `<ul class="ticks">${ul.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</section>`).join('\n');
@@ -379,9 +384,11 @@ function renderPage(p, lang) {
   const html = head(lang, { title: c.title, description: c.description, slug: p.slug, ld }) + header(lang, p.slug, true) + `
 <main id="main" class="doc">
 <section class="doc-hero"><div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb"><a href="${href(lang)}">${t.home}</a> <span>/</span> ${strip(c.h1)}</nav>
+  <nav class="crumbs" aria-label="breadcrumb"><a href="${href(lang)}">${t.home}</a> <span>/</span> <a href="${href(lang, BLOG)}">${b.name}</a> <span>/</span> ${strip(c.h1)}</nav>
+  <a class="post-kind" href="${href(lang, BLOG)}#${p.kind}">${b.kinds[p.kind]}</a>
   <h1 class="rv">${c.h1}</h1>
   <p class="lead rv d1">${c.lead}</p>
+  <p class="post-meta rv d1"><span>${b.published} <time datetime="${p.date}">${fmtDate(lang, p.date)}</time></span>${modified(p) !== p.date ? `<span>${b.updated} <time datetime="${modified(p)}">${fmtDate(lang, modified(p))}</time></span>` : ''}<span>${readMin(c)} ${b.min}</span></p>
   <div class="cta rv d2"><a class="btn btn-primary" href="${href(lang)}#download">${t.download}</a></div>
 </div></section>
 <div class="wrap doc-body">
@@ -458,20 +465,50 @@ function renderApiDocs() {
   write(`${slug}/index.html`, html);
 }
 
+/* ---------- blog index (/guides/) ---------- */
+function renderBlog(lang) {
+  const t = ui[lang], b = t.blog, list = byDate();
+  const kinds = Object.keys(b.kinds);
+  const ld = [org, crumbs(lang, [[t.home, url(lang)], [b.name, url(lang, BLOG)]]), { '@type': 'Blog', '@id': `${url(lang, BLOG)}#blog`, name: strip(b.h1), description: b.description, url: url(lang, BLOG), inLanguage: lang, publisher: { '@id': `${SITE}/#org` }, blogPost: list.map((p) => ({ '@type': 'BlogPosting', headline: strip(p[lang].h1), url: url(lang, p.slug), datePublished: p.date, dateModified: modified(p) })) }];
+  const card = (p, i) => `<a class="card post rv" href="${href(lang, p.slug)}" data-kind="${p.kind}"${i === 0 ? ' data-new' : ''}>
+    <span class="post-top"><span class="post-kind">${b.kinds[p.kind]}</span><time datetime="${modified(p)}">${fmtDate(lang, modified(p))}</time></span>
+    <h2>${strip(p[lang].h1)}</h2>
+    <p>${p[lang].description}</p>
+    <span class="post-more">${b.read} · ${readMin(p[lang])} ${b.min}</span>
+  </a>`;
+  const html = head(lang, { title: b.title, description: b.description, slug: BLOG, ld }) + header(lang, BLOG, true) + `
+<main id="main" class="doc blog">
+<section class="doc-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="${href(lang)}">${t.home}</a> <span>/</span> ${b.name}</nav>
+  <h1 class="rv">${b.h1}</h1>
+  <p class="lead rv d1">${b.lead}</p>
+  <div class="post-filter rv d2" role="group" aria-label="${b.name}"><button type="button" class="on" data-f="">${b.all}</button>${kinds.map((k) => `<button type="button" data-f="${k}" id="${k}">${b.kinds[k]}</button>`).join('')}</div>
+</div></section>
+<div class="wrap"><div class="posts">
+${list.map(card).join('\n')}
+</div></div>
+${ctaHtml(lang)}
+</main>
+<script>(function(){var bs=document.querySelectorAll('.post-filter button'),cs=document.querySelectorAll('.posts .post');function go(f){bs.forEach(function(x){x.classList.toggle('on',x.dataset.f===f)});cs.forEach(function(c){c.hidden=!!f&&c.dataset.kind!==f})}bs.forEach(function(x){x.addEventListener('click',function(){go(x.dataset.f);history.replaceState(null,'',x.dataset.f?'#'+x.dataset.f:location.pathname)})});var h=location.hash.slice(1);if(h&&document.querySelector('[data-f="'+h+'"]'))go(h)})();</script>
+` + footer(lang);
+  write(`${lang === 'en' ? 'en/' : ''}${BLOG}/index.html`, html);
+}
+
 /* ---------- run ---------- */
 for (const lang of ['ar', 'en']) {
   renderHome(lang);
   for (const p of pages) renderPage(p, lang);
+  renderBlog(lang);
   for (const s of Object.keys(legal)) renderLegal(s, lang);
   renderTest(lang);
 }
 renderApiDocs();
 
 // sitemap with hreflang pairs
-const slugs = [['', '1.0'], ...pages.map((p) => [p.slug, '0.8']), ...Object.keys(legal).map((s) => [s, '0.3'])];
+const slugs = [['', '1.0', UPDATED], [BLOG, '0.9', modified(byDate()[0])], ...pages.map((p) => [p.slug, '0.8', modified(p)]), ...Object.keys(legal).map((s) => [s, '0.3', UPDATED])];
 const sm = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${slugs.flatMap(([s, pr]) => ['ar', 'en'].map((l) => `  <url><loc>${url(l, s)}</loc><xhtml:link rel="alternate" hreflang="ar" href="${url('ar', s)}"/><xhtml:link rel="alternate" hreflang="en" href="${url('en', s)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${url('en', s)}"/><lastmod>${UPDATED}</lastmod><priority>${pr}</priority></url>`)).join('\n')}
+${slugs.flatMap(([s, pr, lm]) => ['ar', 'en'].map((l) => `  <url><loc>${url(l, s)}</loc><xhtml:link rel="alternate" hreflang="ar" href="${url('ar', s)}"/><xhtml:link rel="alternate" hreflang="en" href="${url('en', s)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${url('en', s)}"/><lastmod>${lm}</lastmod><priority>${pr}</priority></url>`)).join('\n')}
 </urlset>
 `;
 write('sitemap.xml', sm);

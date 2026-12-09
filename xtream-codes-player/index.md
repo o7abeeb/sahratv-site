@@ -5,11 +5,15 @@ url: https://sahratv.app/xtream-codes-player/
 lang: ar
 ---
 
-[الرئيسية](https://sahratv.app/) / مشغل Xtream Codes بواجهة عربية
+[الرئيسية](https://sahratv.app/) / [المدونة](https://sahratv.app/guides/) / مشغل Xtream Codes بواجهة عربية
+
+[المشغّلات والصيغ](https://sahratv.app/guides/#players)
 
 # مشغل Xtream Codes بواجهة عربية
 
 أدخل رابط السيرفر واسم المستخدم وكلمة المرور من مزوّد الخدمة، ويرتّب سهرة لك القنوات والأفلام والمسلسلات ودليل البرامج تلقائياً.
+
+نُشر في 1 ديسمبر 2026 · 2 دقائق قراءة
 
 [حمّل التطبيق](https://sahratv.app/#download)
 

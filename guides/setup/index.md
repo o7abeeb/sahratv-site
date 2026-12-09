@@ -5,11 +5,15 @@ url: https://sahratv.app/guides/setup/
 lang: ar
 ---
 
-[الرئيسية](https://sahratv.app/) / طريقة تشغيل IPTV خطوة بخطوة
+[الرئيسية](https://sahratv.app/) / [المدونة](https://sahratv.app/guides/) / طريقة تشغيل IPTV خطوة بخطوة
+
+[أدلة وشروحات](https://sahratv.app/guides/#guides)
 
 # طريقة تشغيل IPTV خطوة بخطوة
 
 ثلاث خطوات فقط تفصلك عن المشاهدة. يعمل هذا الدليل على تلفزيون سامسونج وأندرويد تي في والجوال.
+
+نُشر في 1 ديسمبر 2026 · 2 دقائق قراءة
 
 [حمّل التطبيق](https://sahratv.app/#download)
 

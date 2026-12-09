@@ -5,11 +5,15 @@ url: https://sahratv.app/iptv-smarters-alternative/
 lang: ar
 ---
 
-[الرئيسية](https://sahratv.app/) / بديل عربي لتطبيقات IPTV Smarters
+[الرئيسية](https://sahratv.app/) / [المدونة](https://sahratv.app/guides/) / بديل عربي لتطبيقات IPTV Smarters
+
+[مقارنات](https://sahratv.app/guides/#compare)
 
 # بديل عربي لتطبيقات IPTV Smarters
 
 إن كنت تستخدم IPTV Smarters أو تطبيقاً مشابهاً، فسهرة يدعم نوع الاشتراك نفسه ويضيف تجربة عربية حديثة.
+
+نُشر في 1 ديسمبر 2026 · 2 دقائق قراءة
 
 [حمّل التطبيق](https://sahratv.app/#download)
 

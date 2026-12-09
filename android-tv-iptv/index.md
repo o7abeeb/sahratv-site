@@ -5,11 +5,15 @@ url: https://sahratv.app/android-tv-iptv/
 lang: ar
 ---
 
-[الرئيسية](https://sahratv.app/) / تطبيق IPTV لـ أندرويد تي في والجوال
+[الرئيسية](https://sahratv.app/) / [المدونة](https://sahratv.app/guides/) / تطبيق IPTV لـ أندرويد تي في والجوال
+
+[الأجهزة](https://sahratv.app/guides/#devices)
 
 # تطبيق IPTV لـ أندرويد تي في والجوال
 
 نسخة واحدة من سهرة تعمل على أندرويد تي في وجوجل تي في وأجهزة Fire TV والجوالات والتابلت، بتجربة متناسقة على كل الشاشات.
+
+نُشر في 1 ديسمبر 2026 · 2 دقائق قراءة
 
 [حمّل التطبيق](https://sahratv.app/#download)
 

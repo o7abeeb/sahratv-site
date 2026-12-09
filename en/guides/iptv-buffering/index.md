@@ -5,11 +5,15 @@ url: https://sahratv.app/en/guides/iptv-buffering/
 lang: en
 ---
 
-[Home](https://sahratv.app/en/) / How to fix IPTV buffering
+[Home](https://sahratv.app/en/) / [Blog](https://sahratv.app/en/guides/) / How to fix IPTV buffering
+
+[Guides](https://sahratv.app/en/guides/#guides)
 
 # How to fix IPTV buffering
 
 Buffering has four main causes: your internet, your home network, the player settings or the provider’s server. Follow these steps in order to find the cause and fix it.
+
+Published 5 December 2026 · 2 min read
 
 [Get the app](https://sahratv.app/en/#download)
 

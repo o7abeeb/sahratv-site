@@ -5,11 +5,15 @@ url: https://sahratv.app/en/ibo-player-alternative/
 lang: en
 ---
 
-[Home](https://sahratv.app/en/) / A free alternative to IBO Player
+[Home](https://sahratv.app/en/) / [Blog](https://sahratv.app/en/guides/) / A free alternative to IBO Player
+
+[Comparisons](https://sahratv.app/en/guides/#compare)
 
 # A free alternative to IBO Player
 
 If you use IBO Player or a similar player that needs device activation, Sahra plays the same subscription for free, with a modern interface in English and Arabic.
+
+Published 5 December 2026 · 2 min read
 
 [Get the app](https://sahratv.app/en/#download)
 

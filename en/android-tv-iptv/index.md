@@ -5,11 +5,15 @@ url: https://sahratv.app/en/android-tv-iptv/
 lang: en
 ---
 
-[Home](https://sahratv.app/en/) / IPTV for Android TV and phones
+[Home](https://sahratv.app/en/) / [Blog](https://sahratv.app/en/guides/) / IPTV for Android TV and phones
+
+[Devices](https://sahratv.app/en/guides/#devices)
 
 # IPTV for Android TV and phones
 
 One Sahra app runs on Android TV, Google TV, Fire TV devices, phones and tablets, with the same polished experience on every screen.
+
+Published 1 December 2026 · 2 min read
 
 [Get the app](https://sahratv.app/en/#download)
 

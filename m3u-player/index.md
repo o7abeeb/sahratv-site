@@ -5,11 +5,15 @@ url: https://sahratv.app/m3u-player/
 lang: ar
 ---
 
-[الرئيسية](https://sahratv.app/) / شغّل قائمة تشغيل IPTV بصيغة M3U و M3U8
+[الرئيسية](https://sahratv.app/) / [المدونة](https://sahratv.app/guides/) / شغّل قائمة تشغيل IPTV بصيغة M3U و M3U8
+
+[المشغّلات والصيغ](https://sahratv.app/guides/#players)
 
 # شغّل قائمة تشغيل IPTV بصيغة M3U و M3U8
 
 الصق رابط قائمة M3U من مزوّد الخدمة، ويحوّلها سهرة إلى قنوات مرتّبة بالتصنيفات والشعارات خلال ثوانٍ.
+
+نُشر في 1 ديسمبر 2026 · آخر تحديث 5 ديسمبر 2026 · 2 دقائق قراءة
 
 [حمّل التطبيق](https://sahratv.app/#download)
 

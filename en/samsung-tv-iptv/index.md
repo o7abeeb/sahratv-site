@@ -5,11 +5,15 @@ url: https://sahratv.app/en/samsung-tv-iptv/
 lang: en
 ---
 
-[Home](https://sahratv.app/en/) / The best IPTV experience on Samsung TV
+[Home](https://sahratv.app/en/) / [Blog](https://sahratv.app/en/guides/) / The best IPTV experience on Samsung TV
+
+[Devices](https://sahratv.app/en/guides/#devices)
 
 # The best IPTV experience on Samsung TV
 
 Sahra is built for Samsung Smart TVs running Tizen. It plays your own IPTV subscription with the TV’s native player for the fastest start and the best picture.
+
+Published 1 December 2026 · 2 min read
 
 [Get the app](https://sahratv.app/en/#download)
 

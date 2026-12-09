@@ -32,6 +32,8 @@
 - [بديل مجاني لتطبيق IBO Player](https://sahratv.app/ibo-player-alternative/) (Arabic)
 - [The best IPTV app for TV: how to choose](https://sahratv.app/en/best-iptv-app/): What is the best IPTV app for Samsung TV, Android TV and phones? The types of players, the features that actually matter before you choose, and why we built Sahra.
 - [أفضل تطبيق IPTV للتلفزيون: كيف تختار؟](https://sahratv.app/best-iptv-app/) (Arabic)
+- [What is IPTV and how does it work?](https://sahratv.app/en/guides/what-is-iptv/): A simple guide to IPTV: how channels reach you over the internet, how it differs from satellite, what M3U links and Xtream Codes are, and what you need to watch on TV and phone.
+- [ما هو IPTV وكيف يعمل؟](https://sahratv.app/guides/what-is-iptv/) (Arabic)
 - [Privacy policy](https://sahratv.app/en/privacy/)
 - [Terms of use](https://sahratv.app/en/terms/)
 

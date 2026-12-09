@@ -5,11 +5,15 @@ url: https://sahratv.app/ibo-player-alternative/
 lang: ar
 ---
 
-[الرئيسية](https://sahratv.app/) / بديل مجاني لتطبيق IBO Player
+[الرئيسية](https://sahratv.app/) / [المدونة](https://sahratv.app/guides/) / بديل مجاني لتطبيق IBO Player
+
+[مقارنات](https://sahratv.app/guides/#compare)
 
 # بديل مجاني لتطبيق IBO Player
 
 إن كنت تستخدم IBO Player أو مشغّلاً مشابهاً يتطلب تفعيل الجهاز، فسهرة يشغّل الاشتراك نفسه مجاناً، بواجهة عربية حديثة.
+
+نُشر في 5 ديسمبر 2026 · 2 دقائق قراءة
 
 [حمّل التطبيق](https://sahratv.app/#download)
 

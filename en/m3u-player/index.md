@@ -5,11 +5,15 @@ url: https://sahratv.app/en/m3u-player/
 lang: en
 ---
 
-[Home](https://sahratv.app/en/) / A fast, tidy M3U & M3U8 player
+[Home](https://sahratv.app/en/) / [Blog](https://sahratv.app/en/guides/) / A fast, tidy M3U & M3U8 player
+
+[Players & formats](https://sahratv.app/en/guides/#players)
 
 # A fast, tidy M3U & M3U8 player
 
 Paste the M3U link from your provider and Sahra turns it into organised channels with categories and logos in seconds.
+
+Published 1 December 2026 · Updated 5 December 2026 · 2 min read
 
 [Get the app](https://sahratv.app/en/#download)
 
