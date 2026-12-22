@@ -1,3 +1,4 @@
+import { apiErrors, compactFixtures } from './sports-shape.js';
 // sahra-site: Worker in front of the GitHub Pages site on sahratv.app.
 //  - Link headers (RFC 8288) on pages, markdown for Accept: text/markdown (serves the prebuilt index.md)
 //  - correct types/CORS for the agent-discovery files in /.well-known
@@ -239,11 +240,6 @@ async function link(request, p, env) {
  * One upstream call returns every match of a UTC day; the compact result is kept in KV (shared by every data centre):
  * the current day for 30 minutes, other days for 3 hours, and never more than DAILY_CAP upstream calls a day. */
 const SPORTS_DAILY_CAP = 90;
-// Competitions people look for (always shown, even when no channel is found): world/continental cups, the big
-// European leagues and cups, and the top flight of every Arab league (matched by country + name below).
-const SPORTS_TOP = new Set([1, 2, 3, 4, 6, 9, 15, 39, 45, 61, 66, 78, 81, 135, 137, 140, 143, 848, 12, 17, 307, 233, 305, 301, 200, 202, 186]);
-const ARAB = new Set(['Saudi-Arabia', 'Egypt', 'Qatar', 'United-Arab-Emirates', 'Morocco', 'Tunisia', 'Algeria', 'Jordan', 'Iraq', 'Kuwait', 'Bahrain', 'Oman', 'Lebanon', 'Palestine', 'Syria', 'Libya', 'Sudan']);
-const ARAB_TOP = /pro league|premier league|stars league|botola|ligue 1|ligue professionnelle|first division|division 1|super league/i;
 const sportsInflight = new Map();
 
 async function sportsDay(url, env, ctx) {
@@ -252,7 +248,12 @@ async function sportsDay(url, env, ctx) {
   const today = new Date().toISOString().slice(0, 10);
   const diff = (Date.parse(d) - Date.parse(today)) / 864e5;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !(diff >= -1 && diff <= 2)) return new Response('{"error":"bad date"}', { status: 400, headers: h });
-  if (!(env.RAPIDAPI_KEY || env.APIFOOTBALL_KEY) || !env.LINK) return new Response('{"fixtures":[],"off":true}', { headers: h });
+  // First choice: the copy a GitHub Action fetches every 30 minutes (API-Football blocks Cloudflare's shared
+  // addresses, not GitHub's), published on the repository's 'data' branch.
+  const file = await fetch(`https://raw.githubusercontent.com/o7abeeb/sahratv-site/data/sports/${d}.json`, { cf: { cacheTtl: 120, cacheEverything: true } })
+    .then((r) => (r.ok ? r.json() : null), () => null);
+  if (file && Array.isArray(file.fixtures) && Date.now() - (file.at || 0) < (d === today ? 3 : 12) * 3600e3) return new Response(JSON.stringify(file), { headers: h });
+  if (!(env.RAPIDAPI_KEY || env.APIFOOTBALL_KEY) || !env.LINK) return new Response(JSON.stringify(file || { fixtures: [], off: true }), { headers: h });
   const key = 'sports:' + d;
   const ttl = d === today ? 30 * 60e3 : 3 * 3600e3;
   const stored = await env.LINK.get(key, 'json');
@@ -283,7 +284,7 @@ async function sportsFetch(d, env, stored) {
   } catch {
     return null;
   }
-  const errs = j && j.errors && (Array.isArray(j.errors) ? j.errors.length : Object.keys(j.errors).length) ? j.errors : null;
+  const errs = apiErrors(j);
   if (errs) {
     // Keep serving the last good copy (its own age, so it is refreshed as usual); try again in 2 minutes.
     // The error stays visible at /api/sports/day.
@@ -291,19 +292,7 @@ async function sportsFetch(d, env, stored) {
     await env.LINK.put('sports:' + d, JSON.stringify(out), { expirationTtl: 3 * 86400 });
     return out;
   }
-  const fixtures = [];
-  for (const x of (j && j.response) || []) {
-    const lg = x.league || {};
-    const arab = ARAB.has(lg.country);
-    if (!SPORTS_TOP.has(lg.id) && !arab) continue;
-    fixtures.push({
-      id: x.fixture.id, t: x.fixture.timestamp * 1000, st: x.fixture.status.short, el: x.fixture.status.elapsed,
-      lg: lg.name, lgl: lg.logo, c: lg.country, top: SPORTS_TOP.has(lg.id) || (arab && ARAB_TOP.test(lg.name)),
-      h: x.teams.home.name, hl: x.teams.home.logo, a: x.teams.away.name, al: x.teams.away.logo,
-      gh: x.goals.home, ga: x.goals.away,
-    });
-  }
-  fixtures.sort((a, b) => a.t - b.t);
+  const fixtures = compactFixtures(j);
   const out = { fixtures, at: Date.now() }; // no error fields: a good answer clears them
   await env.LINK.put('sports:' + d, JSON.stringify(out), { expirationTtl: 3 * 86400 });
   return out;

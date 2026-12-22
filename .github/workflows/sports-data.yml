@@ -1,0 +1,38 @@
+# Football fixtures for the app's sports hub, fetched from API-Football every 30 minutes (it blocks Cloudflare
+# Workers' shared addresses, not GitHub's) and published on the 'data' branch, which the worker reads
+# (/api/sports/day). Needs the repository secret APIFOOTBALL_KEY; without it the job does nothing.
+name: sports-data
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sports-data
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: worker
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch fixtures
+        env:
+          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+        run: node worker/scripts/sports-fetch.mjs out
+      - name: Publish to the data branch (one commit, replaced each time)
+        run: |
+          [ -n "$(ls out/sports 2>/dev/null)" ] || { echo "nothing to publish"; exit 0; }
+          cd out
+          git init -q -b data
+          git config user.name "sahra-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Fixtures $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
