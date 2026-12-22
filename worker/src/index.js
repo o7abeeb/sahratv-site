@@ -25,6 +25,7 @@ export default {
     if (p === '/mcp') return mcp(request, url);
     if (p.startsWith('/api/link/')) return link(request, p, env);
     if (p.startsWith('/api/remote/')) return remote(request, p, env);
+    if (p.startsWith('/api/backup/')) return backup(request, p, env);
     if (p === '/api/sports/day') return sportsDay(url, env, ctx);
     if (p.startsWith('/api/v1/')) return api(request, url);
 
@@ -372,4 +373,32 @@ export class RemoteRoom {
   }
   webSocketMessage() { /* the TV only listens */ }
   webSocketClose(ws, code) { try { ws.close(code, 'bye'); } catch { /* already closed */ } }
+}
+
+/* ---------------- backup / transfer to another device ----------------
+ * The app encrypts its lists (accounts, favourites, progress, profiles…) with a key made from a 16-digit code
+ * (PBKDF2 + AES-GCM) and stores the ciphertext here under a hash of that code, for 30 days. Another device types
+ * the code, fetches by the same hash and decrypts. The worker never sees the code or the data. */
+async function backup(request, p, env) {
+  const h = { ...CORS, 'Cache-Control': 'no-store' };
+  const id = p.slice('/api/backup/'.length);
+  if (!/^[A-Za-z0-9_-]{43}$/.test(id) || !env.LINK) return new Response('bad id', { status: 400, headers: h });
+  const key = 'bk:' + id;
+  if (request.method === 'GET') {
+    const v = await env.LINK.get(key);
+    if (!v) return new Response('unknown', { status: 404, headers: h });
+    return new Response(v, { headers: { ...h, 'Content-Type': 'application/json' } });
+  }
+  if (request.method === 'POST') {
+    const body = await request.text();
+    if (body.length > 2_000_000) return new Response('too large', { status: 413, headers: h });
+    let j;
+    try { j = JSON.parse(body); } catch { j = null; }
+    const b64 = (x, n) => typeof x === 'string' && x.length <= n && /^[A-Za-z0-9_-]+$/.test(x);
+    if (!j || !b64(j.iv, 32) || !b64(j.salt, 64) || !b64(j.ct, 2_000_000)) return new Response('bad body', { status: 400, headers: h });
+    if (await env.LINK.get(key)) return new Response('used', { status: 409, headers: h });
+    await env.LINK.put(key, JSON.stringify({ v: 1, iv: j.iv, salt: j.salt, ct: j.ct }), { expirationTtl: 30 * 86400 });
+    return new Response(null, { status: 204, headers: h });
+  }
+  return new Response('method', { status: 405, headers: h });
 }
