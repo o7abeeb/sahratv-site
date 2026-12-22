@@ -304,10 +304,11 @@ async function sportsFetch(d, env, stored) {
  * Pairing: the TV makes a random room id and AES key, and parks them for 10 minutes under an 8-digit code it shows
  * (POST /api/remote/code/<code>); the phone types the code and takes them (GET, read once). After that the TV keeps
  * a WebSocket open to its room (a Durable Object, hibernating while idle) and the phone POSTs commands to the room,
- * encrypted with the shared key (AES-GCM): the worker only forwards ciphertext. */
+ * encrypted with the shared key (AES-GCM): the worker only forwards ciphertext. The TV also sends what it is playing
+ * (encrypted too) over the socket; the room keeps the latest for the phone (GET /api/remote/now/<room>). */
 async function remote(request, p, env) {
   const h = { ...CORS, 'Cache-Control': 'no-store' };
-  const m = /^\/api\/remote\/(code|ws|msg)\/([A-Za-z0-9_-]+)$/.exec(p);
+  const m = /^\/api\/remote\/(code|ws|msg|now)\/([A-Za-z0-9_-]+)$/.exec(p);
   if (!m || !env.LINK || !env.REMOTE) return new Response('not found', { status: 404, headers: h });
   const [, what, id] = m;
   if (what === 'code') {
@@ -335,6 +336,11 @@ async function remote(request, p, env) {
     if (request.headers.get('Upgrade') !== 'websocket') return new Response('websocket only', { status: 426, headers: h });
     return room.fetch('https://room/ws', { headers: request.headers });
   }
+  if (what === 'now') {
+    // What the TV reported playing (encrypted by the TV; the phone decrypts it).
+    const r = await room.fetch('https://room/now');
+    return new Response(r.status === 200 ? await r.text() : 'none', { status: r.status, headers: { ...h, 'Content-Type': 'application/json' } });
+  }
   if (request.method !== 'POST') return new Response('method', { status: 405, headers: h });
   const body = await request.text();
   if (body.length > 4096) return new Response('too large', { status: 413, headers: h });
@@ -357,12 +363,20 @@ export class RemoteRoom {
       this.state.acceptWebSocket(pair[1]);
       return new Response(null, { status: 101, webSocket: pair[0] });
     }
+    if (url.pathname === '/now') {
+      const v = await this.state.storage.get('now');
+      return v ? new Response(v) : new Response('none', { status: 404 });
+    }
     const body = await request.text();
     let sent = 0;
     for (const ws of this.state.getWebSockets()) { try { ws.send(body); sent++; } catch { /* closing */ } }
     return new Response(JSON.stringify({ tv: sent }));
   }
-  webSocketMessage() { /* the TV only listens */ }
+  // The TV says what it plays now ({ now: 1, iv, ct }, encrypted): kept for the phone's remote screen.
+  async webSocketMessage(ws, msg) {
+    if (typeof msg !== 'string' || msg.length > 4096 || !msg.startsWith('{"now":1')) return;
+    await this.state.storage.put('now', msg);
+  }
   webSocketClose(ws, code) { try { ws.close(code, 'bye'); } catch { /* already closed */ } }
 }
 
