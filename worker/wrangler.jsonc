@@ -10,6 +10,7 @@
   // QR sign-in relay: holds one encrypted blob per TV session for 10 minutes.
   "kv_namespaces": [{ "binding": "LINK", "id": "3bca0fb9e89c40dab63a3769d9e0268b" }],
   // Phone-as-remote rooms: one Durable Object per paired TV (WebSocket, hibernates while idle).
-  "durable_objects": { "bindings": [{ "name": "REMOTE", "class_name": "RemoteRoom" }] },
-  "migrations": [{ "tag": "v1-remote", "new_sqlite_classes": ["RemoteRoom"] }]
+  // Sync between the user's devices: one Durable Object per sync group (an encrypted blob, compare-and-swap writes).
+  "durable_objects": { "bindings": [{ "name": "REMOTE", "class_name": "RemoteRoom" }, { "name": "SYNC", "class_name": "SyncBox" }] },
+  "migrations": [{ "tag": "v1-remote", "new_sqlite_classes": ["RemoteRoom"] }, { "tag": "v2-sync", "new_sqlite_classes": ["SyncBox"] }]
 }

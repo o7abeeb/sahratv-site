@@ -27,6 +27,7 @@ export default {
     if (p.startsWith('/api/link/')) return link(request, p, env);
     if (p.startsWith('/api/remote/')) return remote(request, p, env);
     if (p.startsWith('/api/backup/')) return backup(request, p, env);
+    if (p.startsWith('/api/sync/')) return sync(request, p, env);
     if (p === '/api/meta') return meta(request, url, env, ctx);
     if (p === '/api/sports/day') return sportsDay(url, env, ctx);
     if (p.startsWith('/api/v1/')) return api(request, url);
@@ -391,6 +392,73 @@ async function backup(request, p, env) {
     return new Response(null, { status: 204, headers: h });
   }
   return new Response('method', { status: 405, headers: h });
+}
+
+/* ---------------- sync between the user's devices ----------------
+ * Devices that share a sync group keep their favourites and watch progress in step. A group is a random id and an
+ * AES key, made on one device and handed to another under an 8-digit code for 10 minutes (POST/GET once
+ * /api/sync/code/<code>, like the remote). The group's data is one encrypted blob in a Durable Object (SyncBox):
+ * GET /api/sync/box/<id> → { r, iv, ct }; POST { base, iv, ct } stores it only if r is still `base` (else 409 with
+ * the current one), so two devices never overwrite each other blindly. The worker never sees the key or the data.
+ * A group nobody touches for 180 days is deleted. */
+async function sync(request, p, env) {
+  const h = { ...CORS, 'Cache-Control': 'no-store' };
+  const m = /^\/api\/sync\/(code|box)\/([A-Za-z0-9_-]+)$/.exec(p);
+  if (!m || !env.LINK || !env.SYNC) return new Response('not found', { status: 404, headers: h });
+  const [, what, id] = m;
+  if (what === 'code') {
+    if (!/^\d{8}$/.test(id)) return new Response('bad code', { status: 400, headers: h });
+    const key = 'sc:' + id;
+    if (request.method === 'GET') {
+      const v = await env.LINK.get(key);
+      if (!v) return new Response('unknown', { status: 404, headers: h });
+      await env.LINK.delete(key);
+      return new Response(v, { headers: { ...h, 'Content-Type': 'application/json' } });
+    }
+    if (request.method === 'POST') {
+      let j;
+      try { j = JSON.parse(await request.text()); } catch { j = null; }
+      if (!j || !/^[A-Za-z0-9_-]{22}$/.test(j.id || '') || !/^[A-Za-z0-9_-]{43}$/.test(j.k || '')) return new Response('bad body', { status: 400, headers: h });
+      if (await env.LINK.get(key)) return new Response('used', { status: 409, headers: h });
+      await env.LINK.put(key, JSON.stringify({ id: j.id, k: j.k }), { expirationTtl: 600 });
+      return new Response(null, { status: 204, headers: h });
+    }
+    return new Response('method', { status: 405, headers: h });
+  }
+  if (!/^[A-Za-z0-9_-]{22}$/.test(id)) return new Response('bad id', { status: 400, headers: h });
+  const box = env.SYNC.get(env.SYNC.idFromName(id));
+  if (request.method === 'GET') return withHeaders(await box.fetch('https://box/get'), h);
+  if (request.method !== 'POST') return new Response('method', { status: 405, headers: h });
+  const body = await request.text();
+  if (body.length > 1_500_000) return new Response('too large', { status: 413, headers: h });
+  let j;
+  try { j = JSON.parse(body); } catch { j = null; }
+  const b64 = (x, n) => typeof x === 'string' && x.length <= n && /^[A-Za-z0-9_-]+$/.test(x);
+  if (!j || !Number.isInteger(j.base) || j.base < 0 || !b64(j.iv, 32) || !b64(j.ct, 1_500_000)) return new Response('bad body', { status: 400, headers: h });
+  return withHeaders(await box.fetch('https://box/put', { method: 'POST', body: JSON.stringify({ base: j.base, iv: j.iv, ct: j.ct }) }), h);
+}
+function withHeaders(res, h) {
+  return new Response(res.body, { status: res.status, headers: { ...h, 'Content-Type': 'application/json' } });
+}
+
+export class SyncBox {
+  constructor(state) { this.state = state; }
+  async fetch(request) {
+    const st = this.state.storage;
+    const cur = (await st.get('blob')) || null;
+    if (new URL(request.url).pathname === '/get') {
+      if (!cur) return new Response('{"r":0}', { status: 404 });
+      return new Response(JSON.stringify(cur));
+    }
+    const j = await request.json();
+    const r = cur ? cur.r : 0;
+    if (j.base !== r) return new Response(JSON.stringify(cur || { r: 0 }), { status: 409 });
+    const next = { r: r + 1, iv: j.iv, ct: j.ct };
+    await st.put('blob', next);
+    await st.setAlarm(Date.now() + 180 * 86400000);
+    return new Response(JSON.stringify({ r: next.r }));
+  }
+  async alarm() { await this.state.storage.deleteAll(); }
 }
 
 /* ---------------- titles: details from TMDB for what the provider leaves out ----------------
