@@ -24,6 +24,7 @@ export default {
     if (p.startsWith('/worker/')) return new Response('Not found', { status: 404 });
     if (p === '/mcp') return mcp(request, url);
     if (p.startsWith('/api/link/')) return link(request, p, env);
+    if (p === '/api/sports/day') return sportsDay(url, env, ctx);
     if (p.startsWith('/api/v1/')) return api(request, url);
 
     const res = await fetch(request);
@@ -227,4 +228,75 @@ async function link(request, p, env) {
     return new Response(null, { status: 204, headers: h });
   }
   return new Response('method', { status: 405, headers: h });
+}
+
+/* ---------------- sports: the day's football fixtures for the app's sports hub ----------------
+ * Source: API-Football (free plan: 100 calls a day). The key is a Worker secret (wrangler secret put APIFOOTBALL_KEY);
+ * without it the endpoint answers {fixtures: [], off: true} and the app relies on its provider's TV guide alone.
+ * One upstream call returns every match of a UTC day; the compact result is kept in KV (shared by every data centre):
+ * the current day for 30 minutes, other days for 3 hours, and never more than DAILY_CAP upstream calls a day. */
+const SPORTS_DAILY_CAP = 90;
+// Competitions people look for (always shown, even when no channel is found): world/continental cups, the big
+// European leagues and cups, and the top flight of every Arab league (matched by country + name below).
+const SPORTS_TOP = new Set([1, 2, 3, 4, 6, 9, 15, 39, 45, 61, 66, 78, 81, 135, 137, 140, 143, 848, 12, 17, 307, 233, 305, 301, 200, 202, 186]);
+const ARAB = new Set(['Saudi-Arabia', 'Egypt', 'Qatar', 'United-Arab-Emirates', 'Morocco', 'Tunisia', 'Algeria', 'Jordan', 'Iraq', 'Kuwait', 'Bahrain', 'Oman', 'Lebanon', 'Palestine', 'Syria', 'Libya', 'Sudan']);
+const ARAB_TOP = /pro league|premier league|stars league|botola|ligue 1|ligue professionnelle|first division|division 1|super league/i;
+const sportsInflight = new Map();
+
+async function sportsDay(url, env, ctx) {
+  const h = { ...CORS, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' };
+  const d = url.searchParams.get('d') || '';
+  const today = new Date().toISOString().slice(0, 10);
+  const diff = (Date.parse(d) - Date.parse(today)) / 864e5;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !(diff >= -1 && diff <= 2)) return new Response('{"error":"bad date"}', { status: 400, headers: h });
+  if (!env.APIFOOTBALL_KEY || !env.LINK) return new Response('{"fixtures":[],"off":true}', { headers: h });
+  const key = 'sports:' + d;
+  const ttl = d === today ? 30 * 60e3 : 3 * 3600e3;
+  const stored = await env.LINK.get(key, 'json');
+  if (stored && Date.now() - stored.at < ttl) return new Response(JSON.stringify(stored), { headers: h });
+  let job = sportsInflight.get(d);
+  if (!job) {
+    job = sportsFetch(d, env, stored).finally(() => sportsInflight.delete(d));
+    sportsInflight.set(d, job);
+  }
+  const fresh = await job;
+  return new Response(JSON.stringify(fresh || stored || { fixtures: [], at: 0 }), { headers: h });
+}
+
+async function sportsFetch(d, env, stored) {
+  const today = new Date().toISOString().slice(0, 10);
+  const nKey = 'sports:n:' + today;
+  const n = Number(await env.LINK.get(nKey)) || 0;
+  if (n >= SPORTS_DAILY_CAP) return null;
+  await env.LINK.put(nKey, String(n + 1), { expirationTtl: 2 * 86400 });
+  let j;
+  try {
+    const r = await fetch(`https://v3.football.api-sports.io/fixtures?date=${d}`, { headers: { 'x-apisports-key': env.APIFOOTBALL_KEY } });
+    j = await r.json();
+  } catch {
+    return null;
+  }
+  const errs = j && j.errors && (Array.isArray(j.errors) ? j.errors.length : Object.keys(j.errors).length) ? j.errors : null;
+  if (errs) {
+    // Keep serving the last good copy; remember the error so it can be seen at /api/sports/day.
+    const out = { ...(stored || { fixtures: [] }), at: Date.now(), error: errs };
+    await env.LINK.put('sports:' + d, JSON.stringify(out), { expirationTtl: 3 * 86400 });
+    return out;
+  }
+  const fixtures = [];
+  for (const x of (j && j.response) || []) {
+    const lg = x.league || {};
+    const arab = ARAB.has(lg.country);
+    if (!SPORTS_TOP.has(lg.id) && !arab) continue;
+    fixtures.push({
+      id: x.fixture.id, t: x.fixture.timestamp * 1000, st: x.fixture.status.short, el: x.fixture.status.elapsed,
+      lg: lg.name, lgl: lg.logo, c: lg.country, top: SPORTS_TOP.has(lg.id) || (arab && ARAB_TOP.test(lg.name)),
+      h: x.teams.home.name, hl: x.teams.home.logo, a: x.teams.away.name, al: x.teams.away.logo,
+      gh: x.goals.home, ga: x.goals.away,
+    });
+  }
+  fixtures.sort((a, b) => a.t - b.t);
+  const out = { fixtures, at: Date.now() };
+  await env.LINK.put('sports:' + d, JSON.stringify(out), { expirationTtl: 3 * 86400 });
+  return out;
 }
