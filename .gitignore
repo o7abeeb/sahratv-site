@@ -1,3 +1,4 @@
 worker/set-sports-key.bat
 worker/set-rapidapi-key.bat
+worker/set-tmdb-key.bat
 worker/.wrangler/

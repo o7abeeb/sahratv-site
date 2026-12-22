@@ -26,6 +26,7 @@ export default {
     if (p.startsWith('/api/link/')) return link(request, p, env);
     if (p.startsWith('/api/remote/')) return remote(request, p, env);
     if (p.startsWith('/api/backup/')) return backup(request, p, env);
+    if (p === '/api/meta') return meta(request, url, env, ctx);
     if (p === '/api/sports/day') return sportsDay(url, env, ctx);
     if (p.startsWith('/api/v1/')) return api(request, url);
 
@@ -401,4 +402,61 @@ async function backup(request, p, env) {
     return new Response(null, { status: 204, headers: h });
   }
   return new Response('method', { status: 405, headers: h });
+}
+
+/* ---------------- titles: details from TMDB for what the provider leaves out ----------------
+ * GET /api/meta?k=movie|tv&q=<title>&y=<year>&l=ar|en → { id, title, overview, rating, year, poster, backdrop, trailer,
+ * cast, genres } or { none: true }. Off ({ off: true }) until the TMDB_KEY secret is set (a v3 API key or a v4 read
+ * token). Answers are kept in the edge cache for a week, so a title costs TMDB one call per data centre. */
+async function meta(request, url, env, ctx) {
+  const h = { ...CORS, 'Content-Type': 'application/json' };
+  const k = url.searchParams.get('k') === 'tv' ? 'tv' : 'movie';
+  const q = (url.searchParams.get('q') || '').trim().slice(0, 120);
+  const y = (url.searchParams.get('y') || '').replace(/\D/g, '').slice(0, 4);
+  const l = url.searchParams.get('l') === 'en' ? 'en' : 'ar';
+  if (!env.TMDB_KEY) return new Response(JSON.stringify({ off: true }), { headers: { ...h, 'Cache-Control': 'max-age=600' } });
+  if (q.length < 2) return new Response(JSON.stringify({ none: true }), { headers: h });
+  const cacheKey = new Request(`https://sahratv.app/api/meta?k=${k}&q=${encodeURIComponent(q.toLowerCase())}&y=${y}&l=${l}`);
+  const cache = caches.default;
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+  const key = env.TMDB_KEY;
+  const bearer = key.length > 40;
+  const tm = async (path, params) => {
+    const u = new URL('https://api.themoviedb.org/3' + path);
+    for (const [a, b] of Object.entries(params)) if (b) u.searchParams.set(a, b);
+    if (!bearer) u.searchParams.set('api_key', key);
+    const r = await fetch(u, { headers: bearer ? { Authorization: 'Bearer ' + key, Accept: 'application/json' } : { Accept: 'application/json' } });
+    if (!r.ok) throw new Error('tmdb ' + r.status);
+    return r.json();
+  };
+  let out;
+  try {
+    const lang = l === 'ar' ? 'ar-SA' : 'en-US';
+    let s = await tm('/search/' + k, { query: q, [k === 'tv' ? 'first_air_date_year' : 'year']: y, language: lang, include_adult: 'false' });
+    if (!s.results?.length && y) s = await tm('/search/' + k, { query: q, language: lang, include_adult: 'false' });
+    const first = s.results?.[0];
+    if (!first) out = { none: true };
+    else {
+      const d = await tm(`/${k}/${first.id}`, { language: lang, append_to_response: 'videos,credits', include_video_language: `${l},en,null` });
+      let overview = d.overview || '';
+      if (!overview && l === 'ar') { try { overview = (await tm(`/${k}/${first.id}`, { language: 'en-US' })).overview || ''; } catch { /* keep empty */ } }
+      const vids = (d.videos?.results || []).filter((v) => v.site === 'YouTube' && (v.type === 'Trailer' || v.type === 'Teaser'));
+      const img = (p, size) => (p ? `https://image.tmdb.org/t/p/${size}${p}` : '');
+      out = {
+        id: d.id, title: d.title || d.name || '', overview,
+        rating: d.vote_count > 20 ? Math.round(d.vote_average * 10) / 10 : 0,
+        year: String(d.release_date || d.first_air_date || '').slice(0, 4),
+        poster: img(d.poster_path, 'w500'), backdrop: img(d.backdrop_path, 'w1280'),
+        trailer: (vids.find((v) => v.type === 'Trailer') || vids[0] || {}).key || '',
+        cast: (d.credits?.cast || []).slice(0, 8).map((c) => c.name),
+        genres: (d.genres || []).map((g) => g.name),
+      };
+    }
+  } catch {
+    return new Response(JSON.stringify({ err: true }), { status: 502, headers: { ...h, 'Cache-Control': 'no-store' } });
+  }
+  const res = new Response(JSON.stringify(out), { headers: { ...h, 'Cache-Control': 'public, max-age=604800' } });
+  ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return res;
 }
