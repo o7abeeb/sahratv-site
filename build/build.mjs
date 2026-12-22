@@ -36,7 +36,15 @@ const I = {
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
   globe: '<path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM3.5 9h17M3.5 15h17M12 3c-2.6 2.6-3.6 5.6-3.6 9s1 6.4 3.6 9c2.6-2.6 3.6-5.6 3.6-9S14.6 5.6 12 3z"/>',
   l2: '<path d="M3 6h8v12H3zm10 0h8v12h-8z"/>', l3: '<path d="M3 5h11v14H3zm13 0h5v6.5h-5zm0 8.5h5V19h-5z"/>',
-  l4: '<path d="M3 4h8v7H3zm10 0h8v7h-8zM3 13h8v7H3zm10 0h8v7h-8z"/>', star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/>',
+  ball: '<path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 5 3.8 2.8-1.5 4.4H9.7l-1.5-4.4zm0-5v5m3.8 2.8 4.6-1.6M14.3 15.2l2.8 4M9.7 15.2l-2.8 4M8.2 10.8 3.6 9.2"/>',
+  remote: '<path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM10 15h.01M14 15h.01M10 18h.01M14 18h.01"/>',
+  users: '<path d="M9 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+  rec: '<path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path fill="currentColor" d="M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/>',
+  rewind: '<path d="M11 7 4 12l7 5zm9 0-7 5 7 5z"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zm4 4h4"/>',
+  mic: '<path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm-6 8a6 6 0 0 0 12 0M12 17v4"/>',
+  palette: '<path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.6 0-.9.7-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8.1-9-8.1zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>',
+  crown: '<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+  l4: '<path d="M3 4h8v7H3zm10 0h8v7h-8zM3 13h8v7H3zm10 0h8v7h-8z"/>', star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/>',
 };
 const svg = (k, w = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round">${I[k]}</svg>`;
 
@@ -52,6 +60,16 @@ const home = {
     cta1: 'حمّل مجاناً', cta2: 'اكتشف المميزات', trust: ['مجاني', 'بدون إعلانات', 'بيانات اشتراكك على جهازك فقط'],
     featH: 'كل ما تحتاجه <span class="grad-text">في مشغّل واحد</span>', featP: 'مصمم من الصفر للتلفزيون والريموت والجوال، مع اهتمام بكل تفصيلة.',
     chips: ['4 قنوات معاً', 'وضع الأطفال', 'مباشر'],
+    premTag: 'Premium',
+    prem: {
+      h: 'مجاني للأبد، و<span class="grad-text">Premium</span> لمن يريد المزيد', p: 'كل ما تحتاجه للمشاهدة مجاني وبدون إعلانات. و Premium يفتح الميزات المتقدمة على أندرويد، مع تجربة مجانية 7 أيام.',
+      plans: [
+        ['مجاني', 'مجاناً', 'للأبد، بدون إعلانات', ['القنوات والأفلام والمسلسلات', 'دليل البرامج وتذكير البرامج', 'البحث والبحث بالصوت', 'المفضلة ومتابعة المشاهدة', 'وضع الأطفال والرقابة الأبوية', 'Chromecast وصورة داخل صورة']],
+        ['Premium سنوي', '$7.99', 'في السنة، بعد تجربة مجانية 7 أيام', ['مباريات اليوم وقنواتها', 'المشاهدة المتعددة حتى 4 قنوات', 'جوالك ريموت للتلفزيون', 'الملفات الشخصية للعائلة', 'التنزيل والتسجيل وإيقاف البث المباشر', 'التبديل التلقائي عند التقطيع', 'الألوان وترتيب الأقسام والنسخ الاحتياطي'], 'الأكثر اختياراً'],
+        ['Premium مدى الحياة', '$19.99', 'دفعة واحدة، بدون تجديد', ['كل ميزات Premium للأبد', 'كل التحديثات القادمة', 'بدون اشتراك سنوي']],
+      ],
+      note: 'الشراء عبر Google Play على أندرويد، وقد يظهر السعر بعملتك المحلية. يمكنك إلغاء التجديد في أي وقت من Google Play. على تلفزيونات سامسونج كل الميزات مجانية حالياً.',
+    },
     spot: {
       kicker: 'حصرياً بهذا المستوى', h: 'ميزتان <span class="grad-text">لن تجدهما</span> في أغلب التطبيقات', p: 'للمشجع الذي لا يفوّت مباراة، وللعائلة التي تريد شاشة آمنة لأطفالها.',
       mv: { tag: 'مشاهدة متعددة', h: 'تابع <span class="grad-text">4 قنوات</span> على شاشة واحدة', p: 'مباراتان في الوقت نفسه؟ أو الأخبار بجانب الفيلم؟ قسّم الشاشة إلى 2 أو 3 أو 4، واختر بنفسك أي شاشة تسمع صوتها.',
@@ -65,15 +83,21 @@ const home = {
       ch: ['Sport One', 'News 24', 'Cinema Gold', 'Kids Fun'], news: 'عاجل', ticker: 'نشرة الأخبار · افتتاح المعرض الدولي للكتاب · طقس معتدل في نهاية الأسبوع · ',
     },
     features: [
-      ['live', 'قنوات مباشرة بسرعة البرق', 'تشغيل فوري بمشغّل التلفزيون الأصلي، وتنقّل بين القنوات بالأرقام وأزرار القنوات.'],
-      ['link', 'Xtream Codes و M3U', 'أضف اشتراكك ببيانات الدخول أو بالرابط، وتنقّل بين أكثر من حساب بسهولة.'],
-      ['list', 'دليل البرامج EPG', 'جدول برامج كامل لكل القنوات، وإعادة مشاهدة البرامج للقنوات التي تدعم الأرشيف.'],
-      ['clock', 'متابعة المشاهدة', 'أكمل الفيلم من حيث توقفت، وتنتقل المسلسلات إلى الحلقة التالية تلقائياً.'],
-      ['globe', 'عربي وإنجليزي بالكامل', 'واجهة من اليمين إلى اليسار بخط عربي واضح، وتتبع لغة جهازك تلقائياً.'],
+      ['live', 'قنوات مباشرة بسرعة البرق', 'تشغيل فوري بمشغّل التلفزيون الأصلي، وتنقّل سريع بالأرقام، والرجوع للقناة السابقة بضغطة.'],
+      ['link', 'Xtream Codes و M3U', 'أضف اشتراكك ببيانات الدخول أو بالرابط، أو امسح رمز QR بجوالك بدل الكتابة بالريموت.'],
+      ['list', 'دليل البرامج وتذكير البرامج', 'جدول برامج كامل لكل القنوات، وتنبيه قبل بدء برنامجك المفضّل حتى لو كان التطبيق مغلقاً.'],
+      ['ball', 'مباريات اليوم', 'جدول مباريات اليوم مع القنوات التي تنقلها من اشتراكك، وتشغيل المباراة بضغطة واحدة.', 1],
+      ['remote', 'جوالك ريموت للتلفزيون', 'تصفّح وابحث على الجوال وشغّل على التلفزيون، واكتب البحث بلوحة مفاتيح الجوال.', 1],
+      ['users', 'ملفات شخصية للعائلة', 'لكل فرد مفضلته ومتابعة مشاهدته، وملف للأطفال محمي برقم سري.', 1],
+      ['rec', 'التنزيل والتسجيل', 'نزّل الأفلام والحلقات للمشاهدة بدون إنترنت، وسجّل البرامج من أرشيف القنوات.', 1],
+      ['rewind', 'إيقاف البث المباشر وإرجاعه', 'أوقف القناة وأكمل من حيث توقفت، أو ارجع لدقائق فاتتك، على القنوات التي تدعم الأرشيف.', 1],
+      ['shield', 'تبديل تلقائي عند التقطيع', 'إذا تعثّر البث ينتقل سهرة تلقائياً إلى نسخة أخرى من القناة نفسها، مع مؤشر لحالة البث.', 1],
+      ['clock', 'متابعة المشاهدة واقتراحات لك', 'أكمل من حيث توقفت، وتنتقل المسلسلات للحلقة التالية، وصفوف "لأنك شاهدت".'],
+      ['mic', 'بحث بالصوت', 'قل اسم الفيلم أو القناة بالعربية أو الإنجليزية، وتظهر النتائج فوراً.'],
+      ['star', 'تفاصيل غنية للأفلام', 'القصة والتقييم والممثلون والإعلان الرسمي للأفلام والمسلسلات، حتى لو تركها مزوّدك فارغة.'],
       ['cast', 'Chromecast وصورة داخل صورة', 'أرسل الفيديو من جوالك إلى التلفزيون، أو تابع المشاهدة في نافذة صغيرة أثناء استخدام تطبيقات أخرى.'],
-      ['search', 'بحث فوري ذكي', 'ابحث بين آلاف القنوات والأفلام والمسلسلات بالعربية والإنجليزية في لحظة.'],
-      ['sound', 'الصوت والترجمة', 'اختيار مسار الصوت والترجمة، وحجم الترجمة وخلفيتها، ومؤقت للنوم.'],
-      ['shield', 'خصوصية أولاً', 'بدون حسابات. اشتراكك وسجل مشاهدتك محفوظان على جهازك فقط.'],
+      ['sound', 'الصوت والترجمة', 'اختيار مسار الصوت والترجمة، مع تحكّم بحجم الترجمة ولونها وموضعها وتوقيتها.'],
+      ['palette', 'ألوان التطبيق وترتيب الأقسام', 'اختر لون التطبيق، ورتّب الأقسام وثبّت المفضلة في الأعلى، واحفظ نسخة احتياطية بكود سري.', 1],
     ],
     platH: 'شاشة الصالة والجوال <span class="grad-text">وكل ما بينهما</span>', platP: 'التجربة الاحترافية نفسها على كل أجهزتك.',
     plats: [['tv', 'Samsung Smart TV', 'Tizen', 'قريباً في المتجر', 'samsung-tv-iptv'], ['atv', 'Android TV', 'Google TV · Fire TV', 'قريباً', 'android-tv-iptv'], ['phone', 'Android', 'جوال وتابلت', 'قريباً على Google Play', 'android-tv-iptv'], ['apple', 'iPhone · iPad', 'iOS', 'قريباً', '']],
@@ -86,9 +110,11 @@ const home = {
       ['ما هو تطبيق سهرة؟', 'سهرة (Sahra) مشغّل IPTV يشغّل اشتراكك من مزوّد الخدمة على تلفزيون سامسونج وأندرويد تي في والجوال. التطبيق مشغّل فقط ولا يقدّم أي قنوات أو محتوى.'],
       ['هل يعمل سهرة على تلفزيون سامسونج؟', 'نعم، سهرة مصمم خصيصاً لتلفزيونات سامسونج الذكية بنظام Tizen، مع تشغيل سريع بمشغّل التلفزيون الأصلي ودعم كامل للريموت.'],
       ['كيف أضيف اشتراك Xtream Codes أو رابط M3U؟', 'افتح التطبيق واختر Xtream Codes ثم اكتب رابط السيرفر واسم المستخدم وكلمة المرور، أو اختر M3U والصق الرابط. تُحفظ البيانات على جهازك فقط.'],
-      ['هل تطبيق سهرة مجاني؟', 'نعم، التطبيق مجاني وبدون إعلانات. تحتاج فقط إلى اشتراك IPTV من مزوّد خدمة لمشاهدة المحتوى.'],
+      ['هل تطبيق سهرة مجاني؟', 'نعم، التطبيق مجاني وبدون إعلانات، وكل ما تحتاجه للمشاهدة مجاني للأبد. تحتاج فقط إلى اشتراك IPTV من مزوّد خدمة لمشاهدة المحتوى.'],
+      ['ما هو سهرة Premium وكم سعره؟', 'Premium اختياري ويفتح الميزات المتقدمة على أندرويد: مباريات اليوم، والمشاهدة المتعددة، والجوال كريموت، والملفات الشخصية، والتنزيل والتسجيل، وإيقاف البث المباشر. السعر 7.99$ سنوياً بعد تجربة مجانية 7 أيام، أو 19.99$ مرة واحدة مدى الحياة، عبر Google Play وبعملتك المحلية.'],
       ['هل سهرة بديل لتطبيق IPTV Smarters؟', 'سهرة يدعم أنواع الاشتراكات نفسها (Xtream Codes و M3U) مع واجهة عربية حديثة، ومشاهدة متعددة، ووضع أطفال، ومتابعة مشاهدة ذكية.'],
-      ['هل يدعم دليل البرامج EPG والمشاهدة المتعددة؟', 'نعم، يتضمن دليل برامج كاملاً، ومشاهدة متعددة حتى 4 قنوات على الشاشة نفسها، وإعادة المشاهدة للقنوات التي تدعم الأرشيف.'],
+      ['هل يدعم دليل البرامج EPG والمشاهدة المتعددة؟', 'نعم، يتضمن دليل برامج كاملاً مع تذكير قبل بدء البرامج، ومشاهدة متعددة حتى 4 قنوات على الشاشة نفسها، وإعادة المشاهدة للقنوات التي تدعم الأرشيف.'],
+      ['هل يعرض سهرة مباريات اليوم؟', 'نعم، صفحة المباريات تعرض مباريات اليوم من الدوريات العربية والعالمية، وتقترح القنوات التي تنقلها من اشتراكك لتشغيلها بضغطة واحدة. دقة الربط تعتمد على دليل البرامج لدى مزوّدك.'],
       ['هل يجمع سهرة بياناتي؟', 'بيانات اشتراكك وسجل مشاهدتك تبقى على جهازك فقط، والتطبيق يتصل مباشرة بمزوّد الخدمة. نجمع إحصاءات استخدام مجهولة لتحسين التطبيق، ويمكنك إيقافها من الإعدادات.'],
     ],
   },
@@ -102,6 +128,16 @@ const home = {
     cta1: 'Download free', cta2: 'See features', trust: ['Free', 'No ads', 'Your subscription stays on your device'],
     featH: 'Everything you need <span class="grad-text">in one player</span>', featP: 'Built from scratch for the TV, the remote and the phone, with care in every detail.',
     chips: ['4 channels at once', 'Kids mode', 'Live'],
+    premTag: 'Premium',
+    prem: {
+      h: 'Free forever, <span class="grad-text">Premium</span> if you want more', p: 'Everything you need to watch is free with no ads. Premium unlocks the advanced features on Android, with a 7-day free trial.',
+      plans: [
+        ['Free', '$0', 'Forever, no ads', ['Live TV, movies and series', 'TV guide and reminders', 'Search and voice search', 'Favourites and continue watching', 'Kids mode and parental controls', 'Chromecast and picture-in-picture']],
+        ['Premium yearly', '$7.99', 'per year, after a 7-day free trial', ['Today’s matches and their channels', 'Multi-view: up to 4 channels', 'Your phone as a TV remote', 'Family profiles', 'Downloads, recording and pause live TV', 'Automatic switch when buffering', 'Colours, category order and backup'], 'Most popular'],
+        ['Premium lifetime', '$19.99', 'One payment, no renewal', ['Every Premium feature, forever', 'Future Premium features too', 'No yearly subscription']],
+      ],
+      note: 'Purchased through Google Play on Android; the price may show in your local currency. Cancel renewal any time in Google Play. On Samsung TVs every feature is free for now.',
+    },
     spot: {
       kicker: 'Rare in IPTV players', h: 'Two features <span class="grad-text">most apps don’t have</span>', p: 'For the fan who never misses a match, and the family that wants a safe screen for the kids.',
       mv: { tag: 'Multi-view', h: 'Watch <span class="grad-text">4 channels</span> on one screen', p: 'Two matches at the same time? The news next to a movie? Split the screen into 2, 3 or 4 and pick which one you hear.',
@@ -115,15 +151,21 @@ const home = {
       ch: ['Sport One', 'News 24', 'Cinema Gold', 'Kids Fun'], news: 'BREAKING', ticker: 'World News · International book fair opens today · Mild weather expected this weekend · ',
     },
     features: [
-      ['live', 'Lightning-fast live TV', 'Instant playback with the TV’s native player; switch channels with number keys and CH buttons.'],
-      ['link', 'Xtream Codes & M3U', 'Add your subscription with login details or a link, and switch between several accounts.'],
-      ['list', 'EPG TV guide', 'A full schedule for every channel, with catch-up on channels that support it.'],
-      ['clock', 'Continue watching', 'Pick up movies where you left off; series move to the next episode automatically.'],
-      ['globe', 'Full English & Arabic', 'A complete right-to-left Arabic interface too, following your device language automatically.'],
+      ['live', 'Lightning-fast live TV', 'Instant playback with the TV’s native player, quick number zapping and a one-press jump back to the previous channel.'],
+      ['link', 'Xtream Codes & M3U', 'Add your subscription with login details or a link, or scan a QR code with your phone instead of typing with the remote.'],
+      ['list', 'TV guide & reminders', 'A full schedule for every channel, and a heads-up before your show starts, even when the app is closed.'],
+      ['ball', 'Today’s matches', 'Today’s fixtures with the channels in your subscription that carry them. One press to start the match.', 1],
+      ['remote', 'Your phone as a TV remote', 'Browse and search on your phone and play on the TV, typing with the phone keyboard.', 1],
+      ['users', 'Family profiles', 'Everyone gets their own favourites and continue watching, plus a PIN-protected kids profile.', 1],
+      ['rec', 'Downloads & recording', 'Download movies and episodes to watch offline, and record shows from the channel archive.', 1],
+      ['rewind', 'Pause & rewind live TV', 'Pause a channel and carry on where you stopped, or go back a few minutes, on channels with catch-up.', 1],
+      ['shield', 'Automatic switch when buffering', 'If a stream stalls, Sahra moves to another source of the same channel by itself, with a stream health indicator.', 1],
+      ['clock', 'Continue watching & picks for you', 'Pick up where you left off, series move to the next episode, and “Because you watched” rows.'],
+      ['mic', 'Voice search', 'Say the name of a movie or channel in Arabic or English and the results appear instantly.'],
+      ['star', 'Rich movie details', 'Plot, rating, cast and the official trailer for movies and series, even when your provider leaves them empty.'],
       ['cast', 'Chromecast & picture-in-picture', 'Cast from your phone to the TV, or keep watching in a small window.'],
-      ['search', 'Instant smart search', 'Search thousands of channels, movies and series in Arabic and English.'],
-      ['sound', 'Audio & subtitles', 'Choose audio and subtitle tracks, subtitle size and background, and a sleep timer.'],
-      ['shield', 'Privacy first', 'No accounts. Your subscription and history stay on your device.'],
+      ['sound', 'Audio & subtitles', 'Choose audio and subtitle tracks, with control over subtitle size, colour, position and timing.'],
+      ['palette', 'App colours & category order', 'Pick the app colour, reorder categories and pin favourites to the top, and back up with a secret code.', 1],
     ],
     platH: 'The living-room TV, the phone, <span class="grad-text">and everything between</span>', platP: 'The same premium experience on all your devices.',
     plats: [['tv', 'Samsung Smart TV', 'Tizen', 'Coming soon', 'samsung-tv-iptv'], ['atv', 'Android TV', 'Google TV · Fire TV', 'Coming soon', 'android-tv-iptv'], ['phone', 'Android', 'Phone & tablet', 'Soon on Google Play', 'android-tv-iptv'], ['apple', 'iPhone · iPad', 'iOS', 'Coming soon', '']],
@@ -136,9 +178,11 @@ const home = {
       ['What is Sahra?', 'Sahra is an IPTV player that plays your provider subscription on Samsung TV, Android TV and phones. It is a player only and provides no channels or content.'],
       ['Does Sahra work on Samsung TV?', 'Yes. Sahra is built for Samsung Smart TVs running Tizen, with fast native playback and full remote support.'],
       ['How do I add Xtream Codes or an M3U link?', 'Open the app, choose Xtream Codes and enter the server URL, username and password, or choose M3U and paste the link. Details stay on your device.'],
-      ['Is Sahra free?', 'Yes, free and ad-free. You only need an IPTV subscription from a provider.'],
+      ['Is Sahra free?', 'Yes, free and ad-free, and everything you need to watch stays free forever. You only need an IPTV subscription from a provider.'],
+      ['What is Sahra Premium and how much is it?', 'Premium is optional and unlocks the advanced features on Android: today’s matches, multi-view, phone as a remote, family profiles, downloads and recording, and pausing live TV. It costs $7.99 a year after a 7-day free trial, or $19.99 once for life, through Google Play in your local currency.'],
       ['Is Sahra an IPTV Smarters alternative?', 'Sahra supports the same subscription types (Xtream Codes and M3U) with a modern design, multi-view, kids mode and smart continue watching.'],
-      ['Does it have an EPG and multi-view?', 'Yes: a full TV guide, multi-view with up to 4 channels on one screen, and catch-up on supported channels.'],
+      ['Does it have an EPG and multi-view?', 'Yes: a full TV guide with reminders before shows start, multi-view with up to 4 channels on one screen, and catch-up on supported channels.'],
+      ['Does Sahra show today’s matches?', 'Yes. The matches page lists today’s fixtures from Arab and international leagues and suggests the channels in your subscription that carry them, so you can start a match in one press. How well it matches depends on your provider’s TV guide.'],
       ['Does Sahra collect my data?', 'Your subscription details and watch history stay on your device and the app talks directly to your provider. We collect anonymous usage statistics to improve the app; you can turn them off in Settings.'],
     ],
   },
@@ -317,7 +361,7 @@ function spotlight(lang) {
 /* ---------- home ---------- */
 function renderHome(lang) {
   const h = home[lang], t = ui[lang];
-  const app = { '@type': 'SoftwareApplication', name: 'Sahra — IPTV Player', alternateName: ['سهرة', 'Sahra TV', 'Sahra IPTV'], applicationCategory: 'MultimediaApplication', applicationSubCategory: 'IPTV Player', operatingSystem: 'Samsung Tizen, Android, Android TV, Fire OS', inLanguage: ['ar', 'en'], offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: h.description, featureList: ['Xtream Codes', 'M3U playlists', 'EPG TV guide', 'Multi-view', 'Continue watching', 'Kids mode with PIN', 'Chromecast', 'Picture-in-picture', 'Arabic and English interface'], image: `${SITE}/assets/tv-home.webp`, screenshot: [`${SITE}/assets/tv-home.webp`, `${SITE}/assets/phone-home.webp`], url: url(lang), publisher: { '@id': `${SITE}/#org` } };
+  const app = { '@type': 'SoftwareApplication', name: 'Sahra — IPTV Player', alternateName: ['سهرة', 'Sahra TV', 'Sahra IPTV'], applicationCategory: 'MultimediaApplication', applicationSubCategory: 'IPTV Player', operatingSystem: 'Samsung Tizen, Android, Android TV, Fire OS', inLanguage: ['ar', 'en'], offers: [{ '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Premium yearly (7-day free trial)', price: '7.99', priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Premium lifetime', price: '19.99', priceCurrency: 'USD' }], description: h.description, featureList: ['Xtream Codes', 'M3U playlists', 'QR code sign-in', 'EPG TV guide with reminders', 'Today\'s football matches linked to your channels', 'Multi-view', 'Phone as a TV remote', 'Family profiles', 'Offline downloads and recording', 'Pause and rewind live TV', 'Automatic stream fallback', 'Continue watching and recommendations', 'Voice search', 'Movie details and trailers (TMDB)', 'Kids mode with PIN', 'Chromecast', 'Picture-in-picture', 'App colours and category order', 'Encrypted backup by code', 'Arabic and English interface'], image: `${SITE}/assets/tv-home.webp`, screenshot: [`${SITE}/assets/tv-home.webp`, `${SITE}/assets/phone-home.webp`], url: url(lang), publisher: { '@id': `${SITE}/#org` } };
   const ld = [org, { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Sahra · سهرة', inLanguage: ['ar', 'en'], publisher: { '@id': `${SITE}/#org` } }, app, faqLd(h.faq)];
   const html = head(lang, { title: h.title, description: h.description, slug: '', ogTitle: h.ogTitle, ld }).replace('<link rel="stylesheet"', `<link rel="preload" as="image" href="/assets/shots/${lang}-tv-home.webp">\n<link rel="stylesheet"`)
     + header(lang, '') + `
@@ -335,8 +379,16 @@ ${heroStage(lang)}</div></section>
   ${spotlight(lang)}
   <div class="sec-head rv sec-gap"><h2>${h.featH}</h2><p>${h.featP}</p></div>
   <div class="grid3">
-${h.features.map(([ic, ti, p], i) => `    <article class="card rv${i % 3 ? ' d' + (i % 3) : ''}"><div class="ic">${svg(ic)}</div><h3>${ti}</h3><p>${p}</p></article>`).join('\n')}
+${h.features.map(([ic, ti, p, pr], i) => `    <article class="card rv${i % 3 ? ' d' + (i % 3) : ''}"><div class="ic-row"><div class="ic">${svg(ic)}</div>${pr ? `<span class="pbadge">${svg('crown', 2)}${h.premTag}</span>` : ''}</div><h3>${ti}</h3><p>${p}</p></article>`).join('\n')}
   </div>
+</div></section>
+
+<section id="premium"><div class="wrap">
+  <div class="sec-head rv"><h2>${h.prem.h}</h2><p>${h.prem.p}</p></div>
+  <div class="plans">
+${h.prem.plans.map(([n, pr, sub, ul, flag], i) => `    <article class="card plan rv${i ? ' d' + i : ''}${flag ? ' best' : ''}">${flag ? `<span class="flag">${flag}</span>` : ''}<h3>${i ? svg('crown', 2) : ''}${n}</h3><div class="price">${pr}</div><div class="sub">${sub}</div><ul class="ticks">${ul.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('\n')}
+  </div>
+  <p class="plans-note rv">${h.prem.note}</p>
 </div></section>
 
 <section id="platforms"><div class="wrap">

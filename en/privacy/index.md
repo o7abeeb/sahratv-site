@@ -7,7 +7,7 @@ lang: en
 
 # Privacy policy
 
-Last updated: 2026-12-01
+Last updated: 2026-12-22
 
 This policy explains how the Sahra app and the sahratv.app website handle your information. In short: your subscription details and what you watch stay on your device, and we collect anonymous usage statistics to improve the app and site.
 
@@ -21,7 +21,7 @@ Watch history, favourites, settings and the parental-control PIN are stored loca
 
 ## 3. Connection to your provider
 
-The app connects directly to your provider’s server for channels, movies, artwork and the TV guide. This traffic never passes through any server of ours.
+The app connects directly to your provider’s server for channels, movies, artwork and the TV guide. This traffic never passes through any server of ours. The few exceptions are explained in section 7.
 
 ## 4. Usage statistics in the app
 
@@ -37,14 +37,32 @@ sahratv.app uses Google Tag Manager and Google Analytics to measure visits. Anal
 
 When you cast, the video URL is sent directly to the cast device on your local network through Google Cast. Picture-in-picture runs on your device only.
 
-## 7. Children
+## 7. Features that pass through sahratv.app
+
+A few features need a relay between your devices. Everything is encrypted on your device first, so we cannot read it:
+
+- QR sign-in on TV: your subscription details are encrypted on your phone with a key only your TV has, and leave the relay within minutes.
+- Phone as a remote: commands and searches are encrypted between your phone and your TV only.
+- Backup and transfer: your lists and accounts are encrypted with a 16-digit code only you know, and are deleted automatically after 30 days.
+- Movie details: only the title and year of a movie or series are sent to our server to fetch the plot and trailer from TMDB, with nothing about you or your subscription.
+- Today’s matches: the app fetches the public fixture list from our server and matches it to your channels on your device.
+
+## 8. Purchases (Premium)
+
+Sahra Premium is bought through Google Play. We never receive your payment details; Google Play only tells the app that your account owns Premium. Renewals, cancellations and refunds are managed in Google Play.
+
+## 9. Downloads and reminders
+
+Movies you download and shows you record are stored on your device, and programme and match reminders are scheduled on your device only.
+
+## 10. Children
 
 The app is not directed at children and we do not knowingly collect data from them. Kids mode and parental controls restrict what is shown.
 
-## 8. Sharing and deletion
+## 11. Sharing and deletion
 
 We never sell data. Statistics are processed by Google as our service provider. To request deletion of analytics data see [Delete data](https://sahratv.app/en/delete-data/).
 
-## 9. Changes and contact
+## 12. Changes and contact
 
 We may update this policy; the date above shows the latest version. Questions: [support@sahratv.app](mailto:support@sahratv.app)

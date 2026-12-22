@@ -7,7 +7,7 @@ lang: en
 
 # Terms of use
 
-Last updated: 2026-12-01
+Last updated: 2026-12-22
 
 By using Sahra you agree to the following terms.
 
@@ -27,6 +27,10 @@ Do not use the app to watch or distribute content that infringes intellectual pr
 
 The app is provided “as is” without warranties. We are not responsible for the availability or quality of any provider’s service.
 
-## 5. Contact
+## 5. Sahra Premium
+
+Premium is optional and bought through Google Play: a yearly subscription that renews automatically after the free trial unless you cancel before it ends, or a one-time lifetime purchase. Google Play’s policies apply to cancellations and refunds. Premium unlocks app features only and includes no channels or content.
+
+## 6. Contact
 
 [support@sahratv.app](mailto:support@sahratv.app)

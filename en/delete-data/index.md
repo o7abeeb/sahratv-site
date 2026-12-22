@@ -7,7 +7,7 @@ lang: en
 
 # Delete your data
 
-Last updated: 2026-12-01
+Last updated: 2026-12-22
 
 Sahra needs no account and keeps your data on your device. Here is how to remove everything:
 
@@ -20,6 +20,10 @@ Sahra needs no account and keeps your data on your device. Here is how to remove
 ## Delete everything
 
 Uninstall the app or clear its data in your system settings to remove all local data.
+
+## Backups
+
+An encrypted backup is deleted automatically after 30 days, and we cannot read it because it is encrypted with your code. To delete it sooner, email us the code.
 
 ## Analytics data
 

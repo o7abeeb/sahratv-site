@@ -53,39 +53,122 @@ Built from scratch for the TV, the remote and the phone, with care in every deta
 
 ### Lightning-fast live TV
 
-Instant playback with the TV’s native player; switch channels with number keys and CH buttons.
+Instant playback with the TV’s native player, quick number zapping and a one-press jump back to the previous channel.
 
 ### Xtream Codes & M3U
 
-Add your subscription with login details or a link, and switch between several accounts.
+Add your subscription with login details or a link, or scan a QR code with your phone instead of typing with the remote.
 
-### EPG TV guide
+### TV guide & reminders
 
-A full schedule for every channel, with catch-up on channels that support it.
+A full schedule for every channel, and a heads-up before your show starts, even when the app is closed.
 
-### Continue watching
+Premium
 
-Pick up movies where you left off; series move to the next episode automatically.
+### Today’s matches
 
-### Full English & Arabic
+Today’s fixtures with the channels in your subscription that carry them. One press to start the match.
 
-A complete right-to-left Arabic interface too, following your device language automatically.
+Premium
+
+### Your phone as a TV remote
+
+Browse and search on your phone and play on the TV, typing with the phone keyboard.
+
+Premium
+
+### Family profiles
+
+Everyone gets their own favourites and continue watching, plus a PIN-protected kids profile.
+
+Premium
+
+### Downloads & recording
+
+Download movies and episodes to watch offline, and record shows from the channel archive.
+
+Premium
+
+### Pause & rewind live TV
+
+Pause a channel and carry on where you stopped, or go back a few minutes, on channels with catch-up.
+
+Premium
+
+### Automatic switch when buffering
+
+If a stream stalls, Sahra moves to another source of the same channel by itself, with a stream health indicator.
+
+### Continue watching & picks for you
+
+Pick up where you left off, series move to the next episode, and “Because you watched” rows.
+
+### Voice search
+
+Say the name of a movie or channel in Arabic or English and the results appear instantly.
+
+### Rich movie details
+
+Plot, rating, cast and the official trailer for movies and series, even when your provider leaves them empty.
 
 ### Chromecast & picture-in-picture
 
 Cast from your phone to the TV, or keep watching in a small window.
 
-### Instant smart search
-
-Search thousands of channels, movies and series in Arabic and English.
-
 ### Audio & subtitles
 
-Choose audio and subtitle tracks, subtitle size and background, and a sleep timer.
+Choose audio and subtitle tracks, with control over subtitle size, colour, position and timing.
 
-### Privacy first
+Premium
 
-No accounts. Your subscription and history stay on your device.
+### App colours & category order
+
+Pick the app colour, reorder categories and pin favourites to the top, and back up with a secret code.
+
+## Free forever, Premium if you want more
+
+Everything you need to watch is free with no ads. Premium unlocks the advanced features on Android, with a 7-day free trial.
+
+### Free
+
+$0
+
+Forever, no ads
+
+- Live TV, movies and series
+- TV guide and reminders
+- Search and voice search
+- Favourites and continue watching
+- Kids mode and parental controls
+- Chromecast and picture-in-picture
+
+Most popular
+
+### Premium yearly
+
+$7.99
+
+per year, after a 7-day free trial
+
+- Today’s matches and their channels
+- Multi-view: up to 4 channels
+- Your phone as a TV remote
+- Family profiles
+- Downloads, recording and pause live TV
+- Automatic switch when buffering
+- Colours, category order and backup
+
+### Premium lifetime
+
+$19.99
+
+One payment, no renewal
+
+- Every Premium feature, forever
+- Future Premium features too
+- No yearly subscription
+
+Purchased through Google Play on Android; the price may show in your local currency. Cancel renewal any time in Google Play. On Samsung TVs every feature is free for now.
 
 ## The living-room TV, the phone, and everything between
 
@@ -149,7 +232,11 @@ Open the app, choose Xtream Codes and enter the server URL, username and passwor
 
 **Is Sahra free?**
 
-Yes, free and ad-free. You only need an IPTV subscription from a provider.
+Yes, free and ad-free, and everything you need to watch stays free forever. You only need an IPTV subscription from a provider.
+
+**What is Sahra Premium and how much is it?**
+
+Premium is optional and unlocks the advanced features on Android: today’s matches, multi-view, phone as a remote, family profiles, downloads and recording, and pausing live TV. It costs $7.99 a year after a 7-day free trial, or $19.99 once for life, through Google Play in your local currency.
 
 **Is Sahra an IPTV Smarters alternative?**
 
@@ -157,7 +244,11 @@ Sahra supports the same subscription types (Xtream Codes and M3U) with a modern 
 
 **Does it have an EPG and multi-view?**
 
-Yes: a full TV guide, multi-view with up to 4 channels on one screen, and catch-up on supported channels.
+Yes: a full TV guide with reminders before shows start, multi-view with up to 4 channels on one screen, and catch-up on supported channels.
+
+**Does Sahra show today’s matches?**
+
+Yes. The matches page lists today’s fixtures from Arab and international leagues and suggests the channels in your subscription that carry them, so you can start a match in one press. How well it matches depends on your provider’s TV guide.
 
 **Does Sahra collect my data?**
 

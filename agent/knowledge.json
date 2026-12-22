@@ -5,7 +5,7 @@
     "Sahra TV",
     "Sahra IPTV"
   ],
-  "updated": "2026-12-01",
+  "updated": "2026-12-22",
   "website": {
     "ar": "https://sahratv.app/",
     "en": "https://sahratv.app/en/"
@@ -14,7 +14,18 @@
     "en": "Sahra is a free, ad-free IPTV player app for Samsung Smart TVs (Tizen), Android TV, Google TV, Fire TV and Android phones and tablets. It plays the user's own IPTV subscription (Xtream Codes or M3U/M3U8 playlist). It is a player only and provides no channels or content. Full Arabic and English interface.",
     "ar": "سهرة مشغّل IPTV مجاني وبدون إعلانات لشاشات سامسونج الذكية وأندرويد تي في وجوجل تي في وفاير تي في والجوالات والأجهزة اللوحية بنظام أندرويد. يشغّل اشتراك IPTV الخاص بالمستخدم (Xtream Codes أو قائمة M3U/M3U8). هو مشغّل فقط ولا يقدّم أي قنوات أو محتوى. واجهة عربية وإنجليزية كاملة."
   },
-  "price": "Free, no ads, no account required",
+  "price": "Free, no ads, no account required. Optional Sahra Premium on Android through Google Play: USD 7.99 per year after a 7-day free trial, or USD 19.99 once (lifetime); local prices apply. On Samsung TVs every feature is free for now.",
+  "premiumFeatures": [
+    "Today's football matches linked to the user's channels",
+    "Multi-view (up to 4 channels)",
+    "Phone as a TV remote",
+    "Family profiles",
+    "Offline downloads and recording from the channel archive",
+    "Pause and rewind live TV (timeshift)",
+    "Automatic stream fallback",
+    "Subtitle styling",
+    "App colours, category order and encrypted backup"
+  ],
   "contentDisclaimer": "Sahra provides no channels, streams or subscriptions. Users bring their own IPTV subscription from a provider of their choice.",
   "platforms": [
     "Samsung Tizen TV (2017 and newer)",
@@ -29,18 +40,22 @@
   ],
   "features": [
     "Live TV with native player",
+    "Fast zapping: number entry and previous channel",
     "Movies and series (VOD)",
     "EPG TV guide with catch-up",
-    "Multi-view: up to 4 streams at once on TV",
-    "Continue watching and next episode",
-    "Instant search",
+    "Programme and match reminders (Android notifications)",
+    "QR code sign-in on TV",
+    "Multi-view: up to 4 streams at once",
+    "Continue watching, next episode and recommendations",
+    "Instant search and voice search",
+    "Movie and series details and trailers from TMDB",
     "Audio and subtitle tracks",
     "Kids mode with PIN and parental controls",
     "Chromecast (Android)",
     "Picture-in-picture (Android)",
     "Arabic and English interface"
   ],
-  "privacy": "Subscription credentials and watch history stay on the device. The app connects directly to the user's provider. Anonymous usage statistics (Firebase) can be turned off in Settings.",
+  "privacy": "Subscription credentials and watch history stay on the device. The app connects directly to the user's provider. Backups, QR sign-in and the phone remote are end-to-end encrypted on the device before they pass through sahratv.app. Anonymous usage statistics (Firebase) can be turned off in Settings.",
   "install": {
     "samsung-tv": {
       "store": "Samsung TV Apps store",
@@ -144,7 +159,13 @@
     {
       "lang": "ar",
       "question": "هل تطبيق سهرة مجاني؟",
-      "answer": "نعم، التطبيق مجاني وبدون إعلانات. تحتاج فقط إلى اشتراك IPTV من مزوّد خدمة لمشاهدة المحتوى.",
+      "answer": "نعم، التطبيق مجاني وبدون إعلانات، وكل ما تحتاجه للمشاهدة مجاني للأبد. تحتاج فقط إلى اشتراك IPTV من مزوّد خدمة لمشاهدة المحتوى.",
+      "source": "https://sahratv.app/"
+    },
+    {
+      "lang": "ar",
+      "question": "ما هو سهرة Premium وكم سعره؟",
+      "answer": "Premium اختياري ويفتح الميزات المتقدمة على أندرويد: مباريات اليوم، والمشاهدة المتعددة، والجوال كريموت، والملفات الشخصية، والتنزيل والتسجيل، وإيقاف البث المباشر. السعر 7.99$ سنوياً بعد تجربة مجانية 7 أيام، أو 19.99$ مرة واحدة مدى الحياة، عبر Google Play وبعملتك المحلية.",
       "source": "https://sahratv.app/"
     },
     {
@@ -156,7 +177,13 @@
     {
       "lang": "ar",
       "question": "هل يدعم دليل البرامج EPG والمشاهدة المتعددة؟",
-      "answer": "نعم، يتضمن دليل برامج كاملاً، ومشاهدة متعددة حتى 4 قنوات على الشاشة نفسها، وإعادة المشاهدة للقنوات التي تدعم الأرشيف.",
+      "answer": "نعم، يتضمن دليل برامج كاملاً مع تذكير قبل بدء البرامج، ومشاهدة متعددة حتى 4 قنوات على الشاشة نفسها، وإعادة المشاهدة للقنوات التي تدعم الأرشيف.",
+      "source": "https://sahratv.app/"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يعرض سهرة مباريات اليوم؟",
+      "answer": "نعم، صفحة المباريات تعرض مباريات اليوم من الدوريات العربية والعالمية، وتقترح القنوات التي تنقلها من اشتراكك لتشغيلها بضغطة واحدة. دقة الربط تعتمد على دليل البرامج لدى مزوّدك.",
       "source": "https://sahratv.app/"
     },
     {
@@ -198,7 +225,7 @@
     {
       "lang": "ar",
       "question": "هل التطبيق مجاني على Google Play؟",
-      "answer": "نعم، سهرة مجاني وبدون إعلانات. تحتاج فقط إلى اشتراك IPTV من مزوّد خدمة.",
+      "answer": "نعم، سهرة مجاني وبدون إعلانات. تحتاج فقط إلى اشتراك IPTV من مزوّد خدمة. وهناك اشتراك Premium اختياري للميزات المتقدمة مع تجربة مجانية 7 أيام.",
       "source": "https://sahratv.app/android-tv-iptv/"
     },
     {
@@ -408,7 +435,13 @@
     {
       "lang": "en",
       "question": "Is Sahra free?",
-      "answer": "Yes, free and ad-free. You only need an IPTV subscription from a provider.",
+      "answer": "Yes, free and ad-free, and everything you need to watch stays free forever. You only need an IPTV subscription from a provider.",
+      "source": "https://sahratv.app/en/"
+    },
+    {
+      "lang": "en",
+      "question": "What is Sahra Premium and how much is it?",
+      "answer": "Premium is optional and unlocks the advanced features on Android: today’s matches, multi-view, phone as a remote, family profiles, downloads and recording, and pausing live TV. It costs $7.99 a year after a 7-day free trial, or $19.99 once for life, through Google Play in your local currency.",
       "source": "https://sahratv.app/en/"
     },
     {
@@ -420,7 +453,13 @@
     {
       "lang": "en",
       "question": "Does it have an EPG and multi-view?",
-      "answer": "Yes: a full TV guide, multi-view with up to 4 channels on one screen, and catch-up on supported channels.",
+      "answer": "Yes: a full TV guide with reminders before shows start, multi-view with up to 4 channels on one screen, and catch-up on supported channels.",
+      "source": "https://sahratv.app/en/"
+    },
+    {
+      "lang": "en",
+      "question": "Does Sahra show today’s matches?",
+      "answer": "Yes. The matches page lists today’s fixtures from Arab and international leagues and suggests the channels in your subscription that carry them, so you can start a match in one press. How well it matches depends on your provider’s TV guide.",
       "source": "https://sahratv.app/en/"
     },
     {
@@ -462,7 +501,7 @@
     {
       "lang": "en",
       "question": "Is the app free on Google Play?",
-      "answer": "Yes. Sahra is free with no ads. You only need an IPTV subscription from a provider.",
+      "answer": "Yes. Sahra is free with no ads. You only need an IPTV subscription from a provider. An optional Premium plan adds advanced features, with a 7-day free trial.",
       "source": "https://sahratv.app/en/android-tv-iptv/"
     },
     {

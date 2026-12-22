@@ -314,6 +314,23 @@ section { padding: 90px 0; }
 .ic svg { width: 26px; height: 26px; }
 .card h3 { font-size: 20px; margin-bottom: 8px; }
 .card p { color: var(--muted); font-size: 15.5px; }
+.card .ic-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.pbadge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 20px; background: rgba(255,197,49,.14); color: #ffc531; letter-spacing: .02em; }
+.pbadge svg { width: 13px; height: 13px; }
+
+/* premium plans */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+.plan { display: flex; flex-direction: column; }
+.plan h3 { display: flex; align-items: center; gap: 8px; }
+.plan h3 svg { width: 22px; height: 22px; flex: none; color: #ffc531; }
+.plan .price { font-size: 38px; font-weight: 800; line-height: 1.1; margin: 6px 0 2px; }
+.plan .price small { font-size: 15px; font-weight: 600; color: var(--muted); }
+.plan .sub { color: var(--muted); font-size: 14px; min-height: 1.6em; }
+.plan .ticks { margin-top: 18px; }
+.plan.best { border-color: rgba(255,197,49,.55); box-shadow: 0 0 0 1px rgba(255,197,49,.35), 0 24px 60px rgba(0,0,0,.4); position: relative; }
+.plan .flag { position: absolute; top: -13px; inset-inline-start: 24px; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; background: #ffc531; color: #1a1300; }
+.plans-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 22px; }
+@media (max-width: 900px) { .plans { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
 
 /* platforms */
 .platforms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }

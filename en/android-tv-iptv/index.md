@@ -24,6 +24,8 @@ A remote-first interface that appears in your TV’s app row, with fast native A
 ## On phones and tablets
 
 - Streaming-app style design with a bottom tab bar
+- Use your phone as a TV remote, and scan a QR code to sign in on the TV
+- Download movies and episodes to watch offline, with show and match reminders
 - Picture-in-picture while you use other apps
 - Cast to your TV with Chromecast
 - TV guide and kids mode on mobile too
@@ -44,7 +46,7 @@ Yes. Cast a movie or channel from your phone to any Chromecast or Google Cast TV
 
 **Is the app free on Google Play?**
 
-Yes. Sahra is free with no ads. You only need an IPTV subscription from a provider.
+Yes. Sahra is free with no ads. You only need an IPTV subscription from a provider. An optional Premium plan adds advanced features, with a 7-day free trial.
 
 ## Read next
 

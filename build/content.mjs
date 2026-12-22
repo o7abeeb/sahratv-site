@@ -1,12 +1,12 @@
 // All site copy, Arabic (Modern Standard) and English. build.mjs turns it into pages.
 // Keyword plan: each landing page owns one search intent; the home page owns the brand + "IPTV player".
 
-export const UPDATED = '2026-12-01';
+export const UPDATED = '2026-12-22';
 
 export const ui = {
   ar: {
     dir: 'rtl', locale: 'ar_AR', other: 'en', otherLabel: 'English',
-    nav: [['/#features', 'المميزات'], ['/#platforms', 'المنصات'], ['/guides/', 'المدونة'], ['/#faq', 'الأسئلة الشائعة']],
+    nav: [['/#features', 'المميزات'], ['/#premium', 'Premium'], ['/#platforms', 'المنصات'], ['/guides/', 'المدونة'], ['/#faq', 'الأسئلة الشائعة']],
     download: 'حمّل التطبيق', skip: 'تخطَّ إلى المحتوى', home: 'الرئيسية',
     footer: [['/privacy/', 'سياسة الخصوصية'], ['/terms/', 'شروط الاستخدام'], ['/delete-data/', 'حذف البيانات'], ['#consent', 'إعدادات ملفات تعريف الارتباط']],
     footerPages: 'صفحات مفيدة',
@@ -28,7 +28,7 @@ export const ui = {
   },
   en: {
     dir: 'ltr', locale: 'en_US', other: 'ar', otherLabel: 'العربية',
-    nav: [['/en/#features', 'Features'], ['/en/#platforms', 'Platforms'], ['/en/guides/', 'Blog'], ['/en/#faq', 'FAQ']],
+    nav: [['/en/#features', 'Features'], ['/en/#premium', 'Premium'], ['/en/#platforms', 'Platforms'], ['/en/guides/', 'Blog'], ['/en/#faq', 'FAQ']],
     download: 'Get the app', skip: 'Skip to content', home: 'Home',
     footer: [['/en/privacy/', 'Privacy policy'], ['/en/terms/', 'Terms of use'], ['/en/delete-data/', 'Delete data'], ['#consent', 'Cookie settings']],
     footerPages: 'Useful pages',
@@ -99,13 +99,13 @@ export const pages = [
       lead: 'نسخة واحدة من سهرة تعمل على أندرويد تي في وجوجل تي في وأجهزة Fire TV والجوالات والتابلت، بتجربة متناسقة على كل الشاشات.',
       sections: [
         ['على شاشة التلفزيون', ['واجهة مخصصة للريموت تظهر في قائمة تطبيقات التلفزيون، مع تشغيل سريع بمشغّل أندرويد الأصلي ودعم المشاهدة المتعددة.']],
-        ['على الجوال والتابلت', null, ['تصميم بأسلوب تطبيقات البث الكبرى مع شريط تبويب سفلي', 'صورة داخل صورة لمتابعة المشاهدة أثناء استخدام تطبيقات أخرى', 'إرسال الفيديو إلى التلفزيون عبر Chromecast', 'دليل البرامج ووضع الأطفال على الجوال أيضاً']],
+        ['على الجوال والتابلت', null, ['تصميم بأسلوب تطبيقات البث الكبرى مع شريط تبويب سفلي', 'استخدم جوالك ريموت للتلفزيون، وامسح رمز QR لتسجيل الدخول على الشاشة', 'نزّل الأفلام والحلقات للمشاهدة بدون إنترنت، مع تنبيهات البرامج والمباريات', 'صورة داخل صورة لمتابعة المشاهدة أثناء استخدام تطبيقات أخرى', 'إرسال الفيديو إلى التلفزيون عبر Chromecast', 'دليل البرامج ووضع الأطفال على الجوال أيضاً']],
         ['الأجهزة المدعومة', ['أندرويد 7 فما بعد على الجوالات والتابلت، وأجهزة Android TV و Google TV، و Chromecast with Google TV، و Amazon Fire TV Stick.']],
       ],
       faq: [
         ['هل يعمل سهرة على Fire TV Stick؟', 'نعم، يعمل على أجهزة Amazon Fire TV التي تعمل بنظام Fire OS المبني على أندرويد.'],
         ['هل يدعم سهرة Chromecast؟', 'نعم، يمكنك إرسال الفيلم أو القناة من جوالك إلى أي جهاز Chromecast أو تلفزيون يدعم Google Cast.'],
-        ['هل التطبيق مجاني على Google Play؟', 'نعم، سهرة مجاني وبدون إعلانات. تحتاج فقط إلى اشتراك IPTV من مزوّد خدمة.'],
+        ['هل التطبيق مجاني على Google Play؟', 'نعم، سهرة مجاني وبدون إعلانات. تحتاج فقط إلى اشتراك IPTV من مزوّد خدمة. وهناك اشتراك Premium اختياري للميزات المتقدمة مع تجربة مجانية 7 أيام.'],
       ],
     },
     en: {
@@ -115,13 +115,13 @@ export const pages = [
       lead: 'One Sahra app runs on Android TV, Google TV, Fire TV devices, phones and tablets, with the same polished experience on every screen.',
       sections: [
         ['On the big screen', ['A remote-first interface that appears in your TV’s app row, with fast native Android playback and multi-view.']],
-        ['On phones and tablets', null, ['Streaming-app style design with a bottom tab bar', 'Picture-in-picture while you use other apps', 'Cast to your TV with Chromecast', 'TV guide and kids mode on mobile too']],
+        ['On phones and tablets', null, ['Streaming-app style design with a bottom tab bar', 'Use your phone as a TV remote, and scan a QR code to sign in on the TV', 'Download movies and episodes to watch offline, with show and match reminders', 'Picture-in-picture while you use other apps', 'Cast to your TV with Chromecast', 'TV guide and kids mode on mobile too']],
         ['Supported devices', ['Android 7 and later on phones and tablets, Android TV and Google TV devices, Chromecast with Google TV and Amazon Fire TV Stick.']],
       ],
       faq: [
         ['Does Sahra work on Fire TV Stick?', 'Yes. It runs on Amazon Fire TV devices with Fire OS, which is based on Android.'],
         ['Does Sahra support Chromecast?', 'Yes. Cast a movie or channel from your phone to any Chromecast or Google Cast TV.'],
-        ['Is the app free on Google Play?', 'Yes. Sahra is free with no ads. You only need an IPTV subscription from a provider.'],
+        ['Is the app free on Google Play?', 'Yes. Sahra is free with no ads. You only need an IPTV subscription from a provider. An optional Premium plan adds advanced features, with a 7-day free trial.'],
       ],
     },
     related: ['guides/setup', 'samsung-tv-iptv', 'm3u-player'],
@@ -597,13 +597,16 @@ export const legal = {
       sections: [
         ['1. بيانات الاشتراك', ['عند إضافة اشتراك تدخل بيانات مزوّد الخدمة (رابط السيرفر، اسم المستخدم، كلمة المرور أو رابط M3U). تُحفظ هذه البيانات على جهازك فقط ولا تُرسل إلينا أو إلى أي طرف ثالث.']],
         ['2. سجل المشاهدة والإعدادات', ['سجل المشاهدة والمفضلة والإعدادات والرقم السري للرقابة الأبوية تُحفظ محلياً على جهازك، ويمكنك حذفها في أي وقت من الإعدادات.']],
-        ['3. الاتصال بمزوّد الخدمة', ['يتصل التطبيق مباشرة بسيرفر مزوّد الخدمة لجلب القنوات والأفلام والصور ودليل البرامج، ولا يمرّ هذا الاتصال عبر أي سيرفر تابع لنا.']],
+        ['3. الاتصال بمزوّد الخدمة', ['يتصل التطبيق مباشرة بسيرفر مزوّد الخدمة لجلب القنوات والأفلام والصور ودليل البرامج، ولا يمرّ هذا الاتصال عبر أي سيرفر تابع لنا. الاستثناءات المحدودة مشروحة في البند 7.']],
         ['4. إحصاءات الاستخدام في التطبيق', ['نستخدم Google Analytics for Firebase لمعرفة كيفية استخدام التطبيق ومعالجة المشكلات، مثل الشاشات التي تُفتح والميزات المستخدمة ونوع الجهاز وإصدار النظام والدولة التقريبية ومعرّف تثبيت عشوائي.', 'لا نرسل أبداً بيانات اشتراكك أو روابط البث أو أسماء القنوات والأفلام التي تشاهدها. يمكنك إيقاف الإحصاءات في أي وقت من الإعدادات > الخصوصية.']],
         ['5. الموقع الإلكتروني وملفات تعريف الارتباط', ['يستخدم موقع sahratv.app أداة Google Tag Manager و Google Analytics لقياس الزيارات، ولا تُفعّل ملفات تعريف الارتباط التحليلية إلا بعد موافقتك عبر شريط الموافقة. يمكنك تغيير اختيارك من رابط "إعدادات ملفات تعريف الارتباط" أسفل الصفحة. لا نستخدم ملفات تعريف الارتباط للإعلانات.']],
         ['6. Chromecast وصورة داخل صورة', ['عند استخدام Chromecast يُرسل رابط الفيديو مباشرة إلى جهاز الإرسال على شبكتك المحلية عبر خدمات Google Cast. ميزة صورة داخل صورة تعمل على جهازك فقط.']],
-        ['7. الأطفال', ['التطبيق غير موجّه للأطفال ولا نجمع عن قصد بيانات منهم. يوفّر وضع الأطفال والرقابة الأبوية تقييد المحتوى المعروض.']],
-        ['8. مشاركة البيانات وحذفها', ['لا نبيع أي بيانات. تُعالج الإحصاءات لدى Google بصفتها مزوّد خدمة. لطلب حذف بيانات الإحصاءات راجع صفحة <a href="/delete-data/">حذف البيانات</a>.']],
-        ['9. التغييرات والتواصل', ['قد نحدّث هذه السياسة ويظهر تاريخ آخر تحديث أعلاه. للأسئلة: <a href="mailto:support@sahratv.app">support@sahratv.app</a>']],
+        ['7. ميزات تمرّ عبر sahratv.app', ['بعض الميزات تحتاج وسيطاً بين أجهزتك، وكلها مشفّرة على جهازك قبل الإرسال فلا نستطيع قراءتها:'], ['تسجيل الدخول على التلفزيون برمز QR: تُشفَّر بيانات الاشتراك على جوالك بمفتاح لا يملكه إلا تلفزيونك، وتُحذف من الوسيط خلال دقائق.', 'الجوال كريموت: الأوامر والبحث مشفّرة بين جوالك وتلفزيونك فقط.', 'النسخ الاحتياطي والنقل: تُشفَّر قوائمك وحساباتك بكود من 16 رقماً لا يعرفه غيرك، وتُحذف تلقائياً بعد 30 يوماً.', 'تفاصيل الأفلام: يُرسل اسم الفيلم أو المسلسل وسنته فقط إلى خادمنا ليجلب القصة والإعلان من TMDB، دون أي بيانات عنك أو عن اشتراكك.', 'مباريات اليوم: يجلب التطبيق جدول المباريات العام من خادمنا، ويتم ربطه بقنواتك على جهازك.']],
+        ['8. المشتريات (Premium)', ['تتم مشتريات سهرة Premium عبر Google Play. لا نستلم بيانات الدفع أبداً، ويخبر Google Play التطبيقَ فقط بأن حسابك يملك الاشتراك. إدارة التجديد والإلغاء والاسترداد تتم من Google Play.']],
+        ['9. التنزيلات والتذكيرات', ['الأفلام التي تنزّلها والبرامج التي تسجّلها تُحفظ على جهازك، وتنبيهات البرامج والمباريات تُجدول على جهازك فقط.']],
+        ['10. الأطفال', ['التطبيق غير موجّه للأطفال ولا نجمع عن قصد بيانات منهم. يوفّر وضع الأطفال والرقابة الأبوية تقييد المحتوى المعروض.']],
+        ['11. مشاركة البيانات وحذفها', ['لا نبيع أي بيانات. تُعالج الإحصاءات لدى Google بصفتها مزوّد خدمة. لطلب حذف بيانات الإحصاءات راجع صفحة <a href="/delete-data/">حذف البيانات</a>.']],
+        ['12. التغييرات والتواصل', ['قد نحدّث هذه السياسة ويظهر تاريخ آخر تحديث أعلاه. للأسئلة: <a href="mailto:support@sahratv.app">support@sahratv.app</a>']],
       ],
     },
     en: {
@@ -613,13 +616,16 @@ export const legal = {
       sections: [
         ['1. Subscription details', ['When you add a subscription you enter your provider’s details (server URL, username, password or an M3U link). They are stored on your device only and are never sent to us or any third party.']],
         ['2. Watch history and settings', ['Watch history, favourites, settings and the parental-control PIN are stored locally on your device. You can delete them at any time in Settings.']],
-        ['3. Connection to your provider', ['The app connects directly to your provider’s server for channels, movies, artwork and the TV guide. This traffic never passes through any server of ours.']],
+        ['3. Connection to your provider', ['The app connects directly to your provider’s server for channels, movies, artwork and the TV guide. This traffic never passes through any server of ours. The few exceptions are explained in section 7.']],
         ['4. Usage statistics in the app', ['We use Google Analytics for Firebase to understand how the app is used and to fix problems: screens opened, features used, device type, OS version, approximate country and a random installation ID.', 'We never send your subscription details, stream links or the names of channels and titles you watch. You can turn statistics off at any time in Settings > Privacy.']],
         ['5. Website and cookies', ['sahratv.app uses Google Tag Manager and Google Analytics to measure visits. Analytics cookies are only set after you accept them in the consent bar, and you can change your choice with the “Cookie settings” link in the footer. We do not use cookies for advertising.']],
         ['6. Chromecast and picture-in-picture', ['When you cast, the video URL is sent directly to the cast device on your local network through Google Cast. Picture-in-picture runs on your device only.']],
-        ['7. Children', ['The app is not directed at children and we do not knowingly collect data from them. Kids mode and parental controls restrict what is shown.']],
-        ['8. Sharing and deletion', ['We never sell data. Statistics are processed by Google as our service provider. To request deletion of analytics data see <a href="/en/delete-data/">Delete data</a>.']],
-        ['9. Changes and contact', ['We may update this policy; the date above shows the latest version. Questions: <a href="mailto:support@sahratv.app">support@sahratv.app</a>']],
+        ['7. Features that pass through sahratv.app', ['A few features need a relay between your devices. Everything is encrypted on your device first, so we cannot read it:'], ['QR sign-in on TV: your subscription details are encrypted on your phone with a key only your TV has, and leave the relay within minutes.', 'Phone as a remote: commands and searches are encrypted between your phone and your TV only.', 'Backup and transfer: your lists and accounts are encrypted with a 16-digit code only you know, and are deleted automatically after 30 days.', 'Movie details: only the title and year of a movie or series are sent to our server to fetch the plot and trailer from TMDB, with nothing about you or your subscription.', 'Today’s matches: the app fetches the public fixture list from our server and matches it to your channels on your device.']],
+        ['8. Purchases (Premium)', ['Sahra Premium is bought through Google Play. We never receive your payment details; Google Play only tells the app that your account owns Premium. Renewals, cancellations and refunds are managed in Google Play.']],
+        ['9. Downloads and reminders', ['Movies you download and shows you record are stored on your device, and programme and match reminders are scheduled on your device only.']],
+        ['10. Children', ['The app is not directed at children and we do not knowingly collect data from them. Kids mode and parental controls restrict what is shown.']],
+        ['11. Sharing and deletion', ['We never sell data. Statistics are processed by Google as our service provider. To request deletion of analytics data see <a href="/en/delete-data/">Delete data</a>.']],
+        ['12. Changes and contact', ['We may update this policy; the date above shows the latest version. Questions: <a href="mailto:support@sahratv.app">support@sahratv.app</a>']],
       ],
     },
   },
@@ -632,7 +638,8 @@ export const legal = {
         ['2. مسؤولية المستخدم', ['أنت مسؤول عن الاشتراكات والروابط التي تضيفها، وعن التأكد من أنك تملك حق مشاهدة المحتوى وفق القوانين المعمول بها في بلدك.']],
         ['3. الاستخدام المقبول', ['يُمنع استخدام التطبيق لمشاهدة أو توزيع محتوى ينتهك حقوق الملكية الفكرية.']],
         ['4. إخلاء المسؤولية', ['يُقدَّم التطبيق "كما هو" دون ضمانات. لا نتحمّل مسؤولية توفّر خدمة مزوّد المحتوى أو جودتها.']],
-        ['5. التواصل', ['<a href="mailto:support@sahratv.app">support@sahratv.app</a>']],
+        ['5. سهرة Premium', ['Premium اشتراك اختياري يُشترى عبر Google Play، سنوي يتجدد تلقائياً بعد التجربة المجانية ما لم تلغِه قبل انتهائها، أو شراء لمرة واحدة مدى الحياة. تُطبَّق سياسات Google Play على الإلغاء والاسترداد. Premium يفتح ميزات في التطبيق فقط ولا يتضمن أي قنوات أو محتوى.']],
+        ['6. التواصل', ['<a href="mailto:support@sahratv.app">support@sahratv.app</a>']],
       ],
     },
     en: {
@@ -643,7 +650,8 @@ export const legal = {
         ['2. Your responsibility', ['You are responsible for the subscriptions and links you add, and for making sure you have the right to watch that content under the laws of your country.']],
         ['3. Acceptable use', ['Do not use the app to watch or distribute content that infringes intellectual property rights.']],
         ['4. Disclaimer', ['The app is provided “as is” without warranties. We are not responsible for the availability or quality of any provider’s service.']],
-        ['5. Contact', ['<a href="mailto:support@sahratv.app">support@sahratv.app</a>']],
+        ['5. Sahra Premium', ['Premium is optional and bought through Google Play: a yearly subscription that renews automatically after the free trial unless you cancel before it ends, or a one-time lifetime purchase. Google Play’s policies apply to cancellations and refunds. Premium unlocks app features only and includes no channels or content.']],
+        ['6. Contact', ['<a href="mailto:support@sahratv.app">support@sahratv.app</a>']],
       ],
     },
   },
@@ -654,6 +662,7 @@ export const legal = {
       sections: [
         ['من داخل التطبيق', [], ['الإعدادات > الحسابات: احذف أي اشتراك أضفته', 'الإعدادات > مسح سجل المشاهدة', 'الإعدادات > الخصوصية: أوقف إحصاءات الاستخدام']],
         ['حذف كل البيانات', ['احذف التطبيق من جهازك، أو امسح بياناته من إعدادات النظام، فتُحذف كل البيانات المحلية.']],
+        ['النسخ الاحتياطية', ['النسخة الاحتياطية المشفّرة تُحذف تلقائياً بعد 30 يوماً، ولا نستطيع قراءتها لأنها مشفّرة بكودك. لحذفها قبل ذلك راسلنا بالكود.']],
         ['بيانات الإحصاءات', ['إحصاءات الاستخدام مجهولة ومرتبطة بمعرّف تثبيت عشوائي، وتُحذف تلقائياً بعد 14 شهراً. لطلب حذفها مبكراً راسلنا على <a href="mailto:support@sahratv.app">support@sahratv.app</a> وسنعالج الطلب خلال 30 يوماً.']],
       ],
     },
@@ -663,6 +672,7 @@ export const legal = {
       sections: [
         ['Inside the app', [], ['Settings > Accounts: remove any subscription you added', 'Settings > Clear watch history', 'Settings > Privacy: turn off usage statistics']],
         ['Delete everything', ['Uninstall the app or clear its data in your system settings to remove all local data.']],
+        ['Backups', ['An encrypted backup is deleted automatically after 30 days, and we cannot read it because it is encrypted with your code. To delete it sooner, email us the code.']],
         ['Analytics data', ['Usage statistics are anonymous, tied to a random installation ID and deleted automatically after 14 months. To request earlier deletion email <a href="mailto:support@sahratv.app">support@sahratv.app</a> and we will process it within 30 days.']],
       ],
     },
