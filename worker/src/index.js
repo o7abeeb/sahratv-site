@@ -253,7 +253,7 @@ async function sportsDay(url, env, ctx) {
   const key = 'sports:' + d;
   const ttl = d === today ? 30 * 60e3 : 3 * 3600e3;
   const stored = await env.LINK.get(key, 'json');
-  if (stored && Date.now() - stored.at < ttl) return new Response(JSON.stringify(stored), { headers: h });
+  if (stored && (Date.now() - stored.at < ttl || Date.now() - (stored.errAt || 0) < 2 * 60e3)) return new Response(JSON.stringify(stored), { headers: h });
   let job = sportsInflight.get(d);
   if (!job) {
     job = sportsFetch(d, env, stored).finally(() => sportsInflight.delete(d));
@@ -278,8 +278,9 @@ async function sportsFetch(d, env, stored) {
   }
   const errs = j && j.errors && (Array.isArray(j.errors) ? j.errors.length : Object.keys(j.errors).length) ? j.errors : null;
   if (errs) {
-    // Keep serving the last good copy; remember the error so it can be seen at /api/sports/day.
-    const out = { ...(stored || { fixtures: [] }), at: Date.now(), error: errs };
+    // Keep serving the last good copy (its own age, so it is refreshed as usual); try again in 2 minutes.
+    // The error stays visible at /api/sports/day.
+    const out = { ...(stored || { fixtures: [], at: 0 }), errAt: Date.now(), error: errs };
     await env.LINK.put('sports:' + d, JSON.stringify(out), { expirationTtl: 3 * 86400 });
     return out;
   }
@@ -296,7 +297,8 @@ async function sportsFetch(d, env, stored) {
     });
   }
   fixtures.sort((a, b) => a.t - b.t);
-  const out = { fixtures, at: Date.now() };
+  const out = { fixtures, at: Date.now() }; // no error fields: a good answer clears them
   await env.LINK.put('sports:' + d, JSON.stringify(out), { expirationTtl: 3 * 86400 });
   return out;
 }
+
