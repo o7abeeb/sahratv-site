@@ -231,7 +231,7 @@ async function link(request, p, env) {
 }
 
 /* ---------------- sports: the day's football fixtures for the app's sports hub ----------------
- * Source: API-Football (free plan: 100 calls a day). The key is a Worker secret (wrangler secret put APIFOOTBALL_KEY);
+ * Source: API-Football (free plan: 100 calls a day), through RapidAPI (secret RAPIDAPI_KEY) or directly (APIFOOTBALL_KEY);
  * without it the endpoint answers {fixtures: [], off: true} and the app relies on its provider's TV guide alone.
  * One upstream call returns every match of a UTC day; the compact result is kept in KV (shared by every data centre):
  * the current day for 30 minutes, other days for 3 hours, and never more than DAILY_CAP upstream calls a day. */
@@ -249,7 +249,7 @@ async function sportsDay(url, env, ctx) {
   const today = new Date().toISOString().slice(0, 10);
   const diff = (Date.parse(d) - Date.parse(today)) / 864e5;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !(diff >= -1 && diff <= 2)) return new Response('{"error":"bad date"}', { status: 400, headers: h });
-  if (!env.APIFOOTBALL_KEY || !env.LINK) return new Response('{"fixtures":[],"off":true}', { headers: h });
+  if (!(env.RAPIDAPI_KEY || env.APIFOOTBALL_KEY) || !env.LINK) return new Response('{"fixtures":[],"off":true}', { headers: h });
   const key = 'sports:' + d;
   const ttl = d === today ? 30 * 60e3 : 3 * 3600e3;
   const stored = await env.LINK.get(key, 'json');
@@ -271,7 +271,11 @@ async function sportsFetch(d, env, stored) {
   await env.LINK.put(nKey, String(n + 1), { expirationTtl: 2 * 86400 });
   let j;
   try {
-    const r = await fetch(`https://v3.football.api-sports.io/fixtures?date=${d}`, { headers: { 'x-apisports-key': env.APIFOOTBALL_KEY } });
+    // Through RapidAPI when its key is set (its gateway is not caught by API-Football's shared-IP limit,
+    // which blocks Cloudflare's addresses), else API-Football directly.
+    const r = env.RAPIDAPI_KEY
+      ? await fetch(`https://api-football-v1.p.rapidapi.com/v3/fixtures?date=${d}`, { headers: { 'x-rapidapi-key': env.RAPIDAPI_KEY, 'x-rapidapi-host': 'api-football-v1.p.rapidapi.com' } })
+      : await fetch(`https://v3.football.api-sports.io/fixtures?date=${d}`, { headers: { 'x-apisports-key': env.APIFOOTBALL_KEY } });
     j = await r.json();
   } catch {
     return null;
