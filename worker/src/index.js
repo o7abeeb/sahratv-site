@@ -24,6 +24,7 @@ export default {
     if (p.startsWith('/worker/')) return new Response('Not found', { status: 404 });
     if (p === '/mcp') return mcp(request, url);
     if (p.startsWith('/api/link/')) return link(request, p, env);
+    if (p.startsWith('/api/remote/')) return remote(request, p, env);
     if (p === '/api/sports/day') return sportsDay(url, env, ctx);
     if (p.startsWith('/api/v1/')) return api(request, url);
 
@@ -306,3 +307,69 @@ async function sportsFetch(d, env, stored) {
   return out;
 }
 
+
+/* ---------------- phone as a remote for the TV ----------------
+ * Pairing: the TV makes a random room id and AES key, and parks them for 10 minutes under an 8-digit code it shows
+ * (POST /api/remote/code/<code>); the phone types the code and takes them (GET, read once). After that the TV keeps
+ * a WebSocket open to its room (a Durable Object, hibernating while idle) and the phone POSTs commands to the room,
+ * encrypted with the shared key (AES-GCM): the worker only forwards ciphertext. */
+async function remote(request, p, env) {
+  const h = { ...CORS, 'Cache-Control': 'no-store' };
+  const m = /^\/api\/remote\/(code|ws|msg)\/([A-Za-z0-9_-]+)$/.exec(p);
+  if (!m || !env.LINK || !env.REMOTE) return new Response('not found', { status: 404, headers: h });
+  const [, what, id] = m;
+  if (what === 'code') {
+    if (!/^\d{8}$/.test(id)) return new Response('bad code', { status: 400, headers: h });
+    const key = 'rc:' + id;
+    if (request.method === 'GET') {
+      const v = await env.LINK.get(key);
+      if (!v) return new Response('unknown', { status: 404, headers: h });
+      await env.LINK.delete(key);
+      return new Response(v, { headers: { ...h, 'Content-Type': 'application/json' } });
+    }
+    if (request.method === 'POST') {
+      let j;
+      try { j = JSON.parse(await request.text()); } catch { j = null; }
+      if (!j || !/^[A-Za-z0-9_-]{22}$/.test(j.id || '') || !/^[A-Za-z0-9_-]{43}$/.test(j.k || '')) return new Response('bad body', { status: 400, headers: h });
+      if (await env.LINK.get(key)) return new Response('used', { status: 409, headers: h });
+      await env.LINK.put(key, JSON.stringify({ id: j.id, k: j.k, n: String(j.n || '').slice(0, 40) }), { expirationTtl: 600 });
+      return new Response(null, { status: 204, headers: h });
+    }
+    return new Response('method', { status: 405, headers: h });
+  }
+  if (!/^[A-Za-z0-9_-]{22}$/.test(id)) return new Response('bad id', { status: 400, headers: h });
+  const room = env.REMOTE.get(env.REMOTE.idFromName(id));
+  if (what === 'ws') {
+    if (request.headers.get('Upgrade') !== 'websocket') return new Response('websocket only', { status: 426, headers: h });
+    return room.fetch('https://room/ws', { headers: request.headers });
+  }
+  if (request.method !== 'POST') return new Response('method', { status: 405, headers: h });
+  const body = await request.text();
+  if (body.length > 4096) return new Response('too large', { status: 413, headers: h });
+  const r = await room.fetch('https://room/msg', { method: 'POST', body });
+  return new Response(await r.text(), { headers: { ...h, 'Content-Type': 'application/json' } });
+}
+
+export class RemoteRoom {
+  constructor(state) {
+    this.state = state;
+    // Keep-alive pings are answered without waking the object.
+    try { state.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); } catch { /* older runtime */ }
+  }
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === '/ws') {
+      // One TV per room: a reconnecting TV replaces its old socket.
+      for (const old of this.state.getWebSockets()) { try { old.close(4000, 'replaced'); } catch { /* gone */ } }
+      const pair = new WebSocketPair();
+      this.state.acceptWebSocket(pair[1]);
+      return new Response(null, { status: 101, webSocket: pair[0] });
+    }
+    const body = await request.text();
+    let sent = 0;
+    for (const ws of this.state.getWebSockets()) { try { ws.send(body); sent++; } catch { /* closing */ } }
+    return new Response(JSON.stringify({ tv: sent }));
+  }
+  webSocketMessage() { /* the TV only listens */ }
+  webSocketClose(ws, code) { try { ws.close(code, 'bye'); } catch { /* already closed */ } }
+}
