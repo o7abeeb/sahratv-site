@@ -7,7 +7,7 @@ lang: en
 
 # Terms of use
 
-Last updated: 2026-12-22
+Last updated: 2026-12-25
 
 By using Sahra you agree to the following terms.
 

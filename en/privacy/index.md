@@ -7,7 +7,7 @@ lang: en
 
 # Privacy policy
 
-Last updated: 2026-12-22
+Last updated: 2026-12-25
 
 This policy explains how the Sahra app and the sahratv.app website handle your information. In short: your subscription details and what you watch stay on your device, and we collect anonymous usage statistics to improve the app and site.
 
@@ -44,6 +44,7 @@ A few features need a relay between your devices. Everything is encrypted on you
 - QR sign-in on TV: your subscription details are encrypted on your phone with a key only your TV has, and leave the relay within minutes.
 - Phone as a remote: commands and searches are encrypted between your phone and your TV only.
 - Backup and transfer: your lists and accounts are encrypted with a 16-digit code only you know, and are deleted automatically after 30 days.
+- Sync between devices: favourites, watch later, watch progress and items hidden from Continue watching are encrypted with a key only your linked devices have. Your subscription password is never part of it. You can stop syncing on any device in Settings, and the encrypted copy is deleted automatically after 180 days without a sync.
 - Movie details: only the title and year of a movie or series are sent to our server to fetch the plot and trailer from TMDB, with nothing about you or your subscription.
 - Today’s matches: the app fetches the public fixture list from our server and matches it to your channels on your device.
 
