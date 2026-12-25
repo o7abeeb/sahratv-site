@@ -390,6 +390,10 @@ section { padding: 90px 0; }
 .store-pill small { font-size: 11px; font-weight: 400; color: var(--muted); }
 .foot-mail { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; transition: color .2s; }
 .foot-mail svg { width: 18px; height: 18px; }
+.foot-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.foot-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); transition: background .2s, transform .2s; }
+.foot-social a:hover { background: var(--grad); transform: translateY(-3px); }
+.foot-social svg { width: 18px; height: 18px; }
 .foot-col h3 { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text); margin-bottom: 16px; }
 .foot-col a { display: block; padding: 5px 0; transition: color .2s, transform .2s; }
 .foot a:hover { color: #fff; }
