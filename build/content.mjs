@@ -534,55 +534,39 @@ export const pages = [
   },
 ];
 
-/* ---------- closed test page (temporary, noindex, not in the sitemap or menus) ---------- */
+/* ---------- testers thank-you page (the closed test is over; noindex, not in the sitemap or menus) ---------- */
 export const TEST = {
-  group: 'https://groups.google.com/g/sahratv-testers',
-  optIn: 'https://play.google.com/apps/testing/app.sahratv.player',
   store: 'https://play.google.com/store/apps/details?id=app.sahratv.player',
 };
 export const test = {
   ar: {
-    title: 'جرّب سهرة قبل الجميع | سهرة', h1: 'جرّب سهرة <span class="grad-text">قبل الجميع</span>',
-    description: 'انضم إلى الاختبار المغلق لتطبيق سهرة على Google Play: خطوات بسيطة ومجانية على جوال أندرويد.',
-    lead: 'نختبر تطبيق سهرة على Google Play قبل نشره للعموم، ونحتاج مساعدتك. التجربة مجانية وتستغرق دقيقتين.',
-    cta: 'انضم إلى مجموعة المختبرين',
+    title: 'شكراً لمختبري سهرة | سهرة', h1: 'شكراً لكم، <span class="grad-text">مختبري سهرة</span>',
+    description: 'انتهى الاختبار المغلق لتطبيق سهرة، والتطبيق متوفر الآن للجميع على Google Play.',
+    lead: 'انتهى الاختبار المغلق، وسهرة متوفر الآن للجميع على Google Play. شكراً لكل من جرّب التطبيق وساعدنا على الوصول إلى هنا.',
     steps: [
-      ['انضم إلى مجموعة المختبرين', 'افتح <a class="grad-text" href="{group}">مجموعة Sahra testers</a> بحساب Google نفسه المستخدم في متجر Play على جوالك، ثم اضغط «الانضمام إلى المجموعة».'],
-      ['وافق على الاختبار', 'افتح <a class="grad-text" href="{optIn}">رابط الاختبار</a> بالحساب نفسه، ثم اضغط «Become a tester». إن لم يعمل الرابط فالاختبار لم يُفتح بعد، فعُد إليه لاحقاً.'],
-      ['ثبّت التطبيق', 'نزّل سهرة من <a class="grad-text" href="{store}">Google Play</a>. قد يحتاج ظهوره إلى بعض الوقت بعد الانضمام.'],
-      ['سجّل الدخول بالحساب التجريبي', 'اختر Xtream Codes ثم اكتب: رابط السيرفر <b dir="ltr">https://demo.sahratv.app</b>، اسم المستخدم <b dir="ltr">demo</b>، كلمة المرور <b dir="ltr">sahra2026</b>. أو استخدم اشتراكك الخاص.'],
-      ['ابقَ منضماً 14 يوماً على الأقل', 'افتح التطبيق عدة مرات خلال هذه المدة، وجرّب ما يهمّك، ولا تغادر الاختبار قبل انتهائها.'],
-    ],
-    sections: [
-      ['ماذا تجرّب؟', [], ['التنقّل في الواجهة والبحث والمفضلة', 'تشغيل القنوات والأفلام والمسلسلات', 'دليل البرامج ووضع الأطفال', 'Chromecast وصورة داخل صورة إن كانا متاحين على جهازك']],
-      ['أرسل ملاحظاتك', ['أخبرنا بأي مشكلة أو اقتراح على <a href="mailto:support@sahratv.app">support@sahratv.app</a>، واذكر نوع جوالك وإصدار أندرويد.']],
+      ['ثبّت التطبيق أو حدّثه', 'افتح <a class="grad-text" href="{store}">سهرة على Google Play</a> من جوالك أو تابلتك أو شاشة أندرويد تي في. لم تعد بحاجة إلى الانضمام إلى أي مجموعة.'],
+      ['ليس لديك اشتراك؟ استخدم الحساب التجريبي', 'اختر Xtream Codes ثم اكتب: رابط السيرفر <b dir="ltr">https://demo.sahratv.app</b>، اسم المستخدم <b dir="ltr">demo</b>، كلمة المرور <b dir="ltr">sahra2026</b>.'],
+      ['شاركنا رأيك', 'اكتب تقييمك الصادق على <a class="grad-text" href="{store}">Google Play</a>، أو أرسل ملاحظتك إلى <a class="grad-text" href="mailto:support@sahratv.app">support@sahratv.app</a> مع نوع جهازك وإصدار أندرويد.'],
     ],
     faq: [
-      ['هل أحتاج إلى اشتراك IPTV؟', 'لا. الحساب التجريبي أعلاه يعرض أفلاماً مفتوحة الترخيص من Blender، ويمكنك أيضاً استخدام اشتراكك إن كان لديك.'],
-      ['هل التجربة مدفوعة؟', 'لا، التجربة مجانية ولا نطلب أي بيانات دفع.'],
-      ['من يرى بريدي؟', 'تظهر قائمة أعضاء المجموعة لمديريها فقط، ونستخدمها لإتاحة الاختبار على Google Play. يمكنك مغادرة المجموعة في أي وقت.'],
+      ['كنت من المختبرين، هل عليّ فعل شيء؟', 'لا. استمر في استخدام التطبيق كالمعتاد، وستصلك التحديثات من Google Play.'],
+      ['هل أبقى في مجموعة المختبرين؟', 'لم تعد المجموعة مطلوبة لتثبيت سهرة، ويمكنك مغادرتها في أي وقت.'],
+      ['هل أحتاج إلى اشتراك IPTV؟', 'سهرة مشغّل فقط ويعمل مع اشتراكك الخاص. وللتجربة، يعرض الحساب التجريبي أعلاه أفلاماً مفتوحة الترخيص من Blender.'],
     ],
   },
   en: {
-    title: 'Try Sahra before everyone else | Sahra', h1: 'Try Sahra <span class="grad-text">before everyone else</span>',
-    description: 'Join the closed test of the Sahra app on Google Play: a few free, simple steps on your Android phone.',
-    lead: 'We are testing Sahra on Google Play before the public launch and we need your help. It is free and takes two minutes.',
-    cta: 'Join the testers group',
+    title: 'Thank you, Sahra testers | Sahra', h1: 'Thank you, <span class="grad-text">Sahra testers</span>',
+    description: 'The closed test of the Sahra app is over, and the app is now available to everyone on Google Play.',
+    lead: 'The closed test is over, and Sahra is now available to everyone on Google Play. Thank you to everyone who tried the app and helped us get here.',
     steps: [
-      ['Join the testers group', 'Open the <a class="grad-text" href="{group}">Sahra testers group</a> with the same Google account you use in the Play Store on your phone, then tap “Join group”.'],
-      ['Accept the test', 'Open the <a class="grad-text" href="{optIn}">test link</a> with the same account and tap “Become a tester”. If the link does not work, the test is not open yet, so please come back later.'],
-      ['Install the app', 'Get Sahra from <a class="grad-text" href="{store}">Google Play</a>. It may take a while to appear after you join.'],
-      ['Sign in with the demo account', 'Choose Xtream Codes and enter: server URL <b>https://demo.sahratv.app</b>, username <b>demo</b>, password <b>sahra2026</b>. Or use your own subscription.'],
-      ['Stay in for at least 14 days', 'Open the app a few times during that period, try what you like, and please do not leave the test before it ends.'],
-    ],
-    sections: [
-      ['What to try', [], ['Browsing, search and favourites', 'Playing channels, movies and series', 'The TV guide and kids mode', 'Chromecast and picture-in-picture, if your device supports them']],
-      ['Send feedback', ['Tell us about any problem or idea at <a href="mailto:support@sahratv.app">support@sahratv.app</a>, with your phone model and Android version.']],
+      ['Install or update the app', 'Open <a class="grad-text" href="{store}">Sahra on Google Play</a> on your phone, tablet or Android TV. You no longer need to join any group.'],
+      ['No subscription? Use the demo account', 'Choose Xtream Codes and enter: server URL <b>https://demo.sahratv.app</b>, username <b>demo</b>, password <b>sahra2026</b>.'],
+      ['Tell us what you think', 'Leave an honest review on <a class="grad-text" href="{store}">Google Play</a>, or write to <a class="grad-text" href="mailto:support@sahratv.app">support@sahratv.app</a> with your device model and Android version.'],
     ],
     faq: [
-      ['Do I need an IPTV subscription?', 'No. The demo account above plays open-licence Blender movies, and you can also use your own subscription if you have one.'],
-      ['Does it cost anything?', 'No. The test is free and we never ask for payment details.'],
-      ['Who can see my email?', 'Only the group managers can see the member list, and we use it to give you access to the test on Google Play. You can leave the group at any time.'],
+      ['I was a tester. Do I need to do anything?', 'No. Keep using the app as usual, and updates will come from Google Play.'],
+      ['Should I stay in the testers group?', 'The group is no longer needed to install Sahra, and you can leave it at any time.'],
+      ['Do I need an IPTV subscription?', 'Sahra is only a player and works with your own subscription. To try it, the demo account above plays open-licence Blender movies.'],
     ],
   },
 };

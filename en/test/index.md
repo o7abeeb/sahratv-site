@@ -1,59 +1,40 @@
 ---
-title: "Try Sahra before everyone else | Sahra"
-description: "Join the closed test of the Sahra app on Google Play: a few free, simple steps on your Android phone."
+title: "Thank you, Sahra testers | Sahra"
+description: "The closed test of the Sahra app is over, and the app is now available to everyone on Google Play."
 url: https://sahratv.app/en/test/
 lang: en
 ---
 
-[Home](https://sahratv.app/en/) / Try Sahra before everyone else
+[Home](https://sahratv.app/en/) / Thank you, Sahra testers
 
-# Try Sahra before everyone else
+# Thank you, Sahra testers
 
-We are testing Sahra on Google Play before the public launch and we need your help. It is free and takes two minutes.
+The closed test is over, and Sahra is now available to everyone on Google Play. Thank you to everyone who tried the app and helped us get here.
 
-[Join the testers group](https://groups.google.com/g/sahratv-testers)
+[Get it on Google Play](https://play.google.com/store/apps/details?id=app.sahratv.player)
 
-### Join the testers group
+### Install or update the app
 
-Open the [Sahra testers group](https://groups.google.com/g/sahratv-testers) with the same Google account you use in the Play Store on your phone, then tap “Join group”.
+Open [Sahra on Google Play](https://play.google.com/store/apps/details?id=app.sahratv.player) on your phone, tablet or Android TV. You no longer need to join any group.
 
-### Accept the test
+### No subscription? Use the demo account
 
-Open the [test link](https://play.google.com/apps/testing/app.sahratv.player) with the same account and tap “Become a tester”. If the link does not work, the test is not open yet, so please come back later.
+Choose Xtream Codes and enter: server URL **https://demo.sahratv.app** , username **demo** , password **sahra2026** .
 
-### Install the app
+### Tell us what you think
 
-Get Sahra from [Google Play](https://play.google.com/store/apps/details?id=app.sahratv.player). It may take a while to appear after you join.
-
-### Sign in with the demo account
-
-Choose Xtream Codes and enter: server URL **https://demo.sahratv.app** , username **demo** , password **sahra2026** . Or use your own subscription.
-
-### Stay in for at least 14 days
-
-Open the app a few times during that period, try what you like, and please do not leave the test before it ends.
-
-## What to try
-
-- Browsing, search and favourites
-- Playing channels, movies and series
-- The TV guide and kids mode
-- Chromecast and picture-in-picture, if your device supports them
-
-## Send feedback
-
-Tell us about any problem or idea at [support@sahratv.app](mailto:support@sahratv.app), with your phone model and Android version.
+Leave an honest review on [Google Play](https://play.google.com/store/apps/details?id=app.sahratv.player), or write to [support@sahratv.app](mailto:support@sahratv.app) with your device model and Android version.
 
 ## Frequently asked questions
 
+**I was a tester. Do I need to do anything?**
+
+No. Keep using the app as usual, and updates will come from Google Play.
+
+**Should I stay in the testers group?**
+
+The group is no longer needed to install Sahra, and you can leave it at any time.
+
 **Do I need an IPTV subscription?**
 
-No. The demo account above plays open-licence Blender movies, and you can also use your own subscription if you have one.
-
-**Does it cost anything?**
-
-No. The test is free and we never ask for payment details.
-
-**Who can see my email?**
-
-Only the group managers can see the member list, and we use it to give you access to the test on Google Play. You can leave the group at any time.
+Sahra is only a player and works with your own subscription. To try it, the demo account above plays open-licence Blender movies.

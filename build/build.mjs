@@ -470,7 +470,7 @@ ${c.sections.map(([h2, ps, ul]) => `  <h2>${h2}</h2>\n${(ps || []).map((x) => ` 
   write(`${lang === 'en' ? 'en/' : ''}${slug}/index.html`, html);
 }
 
-/* ---------- closed test page ---------- */
+/* ---------- testers thank-you page ---------- */
 function renderTest(lang) {
   const c = test[lang], t = ui[lang], slug = 'test';
   const fill = (x) => x.replace(/\{(\w+)\}/g, (_, k) => TEST[k]);
@@ -480,11 +480,10 @@ function renderTest(lang) {
   <nav class="crumbs" aria-label="breadcrumb"><a href="${href(lang)}">${t.home}</a> <span>/</span> ${strip(c.h1)}</nav>
   <h1 class="rv">${c.h1}</h1>
   <p class="lead rv d1">${c.lead}</p>
-  <div class="cta rv d2"><a class="btn btn-primary" href="${TEST.group}">${c.cta}</a></div>
+  <div class="cta rv d2"><a class="btn btn-primary" href="${PLAY}">${svg('dl', 2.2)}${t.play}</a></div>
 </div></section>
 <div class="wrap doc-body">
 <ol class="howto">${c.steps.map(([n, x]) => `<li class="card rv"><h3>${n}</h3><p>${fill(x)}</p></li>`).join('')}</ol>
-${c.sections.map(([h2, ps, ul]) => `<section class="doc-sec rv"><h2>${h2}</h2>${ps.map((x) => `<p>${x}</p>`).join('')}${ul ? `<ul class="ticks">${ul.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}
 </div>
 ${faqHtml(lang, c.faq)}
 </main>
