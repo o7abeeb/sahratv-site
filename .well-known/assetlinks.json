@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.sahratv.player",
+      "sha256_cert_fingerprints": ["9A:0E:7A:66:6A:E9:0F:C9:73:5A:04:AC:7A:1D:76:FA:0C:70:DE:E3:7D:CA:3B:27:30:F4:28:EE:3E:03:D7:9D"]
+    }
+  }
+]
