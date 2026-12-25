@@ -15,7 +15,7 @@ Sahra is built for Samsung Smart TVs running Tizen. It plays your own IPTV subsc
 
 Published 1 December 2026 · 2 min read
 
-[Get the app](https://sahratv.app/en/#download)
+[Get the app](https://sahratv.app/en/samsung-tv-iptv/#download)
 
 ## Why Sahra on a Samsung TV?
 
@@ -56,6 +56,6 @@ No. Sahra runs directly on the TV with no extra hardware.
 
 ## Ready for movie night?
 
-Sahra is coming soon to the Samsung store and Google Play. Get notified at launch.
+Sahra is available now on Google Play for phones, tablets and Android TV, and coming soon to the Samsung store.
 
-[Notify me at launch](mailto:support@sahratv.app?subject=Sahra%20-%20notify%20me%20at%20launch) · [Contact us](mailto:support@sahratv.app)
+[Get it on Google Play](https://play.google.com/store/apps/details?id=app.sahratv.player) · [Notify me when it is on Samsung](mailto:support@sahratv.app?subject=Sahra%20-%20notify%20me%20when%20it%20is%20on%20Samsung)

@@ -9,6 +9,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const SITE = 'https://sahratv.app';
 const url = (lang, slug = '') => `${SITE}${lang === 'en' ? '/en' : ''}/${slug ? slug + '/' : ''}`;
 const href = (lang, slug = '') => `${lang === 'en' ? '/en' : ''}/${slug ? slug + '/' : ''}`;
+const PLAY = TEST.store; // public Google Play page
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const written = [];
@@ -100,7 +101,7 @@ const home = {
       ['palette', 'ألوان التطبيق وترتيب الأقسام', 'اختر لون التطبيق، ورتّب الأقسام وثبّت المفضلة في الأعلى، واحفظ نسخة احتياطية بكود سري.', 1],
     ],
     platH: 'شاشة الصالة والجوال <span class="grad-text">وكل ما بينهما</span>', platP: 'التجربة الاحترافية نفسها على كل أجهزتك.',
-    plats: [['tv', 'Samsung Smart TV', 'Tizen', 'قريباً في المتجر', 'samsung-tv-iptv'], ['atv', 'Android TV', 'Google TV · Fire TV', 'قريباً', 'android-tv-iptv'], ['phone', 'Android', 'جوال وتابلت', 'قريباً على Google Play', 'android-tv-iptv'], ['apple', 'iPhone · iPad', 'iOS', 'قريباً', '']],
+    plats: [['tv', 'Samsung Smart TV', 'Tizen', 'قريباً في المتجر', 'samsung-tv-iptv'], ['atv', 'Android TV', 'Google TV', 'متوفر على Google Play', 'android-tv-iptv', true], ['phone', 'Android', 'جوال وتابلت', 'حمّله من Google Play', PLAY, true], ['apple', 'iPhone · iPad', 'iOS', 'قريباً', '']],
     show1: ['تجربة <span class="grad-text">سينمائية</span> على شاشتك الكبيرة', 'واجهة بأسلوب كبرى منصات البث، مصممة للريموت من أول زر.', ['واجهة رئيسية بخلفيات عالية الجودة وتنقّل سلس', 'صفوف "الأعلى تقييماً" و"الأحدث" و"تابع المشاهدة"', 'تقديم وترجيع ذكي وتخطي المقدمة', 'عربي وإنجليزي بالكامل، من اليمين ومن اليسار'], 'الصفحة الرئيسية لتطبيق سهرة على التلفزيون'],
     show2: ['جوالك أصبح <span class="grad-text">سينما</span>', 'تصميم احترافي للجوال بكل التفاصيل التي تتوقعها من التطبيقات الكبرى.', ['بث مباشر سريع بمشغّل أندرويد الأصلي', 'صورة داخل صورة و Chromecast', 'دليل البرامج ووضع الأطفال على الجوال', 'شكل وتجربة متناسقان مع نسخة التلفزيون'], 'صفحة مسلسل في تطبيق سهرة على الجوال'],
     stepsH: 'ابدأ سهرتك <span class="grad-text">في ثلاث خطوات</span>',
@@ -168,7 +169,7 @@ const home = {
       ['palette', 'App colours & category order', 'Pick the app colour, reorder categories and pin favourites to the top, and back up with a secret code.', 1],
     ],
     platH: 'The living-room TV, the phone, <span class="grad-text">and everything between</span>', platP: 'The same premium experience on all your devices.',
-    plats: [['tv', 'Samsung Smart TV', 'Tizen', 'Coming soon', 'samsung-tv-iptv'], ['atv', 'Android TV', 'Google TV · Fire TV', 'Coming soon', 'android-tv-iptv'], ['phone', 'Android', 'Phone & tablet', 'Soon on Google Play', 'android-tv-iptv'], ['apple', 'iPhone · iPad', 'iOS', 'Coming soon', '']],
+    plats: [['tv', 'Samsung Smart TV', 'Tizen', 'Coming soon', 'samsung-tv-iptv'], ['atv', 'Android TV', 'Google TV', 'Available on Google Play', 'android-tv-iptv', true], ['phone', 'Android', 'Phone & tablet', 'Get it on Google Play', PLAY, true], ['apple', 'iPhone · iPad', 'iOS', 'Coming soon', '']],
     show1: ['A <span class="grad-text">cinematic</span> big-screen experience', 'Designed like the biggest streaming services, for the remote from the first press.', ['Home screen with high-quality backdrops and smooth navigation', '“Top rated”, “New” and “Continue watching” rows', 'Smart seeking and skip intro', 'Full English and Arabic, left-to-right and right-to-left'], 'Sahra home screen on a TV'],
     show2: ['Your pocket <span class="grad-text">cinema</span>', 'A premium phone design with every detail you expect from the big apps.', ['Fast live TV with Android’s native player', 'Picture-in-picture and Chromecast', 'TV guide and kids mode on mobile', 'Same look and feel as the TV app'], 'A series page in the Sahra phone app'],
     stepsH: 'Start in <span class="grad-text">three steps</span>',
@@ -258,7 +259,7 @@ function footer(lang) {
       <div class="foot-brand">
         <a class="logo" href="${href(lang)}"><img src="/assets/icon-192.png" alt="" width="36" height="36"><span>Sah<span class="grad-text">ra</span></span><small>IPTV</small></a>
         <p>${t.footTag}</p>
-        <div class="foot-stores">${t.footStores.map(([ic, l]) => `<a class="store-pill" href="${href(lang)}#download">${svg(ic, 1.7)}<span><small>${t.footSoon}</small>${l}</span></a>`).join('')}</div>
+        <div class="foot-stores">${t.footStores.map(([ic, l]) => `<a class="store-pill" href="${ic === 'phone' ? PLAY : `${href(lang)}#download`}">${svg(ic, 1.7)}<span><small>${ic === 'phone' ? t.footGet : t.footSoon}</small>${l}</span></a>`).join('')}</div>
         <a class="foot-mail" href="mailto:support@sahratv.app">${svg('mail', 1.7)}<span dir="ltr">support@sahratv.app</span></a>
       </div>
       ${col(t.footCols[0], t.nav.map(a).join(''))}
@@ -287,10 +288,10 @@ ${faq.map(([q, a]) => `<details class="rv"><summary>${q}</summary><p>${a}</p></d
 </div></div></section>`;
 const ctaHtml = (lang) => {
   const t = ui[lang];
-  const subj = encodeURIComponent(lang === 'ar' ? 'سهرة - أعلمني عند الإطلاق' : 'Sahra - notify me at launch');
+  const subj = encodeURIComponent(lang === 'ar' ? 'سهرة - أعلمني عند توفره على سامسونج' : 'Sahra - notify me when it is on Samsung');
   return `<section id="download"><div class="wrap"><div class="final rv">
 <h2>${t.ctaTitle}</h2><p>${t.ctaText}</p>
-<div class="cta"><a class="btn btn-primary" href="mailto:support@sahratv.app?subject=${subj}">${t.notify}</a><a class="btn btn-ghost" href="mailto:support@sahratv.app">${t.contact}</a></div>
+<div class="cta"><a class="btn btn-primary" href="${PLAY}">${svg('dl', 2.2)}${t.play}</a><a class="btn btn-ghost" href="mailto:support@sahratv.app?subject=${subj}">${t.notify}</a></div>
 </div></div></section>`;
 };
 
@@ -361,7 +362,7 @@ function spotlight(lang) {
 /* ---------- home ---------- */
 function renderHome(lang) {
   const h = home[lang], t = ui[lang];
-  const app = { '@type': 'SoftwareApplication', name: 'Sahra — IPTV Player', alternateName: ['سهرة', 'Sahra TV', 'Sahra IPTV'], applicationCategory: 'MultimediaApplication', applicationSubCategory: 'IPTV Player', operatingSystem: 'Samsung Tizen, Android, Android TV, Fire OS', inLanguage: ['ar', 'en'], offers: [{ '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Premium yearly (7-day free trial)', price: '7.99', priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Premium lifetime', price: '19.99', priceCurrency: 'USD' }], description: h.description, featureList: ['Xtream Codes', 'M3U playlists', 'QR code sign-in', 'EPG TV guide with reminders', 'Today\'s football matches linked to your channels', 'Multi-view', 'Phone as a TV remote', 'Family profiles', 'Offline downloads and recording', 'Pause and rewind live TV', 'Automatic stream fallback', 'Continue watching and recommendations', 'Voice search', 'Movie details and trailers (TMDB)', 'Kids mode with PIN', 'Chromecast', 'Picture-in-picture', 'App colours and category order', 'Encrypted backup by code', 'Arabic and English interface'], image: `${SITE}/assets/tv-home.webp`, screenshot: [`${SITE}/assets/tv-home.webp`, `${SITE}/assets/phone-home.webp`], url: url(lang), publisher: { '@id': `${SITE}/#org` } };
+  const app = { '@type': 'SoftwareApplication', name: 'Sahra — IPTV Player', alternateName: ['سهرة', 'Sahra TV', 'Sahra IPTV'], applicationCategory: 'MultimediaApplication', applicationSubCategory: 'IPTV Player', installUrl: PLAY, downloadUrl: PLAY, operatingSystem: 'Samsung Tizen, Android, Android TV, Fire OS', inLanguage: ['ar', 'en'], offers: [{ '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Premium yearly (7-day free trial)', price: '7.99', priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Premium lifetime', price: '19.99', priceCurrency: 'USD' }], description: h.description, featureList: ['Xtream Codes', 'M3U playlists', 'QR code sign-in', 'EPG TV guide with reminders', 'Today\'s football matches linked to your channels', 'Multi-view', 'Phone as a TV remote', 'Family profiles', 'Offline downloads and recording', 'Pause and rewind live TV', 'Automatic stream fallback', 'Continue watching and recommendations', 'Voice search', 'Movie details and trailers (TMDB)', 'Kids mode with PIN', 'Chromecast', 'Picture-in-picture', 'App colours and category order', 'Encrypted backup by code', 'Arabic and English interface'], image: `${SITE}/assets/tv-home.webp`, screenshot: [`${SITE}/assets/tv-home.webp`, `${SITE}/assets/phone-home.webp`], url: url(lang), publisher: { '@id': `${SITE}/#org` } };
   const ld = [org, { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Sahra · سهرة', inLanguage: ['ar', 'en'], publisher: { '@id': `${SITE}/#org` } }, app, faqLd(h.faq)];
   const html = head(lang, { title: h.title, description: h.description, slug: '', ogTitle: h.ogTitle, ld }).replace('<link rel="stylesheet"', `<link rel="preload" as="image" href="/assets/shots/${lang}-tv-home.webp">\n<link rel="stylesheet"`)
     + header(lang, '') + `
@@ -370,7 +371,7 @@ function renderHome(lang) {
   <span class="eyebrow rv"><i></i> ${h.eyebrow}</span>
   <h1 class="rv d1">${h.h1}</h1>
   <p class="lead rv d2">${h.lead}</p>
-  <div class="cta rv d3"><a class="btn btn-primary" href="#download">${svg('dl', 2.2)}${h.cta1}</a><a class="btn btn-ghost" href="#features">${h.cta2}</a></div>
+  <div class="cta rv d3"><a class="btn btn-primary" href="${PLAY}">${svg('dl', 2.2)}${h.cta1}</a><a class="btn btn-ghost" href="#features">${h.cta2}</a></div>
   <div class="trust rv d3">${h.trust.map((x) => `<span>${svg('check', 2.4)}${x}</span>`).join('')}</div>
 </div>
 ${heroStage(lang)}</div></section>
@@ -394,7 +395,7 @@ ${h.prem.plans.map(([n, pr, sub, ul, flag], i) => `    <article class="card plan
 <section id="platforms"><div class="wrap">
   <div class="sec-head rv"><h2>${h.platH}</h2><p>${h.platP}</p></div>
   <div class="platforms">
-${h.plats.map(([ic, b, s, soon, link], i) => `    <${link ? `a href="${href(lang, link)}"` : 'div'} class="card plat rv${i ? ' d' + i : ''}">${svg(ic, 1.7)}<b>${b}</b><span>${s}</span><br><span class="badge-soon">${soon}</span></${link ? 'a' : 'div'}>`).join('\n')}
+${h.plats.map(([ic, b, s, soon, link, live], i) => `    <${link ? `a href="${link === PLAY ? PLAY : href(lang, link)}"` : 'div'} class="card plat rv${i ? ' d' + i : ''}">${svg(ic, 1.7)}<b>${b}</b><span>${s}</span><br><span class="badge-soon${live ? ' badge-live' : ''}">${soon}</span></${link ? 'a' : 'div'}>`).join('\n')}
   </div>
 </div></section>
 
@@ -441,7 +442,7 @@ function renderPage(p, lang) {
   <h1 class="rv">${c.h1}</h1>
   <p class="lead rv d1">${c.lead}</p>
   <p class="post-meta rv d1"><span>${b.published} <time datetime="${p.date}">${fmtDate(lang, p.date)}</time></span>${modified(p) !== p.date ? `<span>${b.updated} <time datetime="${modified(p)}">${fmtDate(lang, modified(p))}</time></span>` : ''}<span>${readMin(c)} ${b.min}</span></p>
-  <div class="cta rv d2"><a class="btn btn-primary" href="${href(lang)}#download">${t.download}</a></div>
+  <div class="cta rv d2"><a class="btn btn-primary" href="${p.slug === 'samsung-tv-iptv' ? '#download' : PLAY}">${t.download}</a></div>
 </div></section>
 <div class="wrap doc-body">
 ${steps}

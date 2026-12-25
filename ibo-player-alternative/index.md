@@ -15,7 +15,7 @@ lang: ar
 
 نُشر في 5 ديسمبر 2026 · 2 دقائق قراءة
 
-[حمّل التطبيق](https://sahratv.app/#download)
+[حمّل التطبيق](https://play.google.com/store/apps/details?id=app.sahratv.player)
 
 ## لماذا سهرة بدلاً من IBO Player؟
 
@@ -49,6 +49,6 @@ IBO Player علامة تجارية لمالكيها، ولا يرتبط سهرة
 
 ## جاهز لسهرتك؟
 
-سهرة قريباً على متجر سامسونج و Google Play. اترك بريدك لنخبرك عند الإطلاق.
+سهرة متوفر الآن على Google Play للجوال والتابلت وأندرويد تي في، وقريباً على متجر سامسونج.
 
-[أبلغني عند الإطلاق](mailto:support@sahratv.app?subject=%D8%B3%D9%87%D8%B1%D8%A9%20-%20%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82) · [تواصل معنا](mailto:support@sahratv.app)
+[حمّله من Google Play](https://play.google.com/store/apps/details?id=app.sahratv.player) · [أبلغني عند توفره على سامسونج](mailto:support@sahratv.app?subject=%D8%B3%D9%87%D8%B1%D8%A9%20-%20%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%AA%D9%88%D9%81%D8%B1%D9%87%20%D8%B9%D9%84%D9%89%20%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC)

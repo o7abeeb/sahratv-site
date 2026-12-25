@@ -64,18 +64,20 @@
     },
     "android-tv": {
       "store": "Google Play",
-      "status": "coming-soon",
-      "note": "Google Play release is in closed testing. Search for \"Sahra\" on Google Play once it is live."
+      "status": "available",
+      "url": "https://play.google.com/store/apps/details?id=app.sahratv.player",
+      "note": "Install from Google Play on the TV: search for \"Sahra\"."
     },
     "fire-tv": {
-      "store": "Google Play / sideload",
+      "store": "Amazon Appstore",
       "status": "coming-soon",
-      "note": "Fire TV support ships with the Android TV release."
+      "note": "Not in the Amazon Appstore yet. Google Play is not available on Fire TV."
     },
     "android-phone": {
       "store": "Google Play",
-      "status": "coming-soon",
-      "note": "Google Play release is in closed testing."
+      "status": "available",
+      "url": "https://play.google.com/store/apps/details?id=app.sahratv.player",
+      "note": "Install from Google Play: search for \"Sahra\" or open the link."
     },
     "ios": {
       "store": "App Store",

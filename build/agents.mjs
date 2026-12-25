@@ -103,9 +103,9 @@ export function buildAgents({ root, SITE, url, strip, pages, home, UPDATED, writ
     privacy: 'Subscription credentials and watch history stay on the device. The app connects directly to the user\'s provider. Backups, QR sign-in and the phone remote are end-to-end encrypted on the device before they pass through sahratv.app. Anonymous usage statistics (Firebase) can be turned off in Settings.',
     install: {
       'samsung-tv': { store: 'Samsung TV Apps store', status: 'coming-soon', note: 'Submitted to the Samsung TV store and in review. Search for "Sahra" in Apps once it is live.' },
-      'android-tv': { store: 'Google Play', status: 'coming-soon', note: 'Google Play release is in closed testing. Search for "Sahra" on Google Play once it is live.' },
-      'fire-tv': { store: 'Google Play / sideload', status: 'coming-soon', note: 'Fire TV support ships with the Android TV release.' },
-      'android-phone': { store: 'Google Play', status: 'coming-soon', note: 'Google Play release is in closed testing.' },
+      'android-tv': { store: 'Google Play', status: 'available', url: 'https://play.google.com/store/apps/details?id=app.sahratv.player', note: 'Install from Google Play on the TV: search for "Sahra".' },
+      'fire-tv': { store: 'Amazon Appstore', status: 'coming-soon', note: 'Not in the Amazon Appstore yet. Google Play is not available on Fire TV.' },
+      'android-phone': { store: 'Google Play', status: 'available', url: 'https://play.google.com/store/apps/details?id=app.sahratv.player', note: 'Install from Google Play: search for "Sahra" or open the link.' },
       ios: { store: 'App Store', status: 'planned', note: 'iPhone and iPad versions are planned.' },
     },
     downloadPage: { ar: `${url('ar')}#download`, en: `${url('en')}#download` },

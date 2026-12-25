@@ -11,7 +11,7 @@ An IPTV player with a streaming-app feel
 
 Sahra is a fast, beautiful IPTV player for Samsung TV, Android TV and phones. Add your Xtream Codes or M3U subscription and enjoy live TV, movies and series in a polished interface.
 
-[Download free](https://sahratv.app/en/#download) · [See features](https://sahratv.app/en/#features)
+[Download free](https://play.google.com/store/apps/details?id=app.sahratv.player) · [See features](https://sahratv.app/en/#features)
 
 Free · No ads · Your subscription stays on your device
 
@@ -175,8 +175,8 @@ Purchased through Google Play on Android; the price may show in your local curre
 The same premium experience on all your devices.
 
 [Samsung Smart TV · Tizen · Coming soon](https://sahratv.app/en/samsung-tv-iptv/)
-[Android TV · Google TV · Fire TV · Coming soon](https://sahratv.app/en/android-tv-iptv/)
-[Android · Phone & tablet · Soon on Google Play](https://sahratv.app/en/android-tv-iptv/)
+[Android TV · Google TV · Available on Google Play](https://sahratv.app/en/android-tv-iptv/)
+[Android · Phone & tablet · Get it on Google Play](https://play.google.com/store/apps/details?id=app.sahratv.player)
 
 **iPhone · iPad** iOS
 
@@ -256,6 +256,6 @@ Your subscription details and watch history stay on your device and the app talk
 
 ## Ready for movie night?
 
-Sahra is coming soon to the Samsung store and Google Play. Get notified at launch.
+Sahra is available now on Google Play for phones, tablets and Android TV, and coming soon to the Samsung store.
 
-[Notify me at launch](mailto:support@sahratv.app?subject=Sahra%20-%20notify%20me%20at%20launch) · [Contact us](mailto:support@sahratv.app)
+[Get it on Google Play](https://play.google.com/store/apps/details?id=app.sahratv.player) · [Notify me when it is on Samsung](mailto:support@sahratv.app?subject=Sahra%20-%20notify%20me%20when%20it%20is%20on%20Samsung)

@@ -15,7 +15,7 @@ Before you pay for any IPTV subscription, know what you will receive, what to ch
 
 Published 5 December 2026 · 2 min read
 
-[Get the app](https://sahratv.app/en/#download)
+[Get the app](https://play.google.com/store/apps/details?id=app.sahratv.player)
 
 ## What is an IPTV subscription?
 
@@ -79,6 +79,6 @@ Renewal happens with your provider. Your details usually stay the same, so nothi
 
 ## Ready for movie night?
 
-Sahra is coming soon to the Samsung store and Google Play. Get notified at launch.
+Sahra is available now on Google Play for phones, tablets and Android TV, and coming soon to the Samsung store.
 
-[Notify me at launch](mailto:support@sahratv.app?subject=Sahra%20-%20notify%20me%20at%20launch) · [Contact us](mailto:support@sahratv.app)
+[Get it on Google Play](https://play.google.com/store/apps/details?id=app.sahratv.player) · [Notify me when it is on Samsung](mailto:support@sahratv.app?subject=Sahra%20-%20notify%20me%20when%20it%20is%20on%20Samsung)

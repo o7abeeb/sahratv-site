@@ -11,7 +11,7 @@ lang: ar
 
 سهرة مشغّل IPTV سريع وأنيق لتلفزيون سامسونج وأندرويد تي في والجوال. أضف اشتراك Xtream Codes أو رابط M3U، واستمتع بالقنوات المباشرة والأفلام والمسلسلات بواجهة عربية احترافية.
 
-[حمّل مجاناً](https://sahratv.app/#download) · [اكتشف المميزات](https://sahratv.app/#features)
+[حمّل مجاناً](https://play.google.com/store/apps/details?id=app.sahratv.player) · [اكتشف المميزات](https://sahratv.app/#features)
 
 مجاني · بدون إعلانات · بيانات اشتراكك على جهازك فقط
 
@@ -175,8 +175,8 @@ $19.99
 التجربة الاحترافية نفسها على كل أجهزتك.
 
 [Samsung Smart TV · Tizen · قريباً في المتجر](https://sahratv.app/samsung-tv-iptv/)
-[Android TV · Google TV · Fire TV · قريباً](https://sahratv.app/android-tv-iptv/)
-[Android · جوال وتابلت · قريباً على Google Play](https://sahratv.app/android-tv-iptv/)
+[Android TV · Google TV · متوفر على Google Play](https://sahratv.app/android-tv-iptv/)
+[Android · جوال وتابلت · حمّله من Google Play](https://play.google.com/store/apps/details?id=app.sahratv.player)
 
 **iPhone · iPad** iOS
 
@@ -256,6 +256,6 @@ Premium اختياري ويفتح الميزات المتقدمة على أند�
 
 ## جاهز لسهرتك؟
 
-سهرة قريباً على متجر سامسونج و Google Play. اترك بريدك لنخبرك عند الإطلاق.
+سهرة متوفر الآن على Google Play للجوال والتابلت وأندرويد تي في، وقريباً على متجر سامسونج.
 
-[أبلغني عند الإطلاق](mailto:support@sahratv.app?subject=%D8%B3%D9%87%D8%B1%D8%A9%20-%20%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82) · [تواصل معنا](mailto:support@sahratv.app)
+[حمّله من Google Play](https://play.google.com/store/apps/details?id=app.sahratv.player) · [أبلغني عند توفره على سامسونج](mailto:support@sahratv.app?subject=%D8%B3%D9%87%D8%B1%D8%A9%20-%20%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%AA%D9%88%D9%81%D8%B1%D9%87%20%D8%B9%D9%84%D9%89%20%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC)
