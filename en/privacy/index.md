@@ -9,15 +9,15 @@ lang: en
 
 Last updated: 2026-12-25
 
-This policy explains how the Sahra app and the sahratv.app website handle your information. In short: your subscription details and what you watch stay on your device, and we collect anonymous usage statistics to improve the app and site.
+This policy explains how the Sahra app and the sahratv.app website handle your information. In short: your subscription details and what you watch stay on your device and pass through us only in encrypted form, if you choose a feature that links your devices (section 7), and we collect anonymous usage statistics to improve the app and site.
 
 ## 1. Subscription details
 
-When you add a subscription you enter your provider’s details (server URL, username, password or an M3U link). They are stored on your device only and are never sent to us or any third party.
+When you add a subscription you enter your provider’s details (server URL, username, password or an M3U link). They are stored on your device; we cannot see them and we share them with no one. If you move them between your devices with a feature from section 7, they are encrypted on your device first.
 
 ## 2. Watch history and settings
 
-Watch history, favourites, settings and the parental-control PIN are stored locally on your device. You can delete them at any time in Settings.
+Watch history, favourites, settings and the parental-control PIN are stored locally on your device. You can delete them at any time in Settings. Sync between devices is optional and moves an encrypted copy that we cannot read (section 7).
 
 ## 3. Connection to your provider
 

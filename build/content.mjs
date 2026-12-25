@@ -577,10 +577,10 @@ export const legal = {
     ar: {
       title: 'سياسة الخصوصية | سهرة',
       h1: 'سياسة الخصوصية',
-      intro: 'توضّح هذه السياسة كيف يتعامل تطبيق سهرة (Sahra) وموقع sahratv.app مع معلوماتك. باختصار: بيانات اشتراكك وما تشاهده تبقى على جهازك، ونجمع إحصاءات استخدام مجهولة لتحسين التطبيق والموقع.',
+      intro: 'توضّح هذه السياسة كيف يتعامل تطبيق سهرة (Sahra) وموقع sahratv.app مع معلوماتك. باختصار: بيانات اشتراكك وما تشاهده تبقى على جهازك، ولا تمرّ عبرنا إلا مشفّرة إذا اخترت ميزة تربط أجهزتك (القسم 7)، ونجمع إحصاءات استخدام مجهولة لتحسين التطبيق والموقع.',
       sections: [
-        ['1. بيانات الاشتراك', ['عند إضافة اشتراك تدخل بيانات مزوّد الخدمة (رابط السيرفر، اسم المستخدم، كلمة المرور أو رابط M3U). تُحفظ هذه البيانات على جهازك فقط ولا تُرسل إلينا أو إلى أي طرف ثالث.']],
-        ['2. سجل المشاهدة والإعدادات', ['سجل المشاهدة والمفضلة والإعدادات والرقم السري للرقابة الأبوية تُحفظ محلياً على جهازك، ويمكنك حذفها في أي وقت من الإعدادات.']],
+        ['1. بيانات الاشتراك', ['عند إضافة اشتراك تدخل بيانات مزوّد الخدمة (رابط السيرفر، اسم المستخدم، كلمة المرور أو رابط M3U). تُحفظ هذه البيانات على جهازك، ولا نستطيع الاطلاع عليها ولا نشاركها مع أي طرف. إذا نقلتها بين أجهزتك بإحدى ميزات القسم 7 فإنها تُشفَّر على جهازك أولاً.']],
+        ['2. سجل المشاهدة والإعدادات', ['سجل المشاهدة والمفضلة والإعدادات والرقم السري للرقابة الأبوية تُحفظ محلياً على جهازك، ويمكنك حذفها في أي وقت من الإعدادات. المزامنة بين الأجهزة اختيارية، وتنقل نسخة مشفّرة لا نستطيع قراءتها (القسم 7).']],
         ['3. الاتصال بمزوّد الخدمة', ['يتصل التطبيق مباشرة بسيرفر مزوّد الخدمة لجلب القنوات والأفلام والصور ودليل البرامج، ولا يمرّ هذا الاتصال عبر أي سيرفر تابع لنا. الاستثناءات المحدودة مشروحة في البند 7.']],
         ['4. إحصاءات الاستخدام في التطبيق', ['نستخدم Google Analytics for Firebase لمعرفة كيفية استخدام التطبيق ومعالجة المشكلات، مثل الشاشات التي تُفتح والميزات المستخدمة ونوع الجهاز وإصدار النظام والدولة التقريبية ومعرّف تثبيت عشوائي.', 'لا نرسل أبداً بيانات اشتراكك أو روابط البث أو أسماء القنوات والأفلام التي تشاهدها. يمكنك إيقاف الإحصاءات في أي وقت من الإعدادات > الخصوصية.']],
         ['5. الموقع الإلكتروني وملفات تعريف الارتباط', ['يستخدم موقع sahratv.app أداة Google Tag Manager و Google Analytics لقياس الزيارات، ولا تُفعّل ملفات تعريف الارتباط التحليلية إلا بعد موافقتك عبر شريط الموافقة. يمكنك تغيير اختيارك من رابط "إعدادات ملفات تعريف الارتباط" أسفل الصفحة. لا نستخدم ملفات تعريف الارتباط للإعلانات.']],
@@ -596,10 +596,10 @@ export const legal = {
     en: {
       title: 'Privacy Policy | Sahra',
       h1: 'Privacy policy',
-      intro: 'This policy explains how the Sahra app and the sahratv.app website handle your information. In short: your subscription details and what you watch stay on your device, and we collect anonymous usage statistics to improve the app and site.',
+      intro: 'This policy explains how the Sahra app and the sahratv.app website handle your information. In short: your subscription details and what you watch stay on your device and pass through us only in encrypted form, if you choose a feature that links your devices (section 7), and we collect anonymous usage statistics to improve the app and site.',
       sections: [
-        ['1. Subscription details', ['When you add a subscription you enter your provider’s details (server URL, username, password or an M3U link). They are stored on your device only and are never sent to us or any third party.']],
-        ['2. Watch history and settings', ['Watch history, favourites, settings and the parental-control PIN are stored locally on your device. You can delete them at any time in Settings.']],
+        ['1. Subscription details', ['When you add a subscription you enter your provider’s details (server URL, username, password or an M3U link). They are stored on your device; we cannot see them and we share them with no one. If you move them between your devices with a feature from section 7, they are encrypted on your device first.']],
+        ['2. Watch history and settings', ['Watch history, favourites, settings and the parental-control PIN are stored locally on your device. You can delete them at any time in Settings. Sync between devices is optional and moves an encrypted copy that we cannot read (section 7).']],
         ['3. Connection to your provider', ['The app connects directly to your provider’s server for channels, movies, artwork and the TV guide. This traffic never passes through any server of ours. The few exceptions are explained in section 7.']],
         ['4. Usage statistics in the app', ['We use Google Analytics for Firebase to understand how the app is used and to fix problems: screens opened, features used, device type, OS version, approximate country and a random installation ID.', 'We never send your subscription details, stream links or the names of channels and titles you watch. You can turn statistics off at any time in Settings > Privacy.']],
         ['5. Website and cookies', ['sahratv.app uses Google Tag Manager and Google Analytics to measure visits. Analytics cookies are only set after you accept them in the consent bar, and you can change your choice with the “Cookie settings” link in the footer. We do not use cookies for advertising.']],
